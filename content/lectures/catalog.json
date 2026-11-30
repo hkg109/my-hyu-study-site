@@ -51,6 +51,11 @@
               "id": "subject-muw81hpv",
               "name": "C++",
               "order": 6
+            },
+            {
+              "id": "subject-drama-therapy",
+              "name": "연극치료",
+              "order": 7
             }
           ]
         }
