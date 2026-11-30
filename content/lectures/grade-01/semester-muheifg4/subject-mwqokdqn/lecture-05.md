@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ④ 이야기 활용 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04) · [다음: 페이퍼 ⑥ 이야기 활용 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-05.pdf)
+[이전: 페이퍼 ④ 이야기 활용 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04) · [다음: 페이퍼 ⑥ 이야기 활용 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-05.pdf)
 
 **범위:** HYU [연극치료] 페이퍼 ⑤ (10.19) · 1쪽 · 제목 「교육연극(시민연극) 대표 기법 7가지」
 
@@ -34,7 +34,7 @@ objectives:
 페이퍼에는 말한 사람이 적혀 있지 않다. (영어 원문에는 'true/진실한'에 해당하는 단어가 없지만, 우리말 번역에는 "진실한 얼굴"로 적혀 있다.)
 
 > [!NOTE]
-> **쉽게 말하면:** 사람이 쓰고 있는 겉모습(가면) 뒤에는 진짜 얼굴이 있고, 그 얼굴 뒤에는 그 사람의 이야기가 있다. 교육연극 기법들은 역할(가면)을 써 보게 해서 그 뒤의 얼굴과 이야기를 만나게 하는 도구다. 교육연극이 무엇인지는 [페이퍼 ①의 비교표](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-01)에서 확인한다(영역: 교육, 대상: 집단 / 7세 이상, 방법론: 과정드라마·연극제작).
+> **쉽게 말하면:** 사람이 쓰고 있는 겉모습(가면) 뒤에는 진짜 얼굴이 있고, 그 얼굴 뒤에는 그 사람의 이야기가 있다. 교육연극 기법들은 역할(가면)을 써 보게 해서 그 뒤의 얼굴과 이야기를 만나게 하는 도구다. 교육연극이 무엇인지는 [페이퍼 ①의 비교표](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-01)에서 확인한다(영역: 교육, 대상: 집단 / 7세 이상, 방법론: 과정드라마·연극제작).
 
 ## 7가지 기법 한눈에 보기
 

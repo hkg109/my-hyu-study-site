@@ -216,8 +216,8 @@ published: true
 
 ## 복습 링크
 
-- [페이퍼 ① 연극치료의 개념 및 유사 분야 비교](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-01)
-- [페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02)
-- [페이퍼 ④ 연극치료에서 이야기를 활용하는 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04)
-- [페이퍼 ⑤ 교육연극(시민연극) 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05)
-- [페이퍼 ⑦ 치유를 위한 연극의 속성 10가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-07)
+- [페이퍼 ① 연극치료의 개념 및 유사 분야 비교](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-01)
+- [페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02)
+- [페이퍼 ④ 연극치료에서 이야기를 활용하는 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04)
+- [페이퍼 ⑤ 교육연극(시민연극) 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05)
+- [페이퍼 ⑦ 치유를 위한 연극의 속성 10가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-07)

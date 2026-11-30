@@ -14,9 +14,9 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ⑤ 교육연극 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05) · [다음: 페이퍼 ⑦ 치유를 위한 연극의 속성 10가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-07) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-06.pdf)
+[이전: 페이퍼 ⑤ 교육연극 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05) · [다음: 페이퍼 ⑦ 치유를 위한 연극의 속성 10가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-07) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-06.pdf)
 
-**범위:** HYU [연극치료] 페이퍼 ⑥ (11.02) · 1쪽 · 제목 「연극치료에서 '이야기'를 활용하는 방식 2탄」 (1탄은 [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04))
+**범위:** HYU [연극치료] 페이퍼 ⑥ (11.02) · 1쪽 · 제목 「연극치료에서 '이야기'를 활용하는 방식 2탄」 (1탄은 [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04))
 
 > [!EXAM]
 > **한 줄 요약:** 이야기 활용은 ==blue:[1단계] 내담자 상황에 맞는 이야기 선택 → [2단계] 그대로 따라갈지 바꿀지 선택==의 두 단계다. 방향은 ==투사/공감== 또는 ==대안 제시==, 방식은 ==blue:그대로 따라가기 · 줄거리 바깥 상상하기 · 여러 역할로 경험하기 · 단서 주고 새로 쓰기 · 돕는 어른으로 경험하기== 5가지.
@@ -104,11 +104,11 @@ objectives:
 
 > [!NOTE]
 > **쉽게 말하면:**
-> - **그대로 따라가기:** 줄거리는 건드리지 않는다. 라하드의 6조각(주인공·과제·방해자·조력자·경과·결말, [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04)) 틀에 내 스트레스 장면을 담아 보는 것이 '이야기 레시피'다.
+> - **그대로 따라가기:** 줄거리는 건드리지 않는다. 라하드의 6조각(주인공·과제·방해자·조력자·경과·결말, [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04)) 틀에 내 스트레스 장면을 담아 보는 것이 '이야기 레시피'다.
 > - **줄거리 바깥 상상하기:** 이야기 **앞이나 뒤**를 지어낸다. "경주에서 이긴 다음 날, 거북이는 어땠을까?"
 > - **여러 역할로 경험하기:** **같은 사건**을 여러 사람 입장에서 본다. 기자회견에서 거북이, 기자, 팬, 안티팬이 된다.
 > - **단서 주고 새로 쓰기:** 특정 **시점**과 **조건**("왕자의 도움 없이")을 걸고 줄거리를 바꿔 해결책을 스스로 찾는다.
-> - **돕는 어른으로 경험하기:** 이야기 속 **조력자**(엄마 오리)를 찾아 강화하고, 지금의 내가 그 돕는 어른이 되어 상처 입은 나(오리 새끼)를 돌본다. [페이퍼 ③](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03)의 3단계 '돕는 어른의 아이 돌보기'와 같은 생각이다.
+> - **돕는 어른으로 경험하기:** 이야기 속 **조력자**(엄마 오리)를 찾아 강화하고, 지금의 내가 그 돕는 어른이 되어 상처 입은 나(오리 새끼)를 돌본다. [페이퍼 ③](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03)의 3단계 '돕는 어른의 아이 돌보기'와 같은 생각이다.
 
 > [!TRAP]
 > - ==red:토끼와 거북이는 두 번 나온다.== 경주 **이후 뒷이야기** = 줄거리 바깥 상상하기 / **기자회견**(거북이·기자·팬·안티팬) = 여러 역할로 경험하기.

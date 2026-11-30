@@ -216,7 +216,7 @@ published: true
 
 ## 복습 링크
 
-- [페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02)
-- [페이퍼 ③ 상처 입은 아이의 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03)
-- [페이퍼 ⑤ 교육연극(시민연극) 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05)
-- [페이퍼 ⑥ 연극치료에서 이야기를 활용하는 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06)
+- [페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02)
+- [페이퍼 ③ 상처 입은 아이의 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03)
+- [페이퍼 ⑤ 교육연극(시민연극) 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05)
+- [페이퍼 ⑥ 연극치료에서 이야기를 활용하는 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06)

@@ -14,9 +14,9 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ③ 상처 입은 아이와 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03) · [다음: 페이퍼 ⑤ 교육연극 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-04.pdf)
+[이전: 페이퍼 ③ 상처 입은 아이와 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03) · [다음: 페이퍼 ⑤ 교육연극 대표 기법 7가지](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-04.pdf)
 
-**범위:** HYU [연극치료] 페이퍼 ④ (10.12) · 1쪽 · 제목 「연극치료에서 '이야기'를 활용하는 방식 1탄」 (2탄은 [페이퍼 ⑥](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06))
+**범위:** HYU [연극치료] 페이퍼 ④ (10.12) · 1쪽 · 제목 「연극치료에서 '이야기'를 활용하는 방식 1탄」 (2탄은 [페이퍼 ⑥](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06))
 
 > [!EXAM]
 > **한 줄 요약:** 이야기 속에는 ==사실은 없지만 삶의 본질, 즉 진실==이 있다. 연극적 경험에는 ==blue:이야기(Story) · 역할(Role) · 연극적 상상력(The Dramatic Imagination)==이 필요하고, 이야기는 ==blue:① 실제 경험 ② 상상(라하드의 여섯 조각 이야기) ③ 문학 작품==의 3가지 방법으로 활용한다.

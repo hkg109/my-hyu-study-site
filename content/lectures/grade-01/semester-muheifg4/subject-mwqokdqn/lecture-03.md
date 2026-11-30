@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02) · [다음: 페이퍼 ④ 이야기 활용 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-03.pdf)
+[이전: 페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02) · [다음: 페이퍼 ④ 이야기 활용 방식 1탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-03.pdf)
 
 **범위:** HYU [연극치료] 페이퍼 ③ (09.28) · 1쪽 · 페이퍼에 인쇄된 제목은 「상처 입은 아이의 돕는 어른」
 

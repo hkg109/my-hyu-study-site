@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ① 연극치료의 개념](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-01) · [다음: 페이퍼 ③ 상처 입은 아이와 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-02.pdf)
+[이전: 페이퍼 ① 연극치료의 개념](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-01) · [다음: 페이퍼 ③ 상처 입은 아이와 돕는 어른](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-02.pdf)
 
 **범위:** HYU [연극치료] 페이퍼 ② (09.21) · 1쪽 · 제목 「놀이의 본질과 공동체 놀이」
 

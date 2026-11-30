@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[페이퍼 ① 연극치료의 개념](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-01) · [② 놀이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02) · [③ 상처 입은 아이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03) · [④ 이야기 1탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04) · [⑤ 교육연극 기법](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05) · [⑥ 이야기 2탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06) · [⑦ 연극의 속성](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-07)
+[페이퍼 ① 연극치료의 개념](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-01) · [② 놀이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02) · [③ 상처 입은 아이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03) · [④ 이야기 1탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04) · [⑤ 교육연극 기법](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05) · [⑥ 이야기 2탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06) · [⑦ 연극의 속성](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-07)
 
 원본: [①](/materials/drama-therapy/paper-01.pdf) · [②](/materials/drama-therapy/paper-02.pdf) · [③](/materials/drama-therapy/paper-03.pdf) · [④](/materials/drama-therapy/paper-04.pdf) · [⑤](/materials/drama-therapy/paper-05.pdf) · [⑥](/materials/drama-therapy/paper-06.pdf) · [⑦](/materials/drama-therapy/paper-07.pdf)
 
@@ -24,7 +24,7 @@ objectives:
 > - **범위:** ==페이퍼 1–7==
 > - **형식:** ==5지선다 7문제, 10점==
 > - **4문제:** 페이퍼를 ==꼼꼼히 읽으면 알 수 있는 문제== — 누가 무엇을 정의했나, 몇 가지인가, 어느 항목이 어디에 속하나, 인용과 출처, 단계의 순서 등.
-> - **3문제:** ==red:페이퍼 ⑤ 교육연극 기법을 상황에 맞추는 추론형== — 수업·상담 장면을 읽고 7가지 기법 중 하나를 고른다. → [페이퍼 ⑤의 '상황 보고 기법 고르기'](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05)를 반드시 풀어 본다.
+> - **3문제:** ==red:페이퍼 ⑤ 교육연극 기법을 상황에 맞추는 추론형== — 수업·상담 장면을 읽고 7가지 기법 중 하나를 고른다. → [페이퍼 ⑤의 '상황 보고 기법 고르기'](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05)를 반드시 풀어 본다.
 
 **이 노트 읽는 법:** 각 페이퍼 노트는 페이퍼의 순서를 그대로 따른다. 표와 목록의 **핵심 정리**는 페이퍼 원문을 옮긴 것이고, **해설** 박스의 "쉽게 말하면", "예시(가상)"는 이해를 돕기 위해 덧붙인 설명이다(페이퍼에 없는 내용). **오답 주의**는 헷갈리기 쉬운 짝, **시험 포인트**는 퀴즈에 나오기 쉬운 곳이다.
 
@@ -32,13 +32,13 @@ objectives:
 
 | 페이퍼 | 날짜 | 제목 | 핵심어 | 노트 |
 | --- | --- | --- | --- | --- |
-| ① | 09.14 | 연극치료의 개념 및 유사 분야 비교 | 상처 입은 아이·균형추, B.A.D/N.A.D 정의, EPR, 사이코드라마·교육연극 비교 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-01) |
-| ② | 09.21 | 놀이의 본질과 공동체 놀이 | 레고 엔트로스, 놀이 4범주, 모험기반상담(ABC), 챌린지 바이 초이스, FVC, FUNN | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02) |
-| ③ | 09.28 | 상처 입은 아이의 돕는 어른 | 원형적 상처, 유형 3가지, 앨리스 비합리적 신념(11 중 7), 만나는 방법 3단계 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-03) |
-| ④ | 10.12 | 연극치료에서 '이야기'를 활용하는 방식 1탄 | 사실 vs 진실, 이야기·역할·연극적 상상력, 3가지 방법, 라하드 여섯 조각 이야기 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04) |
-| ⑤ | 10.19 | 교육연극(시민연극) 대표 기법 7가지 | 타블로, 역할 내 교사, 전문가의 망토, 핫시팅, 빈의자, 예비텍스트, 즉흥극 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-05) |
-| ⑥ | 11.02 | 연극치료에서 '이야기'를 활용하는 방식 2탄 | [1단계] 이야기 선택(투사/공감·대안 제시), [2단계] 5가지 방식, 방어기제 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06) |
-| ⑦ | 11.09 | 치유를 위한 연극의 속성 10가지 | 보고 듣기·움직임·감각·감정·감성·모방·역할·허구·카타르시스·지금 이 순간 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-07) |
+| ① | 09.14 | 연극치료의 개념 및 유사 분야 비교 | 상처 입은 아이·균형추, B.A.D/N.A.D 정의, EPR, 사이코드라마·교육연극 비교 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-01) |
+| ② | 09.21 | 놀이의 본질과 공동체 놀이 | 레고 엔트로스, 놀이 4범주, 모험기반상담(ABC), 챌린지 바이 초이스, FVC, FUNN | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02) |
+| ③ | 09.28 | 상처 입은 아이의 돕는 어른 | 원형적 상처, 유형 3가지, 앨리스 비합리적 신념(11 중 7), 만나는 방법 3단계 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-03) |
+| ④ | 10.12 | 연극치료에서 '이야기'를 활용하는 방식 1탄 | 사실 vs 진실, 이야기·역할·연극적 상상력, 3가지 방법, 라하드 여섯 조각 이야기 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04) |
+| ⑤ | 10.19 | 교육연극(시민연극) 대표 기법 7가지 | 타블로, 역할 내 교사, 전문가의 망토, 핫시팅, 빈의자, 예비텍스트, 즉흥극 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-05) |
+| ⑥ | 11.02 | 연극치료에서 '이야기'를 활용하는 방식 2탄 | [1단계] 이야기 선택(투사/공감·대안 제시), [2단계] 5가지 방식, 방어기제 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06) |
+| ⑦ | 11.09 | 치유를 위한 연극의 속성 10가지 | 보고 듣기·움직임·감각·감정·감성·모방·역할·허구·카타르시스·지금 이 순간 | [바로가기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-07) |
 
 (③의 제목은 페이퍼에 「상처 입은 아이의 돕는 어른」으로 인쇄되어 있다. 이 노트의 제목에서는 '상처 입은 아이와 돕는 어른'으로 적었다.)
 

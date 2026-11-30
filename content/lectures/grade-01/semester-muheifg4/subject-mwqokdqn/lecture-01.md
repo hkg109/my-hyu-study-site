@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[연극치료 한눈에 보기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-00) · [다음: 페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-02) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-01.pdf)
+[연극치료 한눈에 보기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-00) · [다음: 페이퍼 ② 놀이의 본질과 공동체 놀이](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-02) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-01.pdf)
 
 **범위:** HYU [연극치료] 페이퍼 ① (09.14) · 1쪽 · 제목 「연극치료의 개념 및 유사 분야 비교」
 

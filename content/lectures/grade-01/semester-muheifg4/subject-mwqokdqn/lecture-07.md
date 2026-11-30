@@ -14,7 +14,7 @@ objectives:
 
 ## 학습 경로
 
-[이전: 페이퍼 ⑥ 이야기 활용 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-06) · [처음으로: 연극치료 한눈에 보기](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-00) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-07.pdf)
+[이전: 페이퍼 ⑥ 이야기 활용 방식 2탄](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-06) · [처음으로: 연극치료 한눈에 보기](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-00) · [원본 페이퍼 PDF](/materials/drama-therapy/paper-07.pdf)
 
 **범위:** HYU [연극치료] 페이퍼 ⑦ (11.09) · 2쪽 · 제목 「치유를 위한 연극의 속성 10가지」
 
@@ -110,7 +110,7 @@ objectives:
 - 연극 속 이야기에는 ==늘 갈등이 존재==한다. 참여자는 갈등 상황에서 상상력을 발휘해 문제를 해결하고 **성취감**을 얻는다. 이렇게 쌓인 내면의 힘은 현실로 돌아온 후에도 ==자기를 지키는 강력한 우군==이 되어 준다.
 
 > [!NOTE]
-> 이 속성은 [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-drama-therapy/lecture-04)의 "이야기 속에 '사실'은 없지만 삶의 본질, 즉 '진실'이 담겨 있다"와 같은 논리다.
+> 이 속성은 [페이퍼 ④](/lectures/grade-01/semester-muheifg4/subject-mwqokdqn/lecture-04)의 "이야기 속에 '사실'은 없지만 삶의 본질, 즉 '진실'이 담겨 있다"와 같은 논리다.
 
 ## 9. 연극은 '카타르시스'를 일으킨다
 
