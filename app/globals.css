@@ -845,3 +845,17 @@ kbd { font-family:inherit; font-size:11px; border:1px solid var(--border); borde
   .prose th { background:var(--foreground); color:var(--background); }
   .prose tbody tr:nth-child(even) td { background:var(--surface); }
 }
+/* [!ASK] beginner question -> answer, shown as a chat exchange (question on the right, answer on the left). */
+.study-callout.study-callout-ask { display:grid; gap:10px; margin:26px 0; padding:0; border:0; border-radius:0; background:transparent; }
+.study-callout.study-callout-ask::before { content:none; }
+.study-ask-question { justify-self:end; max-width:86%; margin:0!important; padding:10px 15px; border-radius:16px 16px 4px 16px; background:var(--foreground); color:var(--background); font-weight:600; line-height:1.7; }
+.study-ask-question::before { content:"🙋 "; }
+.study-ask-answer { justify-self:start; max-width:94%; padding:12px 17px; border:1px solid var(--border-strong); border-radius:16px 16px 16px 4px; background:var(--surface); }
+.study-ask-answer::before { content:"💬 답"; display:block; margin-bottom:4px; color:var(--muted); font-size:12px; font-weight:700; }
+.study-ask-answer>:first-child { margin-top:0; }.study-ask-answer>:last-child { margin-bottom:0; }
+@media print {
+  .study-callout.study-callout-ask { margin:3mm 0; padding:0; border:0; background:transparent; break-inside:avoid-page; page-break-inside:avoid; }
+  .study-ask-question { padding:2mm 3.5mm; border-radius:3mm 3mm 1mm 3mm; }
+  .study-ask-answer { padding:2.5mm 4mm; border-radius:3mm 3mm 3mm 1mm; }
+  .study-ask-answer::before { font-size:7.5pt; }
+}

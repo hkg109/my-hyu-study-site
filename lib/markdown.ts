@@ -19,6 +19,8 @@ const CALLOUTS = {
   CONCEPT: { type: "concept", label: "개념" },
   BOARD: { type: "board", label: "판서" },
   NOTE: { type: "note", label: "해설" },
+  // A beginner's question and its answer, shown as a chat exchange.
+  ASK: { type: "ask", label: "질문" },
   TRAP: { type: "trap", label: "오답 주의" },
   PROBLEM: { type: "problem", label: "예제" },
   CHECK: { type: "check", label: "확인 문제" },
@@ -100,6 +102,12 @@ function transformCallouts(tree: Root) {
     const callout = CALLOUTS[match[1] as keyof typeof CALLOUTS];
     marker.value = marker.value.slice(match[0].length);
     if (!marker.value && first.children.length === 1) node.children.shift();
+    // [!ASK]: the first paragraph is the question, everything after it is one answer bubble.
+    if (callout.type === "ask" && node.children.length > 1) {
+      const [question, ...answer] = node.children;
+      setProperties(question, { className: ["study-ask-question"] });
+      node.children = [question, { type: "blockquote", children: answer, data: { hName: "div", hProperties: { className: ["study-ask-answer"] } } } as Blockquote];
+    }
     setProperties(node, {
       className: ["study-callout", `study-callout-${callout.type}`],
       role: "note",

@@ -128,3 +128,14 @@ test("quiz answers remain connected when progressive hints appear before the ans
   assert.equal(answerFound, true);
 });
 
+
+test("[!ASK] splits a beginner's question from its answer", () => {
+  const tree = parseMarkdown("> [!ASK]\n> API가 그냥 서버 아닌가요?\n>\n> 서버는 일을 하는 컴퓨터예요.\n>\n> API는 그 서버에 일을 시키는 약속이에요.", "md");
+  const aside = tree.children[0];
+  assert.equal(aside.data?.hProperties?.["data-study-callout"], "ask");
+  const [question, answer] = (aside as { children: { data?: { hProperties?: Record<string, unknown> } }[] }).children;
+  assert.deepEqual(question.data?.hProperties?.className, ["study-ask-question"]);
+  assert.equal(toString(question), "API가 그냥 서버 아닌가요?");
+  assert.deepEqual(answer.data?.hProperties?.className, ["study-ask-answer"]);
+  assert.equal(toString(answer), "서버는 일을 하는 컴퓨터예요.API는 그 서버에 일을 시키는 약속이에요.");
+});
