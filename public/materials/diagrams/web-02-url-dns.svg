@@ -10,20 +10,20 @@
   <rect class="part" x="60" y="90" width="140" height="64" rx="8"/><text class="url" x="130" y="132" text-anchor="middle">https</text>
   <text class="url" x="214" y="132">://</text>
   <rect class="part" x="270" y="90" width="210" height="64" rx="8"/><text class="url" x="375" y="132" text-anchor="middle">forif.org</text>
-  <rect class="part" x="490" y="90" width="170" height="64" rx="8"/><text class="url" x="575" y="132" text-anchor="middle">/studies</text>
-  <rect class="part" x="670" y="90" width="200" height="64" rx="8"/><text class="url" x="770" y="132" text-anchor="middle">?page=2</text>
+  <rect class="part" x="490" y="90" width="250" height="64" rx="8"/><text class="url" x="615" y="132" text-anchor="middle">/studies/list</text>
+  <rect class="part" x="750" y="90" width="200" height="64" rx="8"/><text class="url" x="850" y="132" text-anchor="middle">?page=2</text>
   <text class="tag" x="130" y="186" text-anchor="middle">프로토콜</text><text class="sub" x="130" y="208" text-anchor="middle">어떤 규칙으로</text>
   <text class="tag" x="375" y="186" text-anchor="middle">도메인(호스트)</text><text class="sub" x="375" y="208" text-anchor="middle">어느 서버에</text>
-  <text class="tag" x="575" y="186" text-anchor="middle">경로</text><text class="sub" x="575" y="208" text-anchor="middle">무엇을</text>
-  <text class="tag" x="770" y="186" text-anchor="middle">쿼리</text><text class="sub" x="770" y="208" text-anchor="middle">어떤 조건으로</text>
-  <text class="sub" x="900" y="120">※ 쿼리 부분은 설명용 예시</text>
+  <text class="tag" x="615" y="186" text-anchor="middle">경로</text><text class="sub" x="615" y="208" text-anchor="middle">무엇을</text>
+  <text class="tag" x="850" y="186" text-anchor="middle">쿼리</text><text class="sub" x="850" y="208" text-anchor="middle">어떤 조건으로</text>
+  <text class="sub" x="970" y="128">※ 쿼리 부분은 설명용 예시</text>
 
   <rect class="node" x="60" y="300" width="230" height="90" rx="12"/><text class="label" x="175" y="338" text-anchor="middle">브라우저</text><text class="sub" x="175" y="362" text-anchor="middle">forif.org 입력</text>
   <rect class="node" x="520" y="260" width="240" height="90" rx="12"/><text class="label" x="640" y="298" text-anchor="middle">DNS</text><text class="sub" x="640" y="322" text-anchor="middle">인터넷의 전화번호부</text>
   <rect class="focal" x="520" y="470" width="240" height="90" rx="12"/><text class="inv" x="640" y="508" text-anchor="middle">forif.org 서버</text><text class="mono" x="640" y="534" text-anchor="middle" style="fill:#d8d5cc">IP: 203.0.113.10</text>
   <path class="flow" d="M292 325 L518 300"/><text class="step" x="330" y="290">❶ "forif.org는 어디예요?"</text>
   <path class="flow" d="M518 330 L292 360"/><text class="step" x="330" y="390">❷ "203.0.113.10이에요"</text>
-  <path class="flow" d="M250 392 C 300 500, 420 515, 518 515"/><text class="step" x="250" y="470">❸ 그 IP로 요청 보내기</text>
+  <path class="flow" d="M250 392 C 300 500, 420 515, 518 515"/><text class="step" x="60" y="470">❸ 그 IP로 요청 보내기</text>
   <text class="sub" x="800" y="510">※ IP는 설명용 예시 주소</text>
   <text class="sub" x="60" y="640">사람은 이름(도메인)을 기억하고, 컴퓨터는 숫자(IP 주소)로 찾아간다 — DNS가 이름을 숫자로 바꿔 준다</text>
 </svg>

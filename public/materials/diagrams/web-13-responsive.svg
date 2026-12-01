@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-13-title web-13-desc">
+  <title id="web-13-title">반응형: 같은 카드 목록, 화면 너비에 따라 다른 배치</title>
+  <desc id="web-13-desc">같은 스터디 카드 여섯 장이 휴대폰에서는 한 칸, 태블릿에서는 두 칸, 데스크톱에서는 세 칸으로 배치되는 그림</desc>
+  <style>.bg{fill:#f7f6f2}.frame{fill:#fffefb;stroke:#1d1d1a;stroke-width:2}.card{fill:#e4e1d8}.btn{fill:#1d1d1a}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.head{font:800 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">반응형 — 같은 내용, 화면 너비에 따라 다른 배치</text>
+
+  <text class="head" x="60" y="104">휴대폰</text><text class="mono" x="60" y="126">grid-cols-1</text>
+  <rect class="frame" x="60" y="140" width="190" height="370" rx="22"/>
+  <rect class="card" x="78" y="166" width="154" height="92" rx="8"/><rect class="btn" x="90" y="230" width="130" height="18" rx="4"/>
+  <rect class="card" x="78" y="270" width="154" height="92" rx="8"/><rect class="btn" x="90" y="334" width="130" height="18" rx="4"/>
+  <rect class="card" x="78" y="374" width="154" height="92" rx="8"/><rect class="btn" x="90" y="438" width="130" height="18" rx="4"/>
+
+  <text class="head" x="320" y="104">태블릿</text><text class="mono" x="320" y="126">md:grid-cols-2</text>
+  <rect class="frame" x="320" y="140" width="340" height="370" rx="18"/>
+  <rect class="card" x="342" y="164" width="140" height="96" rx="8"/><rect class="card" x="498" y="164" width="140" height="96" rx="8"/>
+  <rect class="card" x="342" y="272" width="140" height="96" rx="8"/><rect class="card" x="498" y="272" width="140" height="96" rx="8"/>
+  <rect class="card" x="342" y="380" width="140" height="96" rx="8"/><rect class="card" x="498" y="380" width="140" height="96" rx="8"/>
+
+  <text class="head" x="730" y="104">데스크톱</text><text class="mono" x="730" y="126">lg:grid-cols-3</text>
+  <rect class="frame" x="730" y="140" width="500" height="300" rx="12"/>
+  <rect class="card" x="754" y="164" width="142" height="110" rx="8"/><rect class="card" x="910" y="164" width="142" height="110" rx="8"/><rect class="card" x="1066" y="164" width="142" height="110" rx="8"/>
+  <rect class="card" x="754" y="290" width="142" height="110" rx="8"/><rect class="card" x="910" y="290" width="142" height="110" rx="8"/><rect class="card" x="1066" y="290" width="142" height="110" rx="8"/>
+  <text class="mono" x="730" y="480">class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"</text>
+</svg>

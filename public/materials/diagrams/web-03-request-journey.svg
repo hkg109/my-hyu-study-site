@@ -5,14 +5,14 @@
   <defs><marker id="web-03-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
   <style>.bg{fill:#f7f6f2}.head{fill:#1d1d1a}.life{stroke:#b9b6ac;stroke-width:2;stroke-dasharray:6 6}.req{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-03-arrow)}.res{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#web-03-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 19px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.step{font:600 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}.legend{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
   <rect class="bg" width="1280" height="760"/>
-  <text class="title" x="50" y="56">forif.org/studies를 열면 — 요청과 응답의 순서</text>
+  <text class="title" x="50" y="56">forif.org/studies/list를 열면 — 요청과 응답의 순서</text>
   <rect class="head" x="60" y="90" width="230" height="56" rx="10"/><text class="inv" x="175" y="125" text-anchor="middle">브라우저</text>
   <rect class="head" x="380" y="90" width="230" height="56" rx="10"/><text class="inv" x="495" y="125" text-anchor="middle">프론트엔드 서버</text>
   <rect class="head" x="700" y="90" width="230" height="56" rx="10"/><text class="inv" x="815" y="125" text-anchor="middle">API 서버</text>
   <rect class="head" x="1020" y="90" width="200" height="56" rx="10"/><text class="inv" x="1120" y="125" text-anchor="middle">데이터베이스</text>
   <line class="life" x1="175" y1="148" x2="175" y2="700"/><line class="life" x1="495" y1="148" x2="495" y2="700"/><line class="life" x1="815" y1="148" x2="815" y2="700"/><line class="life" x1="1120" y1="148" x2="1120" y2="700"/>
 
-  <line class="req" x1="177" y1="200" x2="493" y2="200"/><text class="step" x="200" y="190">❶ 페이지 요청</text><text class="mono" x="200" y="222">GET /studies</text>
+  <line class="req" x1="177" y1="200" x2="493" y2="200"/><text class="step" x="200" y="190">❶ 페이지 요청</text><text class="mono" x="200" y="222">GET /studies/list</text>
   <line class="req" x1="497" y1="270" x2="813" y2="270"/><text class="step" x="520" y="260">❷ 데이터 요청</text><text class="mono" x="520" y="292">GET /api/v1/studies</text>
   <line class="req" x1="817" y1="330" x2="1118" y2="330"/><text class="step" x="840" y="320">❸ 스터디 행 조회</text>
   <line class="res" x1="1118" y1="390" x2="817" y2="390"/><text class="step" x="840" y="380">❹ 행 목록</text>

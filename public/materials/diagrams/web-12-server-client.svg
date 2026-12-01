@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="web-12-title web-12-desc">
+  <title id="web-12-title">Server Component와 Client Component</title>
+  <desc id="web-12-desc">스터디 상세 페이지 대부분은 서버에서 데이터를 받아 HTML로 완성되는 Server Component이고, 신청 버튼과 신청서 폼만 브라우저에서 상태와 클릭을 다루는 Client Component 섬으로 들어 있는 그림</desc>
+  <style>.bg{fill:#f7f6f2}.page{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.server{fill:#e4e1d8}.client{fill:#1d1d1a}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.head{font:800 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="50" y="56">스터디 상세 페이지 — 대부분은 서버에서, 누르는 곳만 브라우저에서</text>
+  <rect class="page" x="50" y="90" width="660" height="500" rx="14"/>
+  <rect class="server" x="74" y="114" width="612" height="70" rx="8"/><text class="label" x="94" y="146">제목 · 멘토 · 일정</text><text class="sub" x="94" y="170">서버가 API로 받아 HTML에 넣어 보냄</text>
+  <rect class="server" x="74" y="198" width="612" height="130" rx="8"/><text class="label" x="94" y="230">스터디 소개 · 커리큘럼</text><text class="sub" x="94" y="254">읽기만 하는 긴 내용 — JS가 필요 없음</text>
+  <rect class="client" x="74" y="342" width="290" height="104" rx="8"/><text class="inv" x="94" y="376">신청 버튼</text><text class="invsub" x="94" y="400">클릭 · 신청 중… · 완료</text><text class="mono" x="94" y="426" style="fill:#d8d5cc">"use client"</text>
+  <rect class="client" x="380" y="342" width="306" height="104" rx="8"/><text class="inv" x="400" y="376">신청서 폼</text><text class="invsub" x="400" y="400">입력 · 글자 수 · 오류 표시</text><text class="mono" x="400" y="426" style="fill:#d8d5cc">"use client"</text>
+  <rect class="server" x="74" y="460" width="612" height="106" rx="8"/><text class="label" x="94" y="492">같은 멘토의 다른 스터디</text><text class="sub" x="94" y="516">서버에서 완성</text>
+
+  <rect x="760" y="110" width="40" height="28" rx="6" class="server"/><text class="head" x="814" y="132">Server Component (기본값)</text>
+  <text class="sub" x="760" y="166">· 서버에서 실행: 데이터 받기, 권한 확인, 비밀 값 사용</text>
+  <text class="sub" x="760" y="192">· 브라우저로는 완성된 HTML만 감 → 빠르고 가볍다</text>
+  <text class="sub" x="760" y="218">· 클릭·입력·state·useEffect는 못 씀</text>
+  <rect x="760" y="270" width="40" height="28" rx="6" class="client"/><text class="head" x="814" y="292">Client Component ("use client")</text>
+  <text class="sub" x="760" y="326">· 브라우저에서도 실행: 클릭, 입력, state</text>
+  <text class="sub" x="760" y="352">· 그 코드(JS)가 브라우저로 내려감 → 많을수록 무거움</text>
+  <text class="sub" x="760" y="378">· 비밀 값(API 키)을 넣으면 사용자에게 노출됨</text>
+  <text class="head" x="760" y="450">원칙</text>
+  <text class="sub" x="760" y="482">페이지는 서버에서 만들고,</text>
+  <text class="sub" x="760" y="508">누르고 입력하는 곳만 "섬"처럼 Client로 좁힌다</text>
+</svg>

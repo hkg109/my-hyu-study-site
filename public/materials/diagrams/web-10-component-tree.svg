@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="web-10-title web-10-desc">
+  <title id="web-10-title">컴포넌트 나무와 props, state</title>
+  <desc id="web-10-desc">스터디 목록 페이지 컴포넌트가 스터디 목록을 props로 아래 카드들에 내려 주고, 각 카드 안의 신청 버튼은 자기만의 상태(신청 중, 완료)를 가진다</desc>
+  <defs><marker id="web-10-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.page{fill:#1d1d1a}.node{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.leaf{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.state{fill:#fffefb;stroke:#1d1d1a;stroke-width:2.4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-10-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 18px 'JetBrains Mono',monospace;fill:#f7f6f2}.mono{font:700 16px 'JetBrains Mono',monospace;fill:#1d1d1a}.prop{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.tag{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="50" y="56">컴포넌트 = 이름 붙인 화면 조각 · props는 아래로, state는 각자</text>
+  <rect class="page" x="490" y="90" width="300" height="60" rx="10"/><text class="inv" x="640" y="127" text-anchor="middle">StudyListPage</text>
+  <line class="flow" x1="640" y1="152" x2="640" y2="196"/><text class="prop" x="652" y="180">studies = [ … ]</text>
+  <rect class="node" x="520" y="198" width="240" height="56" rx="10"/><text class="mono" x="640" y="232" text-anchor="middle">StudyList</text>
+  <path class="flow" d="M560 256 C 400 270, 250 290, 230 326"/><path class="flow" d="M640 256 V 326"/><path class="flow" d="M720 256 C 880 270, 1030 290, 1050 326"/>
+  <text class="prop" x="300" y="244">study = {웹 개발 입문…}</text>
+  <rect class="leaf" x="110" y="328" width="240" height="56" rx="10"/><text class="mono" x="230" y="362" text-anchor="middle">StudyCard</text>
+  <rect class="leaf" x="520" y="328" width="240" height="56" rx="10"/><text class="mono" x="640" y="362" text-anchor="middle">StudyCard</text>
+  <rect class="leaf" x="930" y="328" width="240" height="56" rx="10"/><text class="mono" x="1050" y="362" text-anchor="middle">StudyCard</text>
+  <line class="flow" x1="230" y1="386" x2="230" y2="436"/><line class="flow" x1="640" y1="386" x2="640" y2="436"/><line class="flow" x1="1050" y1="386" x2="1050" y2="436"/>
+  <rect class="state" x="110" y="438" width="240" height="80" rx="10"/><text class="mono" x="230" y="470" text-anchor="middle">ApplyButton</text><text class="prop" x="230" y="498" text-anchor="middle">state: 대기</text>
+  <rect class="state" x="520" y="438" width="240" height="80" rx="10"/><text class="mono" x="640" y="470" text-anchor="middle">ApplyButton</text><text class="prop" x="640" y="498" text-anchor="middle">state: 신청 중…</text>
+  <rect class="state" x="930" y="438" width="240" height="80" rx="10"/><text class="mono" x="1050" y="470" text-anchor="middle">ApplyButton</text><text class="prop" x="1050" y="498" text-anchor="middle">state: 완료 ✓</text>
+  <text class="tag" x="50" y="566">props</text><text class="sub" x="110" y="566">부모가 자식에게 내려 주는 재료 (읽기만 함) — 화살표 방향은 항상 위 → 아래</text>
+  <text class="tag" x="50" y="596">state</text><text class="sub" x="110" y="596">컴포넌트가 스스로 기억하고 바꾸는 값 — 같은 버튼 세 개가 서로 다른 상태를 가진다</text>
+</svg>
