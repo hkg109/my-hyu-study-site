@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-32-title web-32-desc">
+  <title id="web-32-title">브랜치와 PR로 협업하는 흐름</title>
+  <desc id="web-32-desc">dev 줄기에서 작업 브랜치를 따로 떼어 커밋을 쌓고, PR을 열어 자동 검사와 동료 리뷰를 거친 뒤 dev에 합치는 흐름. 그 사이 다른 사람의 브랜치도 따로 진행된다.</desc>
+  <defs><marker id="web-32-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.trunk{stroke:#1d1d1a;stroke-width:6;fill:none;stroke-linecap:round}.br{stroke:#65645e;stroke-width:3;fill:none}.br2{stroke:#b9b6ac;stroke-width:3;fill:none}.c{fill:#fffefb;stroke:#1d1d1a;stroke-width:2.5}.cm{fill:#1d1d1a}.box{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.pr{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-32-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.tag{font:700 16px 'JetBrains Mono',monospace;fill:#1d1d1a}.tag2{font:600 14px 'JetBrains Mono',monospace;fill:#65645e}.label{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">따로 떼어 작업하고, 검사·리뷰를 거쳐 합친다</text>
+
+  <line class="trunk" x1="70" y1="330" x2="1210" y2="330"/><text class="tag" x="70" y="370">dev</text>
+  <circle class="cm" cx="160" cy="330" r="10"/><circle class="cm" cx="1040" cy="330" r="12"/>
+
+  <path class="br" d="M160 330 C 220 330, 220 200, 280 200 L 760 200 C 820 200, 820 330, 1040 330"/>
+  <text class="tag2" x="290" y="182">feat/study-apply-limit</text>
+  <circle class="c" cx="340" cy="200" r="9"/><circle class="c" cx="440" cy="200" r="9"/><circle class="c" cx="540" cy="200" r="9"/>
+  <text class="sub" x="312" y="236">커밋: 규칙</text><text class="sub" x="414" y="236">커밋: 테스트</text><text class="sub" x="510" y="236">커밋: 화면</text>
+
+  <path class="br2" d="M420 330 C 470 330, 470 450, 520 450 L 900 450"/>
+  <text class="tag2" x="540" y="484">fix/login-redirect (다른 사람, 따로 진행 중)</text>
+  <circle class="c" cx="620" cy="450" r="8"/><circle class="c" cx="760" cy="450" r="8"/>
+
+  <rect class="pr" x="590" y="90" width="300" height="84" rx="10"/><text class="inv" x="610" y="120">PR 열기 → dev</text><text class="invsub" x="610" y="144">무엇을·왜·영향 범위·확인 방법</text><text class="invsub" x="610" y="164">자동 검사(린트·타입·테스트)</text>
+  <line class="flow" x1="640" y1="176" x2="640" y2="194"/>
+  <rect class="box" x="920" y="90" width="310" height="84" rx="10"/><text class="label" x="940" y="120">코드 리뷰</text><text class="sub" x="940" y="144">동료가 읽고 질문·수정 요청</text><text class="sub" x="940" y="164">승인되면 병합 → 브랜치 삭제</text>
+  <line class="flow" x1="892" y1="132" x2="918" y2="132"/>
+  <line class="flow" x1="1040" y1="176" x2="1040" y2="314"/>
+  <text class="sub" x="50" y="530">※ 브랜치 이름 규칙(feat/·fix/·refactor/·docs/·chore/·hotfix/)은 FORIF 프론트 GIT_WORKFLOW.md 기준, 예시 이름은 설명용</text>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" role="img" aria-labelledby="web-30-title web-30-desc">
+  <title id="web-30-title">FORIF 프론트 모노레포 구조</title>
+  <desc id="web-30-desc">하나의 저장소 안에 앱 두 개(web, admin)와 공통 패키지(core, ui, assets, 설정 패키지들)가 있고, 앱은 패키지를 가져다 쓰지만 패키지는 앱을 모르며, ui는 API를 부르지 않는다는 규칙과 Turborepo가 바뀐 부분만 다시 빌드한다는 내용을 담은 그림</desc>
+  <defs><marker id="web-30-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.repo{fill:none;stroke:#1d1d1a;stroke-width:2}.app{fill:#1d1d1a}.pkg{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.cfg{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-30-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.zl{font:700 15px 'JetBrains Mono',monospace;fill:#1d1d1a}.inv{font:700 18px 'JetBrains Mono',monospace;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.label{font:700 16px 'JetBrains Mono',monospace;fill:#1d1d1a}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.rule{font:600 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="580"/>
+  <text class="title" x="50" y="56">저장소 하나, 앱 둘, 공통 부품 여럿</text>
+  <rect class="repo" x="50" y="80" width="760" height="440" rx="14"/><text class="zl" x="70" y="108">forif-frontend/  (pnpm + Turborepo)</text>
+
+  <text class="zl" x="70" y="150">apps/</text>
+  <rect class="app" x="70" y="164" width="330" height="96" rx="10"/><text class="inv" x="92" y="198">web</text><text class="invsub" x="92" y="226">부원용 · 스터디 목록·신청·마이페이지</text>
+  <rect class="app" x="460" y="164" width="330" height="96" rx="10"/><text class="inv" x="482" y="198">admin</text><text class="invsub" x="482" y="226">운영진용 · 승인·회비·알림톡</text>
+
+  <line class="flow" x1="235" y1="262" x2="235" y2="326"/><line class="flow" x1="625" y1="262" x2="625" y2="326"/>
+  <text class="zl" x="70" y="316">packages/</text>
+  <rect class="pkg" x="70" y="328" width="230" height="96" rx="10"/><text class="label" x="90" y="360">core</text><text class="sub" x="90" y="386">API client · 타입 · Zod</text><text class="sub" x="90" y="408">스키마 · 상태 규칙</text>
+  <rect class="pkg" x="315" y="328" width="230" height="96" rx="10"/><text class="label" x="335" y="360">ui</text><text class="sub" x="335" y="386">버튼·카드·표 같은</text><text class="sub" x="335" y="408">화면 조각</text>
+  <rect class="pkg" x="560" y="328" width="230" height="96" rx="10"/><text class="label" x="580" y="360">assets</text><text class="sub" x="580" y="386">로고·이미지</text>
+  <rect class="cfg" x="70" y="440" width="720" height="60" rx="10"/><text class="label" x="90" y="476">eslint-config · typescript-config · tailwind-config · jest-presets</text>
+
+  <text class="rule" x="850" y="130">지켜야 할 방향</text>
+  <text class="sub" x="850" y="164">① 앱 → 패키지는 OK</text>
+  <text class="sub" x="850" y="190">② 패키지 → 앱은 금지 (패키지는 앱을 모른다)</text>
+  <text class="sub" x="850" y="216">③ web ↔ admin 서로 가져오기 금지</text>
+  <text class="sub" x="850" y="242">④ ui는 API·업무 규칙 없이 화면만</text>
+
+  <text class="rule" x="850" y="310">왜 한 저장소에?</text>
+  <text class="sub" x="850" y="344">· API 타입을 한 번 고치면 두 앱이 함께 맞춰짐</text>
+  <text class="sub" x="850" y="370">· 설정(린트·TS)을 한 곳에서</text>
+  <text class="sub" x="850" y="396">· Turborepo가 바뀐 부분만 다시 검사·빌드</text>
+  <text class="sub" x="50" y="556">※ 폴더 이름은 FORIF 프론트 저장소 기준 (Storybook 등 일부 생략)</text>
+</svg>

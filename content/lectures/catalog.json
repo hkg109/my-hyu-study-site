@@ -109,46 +109,6 @@
               "id": "subject-web-architecture",
               "name": "아키텍처와 실전",
               "order": 3
-            },
-            {
-              "id": "subject-cp-00-plan",
-              "name": "03 AI 협업",
-              "order": 13
-            },
-            {
-              "id": "subject-cp-01-web",
-              "name": "01 웹앱 지도",
-              "order": 11
-            },
-            {
-              "id": "subject-cp-02-frontend",
-              "name": "04 Next.js",
-              "order": 14
-            },
-            {
-              "id": "subject-cp-03-backend",
-              "name": "05 React UI",
-              "order": 15
-            },
-            {
-              "id": "subject-cp-04-database",
-              "name": "06 Supabase",
-              "order": 16
-            },
-            {
-              "id": "subject-cp-05-realtime",
-              "name": "07 인증·권한",
-              "order": 17
-            },
-            {
-              "id": "subject-cp-06-features",
-              "name": "08 디버깅",
-              "order": 18
-            },
-            {
-              "id": "subject-cp-07-operations",
-              "name": "02 GitHub 협업",
-              "order": 12
             }
           ]
         },

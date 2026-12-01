@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" role="img" aria-labelledby="web-33-title web-33-desc">
+  <title id="web-33-title">스터디 신청 버튼 하나가 지나가는 길</title>
+  <desc id="web-33-desc">부원이 신청 버튼을 누르면 화면의 폼 검사, Next.js 서버 액션의 로그인 확인, API client의 요청, Spring 서버의 토큰 필터, 컨트롤러, 서비스의 기간·중복 검사, DB 저장과 UNIQUE 확인을 거쳐 응답이 돌아오고 화면이 바뀌는 열 단계를 세로로 나열한 그림</desc>
+  <defs><marker id="web-33-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.lane{fill:#efede7}.lane2{fill:#f7f6f2}.step{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.hot{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-33-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.ln{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.invsub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.err{font:500 12px 'JetBrains Mono',monospace;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="700"/>
+  <text class="title" x="50" y="56">"신청하기" 한 번 = 열 개의 관문</text>
+  <rect class="lane" x="40" y="80" width="300" height="580" rx="10"/><text class="ln" x="60" y="106">브라우저</text>
+  <rect class="lane2" x="340" y="80" width="300" height="580"/><text class="ln" x="360" y="106">Next.js 서버 (web)</text>
+  <rect class="lane" x="640" y="80" width="320" height="580" rx="10"/><text class="ln" x="660" y="106">Spring API 서버</text>
+  <rect class="lane2" x="960" y="80" width="280" height="580"/><text class="ln" x="980" y="106">MySQL</text>
+
+  <rect class="step" x="60" y="124" width="260" height="66" rx="8"/><text class="label" x="76" y="150">① 버튼 클릭</text><text class="sub" x="76" y="172">1지망 스터디 + 지원 동기</text>
+  <rect class="step" x="60" y="206" width="260" height="66" rx="8"/><text class="label" x="76" y="232">② 폼 검사 (Zod)</text><text class="sub" x="76" y="254">빈칸이면 칸 옆에 안내</text>
+  <line class="flow" x1="190" y1="192" x2="190" y2="204"/>
+  <path class="flow" d="M322 239 L360 239 L360 288 L378 288"/>
+  <rect class="step" x="380" y="256" width="240" height="66" rx="8"/><text class="label" x="396" y="282">③ 서버 액션</text><text class="sub" x="396" y="304">로그인 세션 있나?</text>
+  <rect class="step" x="380" y="338" width="240" height="66" rx="8"/><text class="label" x="396" y="364">④ API client</text><text class="sub" x="396" y="386">POST /api/v1/users/apply</text>
+  <line class="flow" x1="500" y1="324" x2="500" y2="336"/>
+  <path class="flow" d="M622 371 L650 371 L650 168 L678 168"/>
+  <rect class="step" x="680" y="134" width="260" height="66" rx="8"/><text class="label" x="696" y="160">⑤ 토큰 필터 (②-11)</text><text class="err" x="696" y="184">없음·만료 → 401</text>
+  <rect class="step" x="680" y="216" width="260" height="66" rx="8"/><text class="label" x="696" y="242">⑥ Controller</text><text class="sub" x="696" y="264">입력 형식 · 사용자 번호는 토큰에서</text>
+  <line class="flow" x1="810" y1="202" x2="810" y2="214"/>
+  <rect class="hot" x="680" y="298" width="260" height="112" rx="8"/><text class="inv" x="696" y="324">⑦ Service 규칙 검사</text><text class="invsub" x="696" y="348">신청 기간인가 → FOR123/124</text><text class="invsub" x="696" y="370">스터디 있나 → FOR022</text><text class="invsub" x="696" y="392">이미 1지망 냈나 → FOR010</text>
+  <line class="flow" x1="810" y1="284" x2="810" y2="296"/>
+  <path class="flow" d="M942 354 L978 354"/>
+  <rect class="step" x="980" y="320" width="240" height="90" rx="8"/><text class="label" x="996" y="346">⑧ INSERT tb_user_apply</text><text class="sub" x="996" y="370">UNIQUE(연도·학기·신청자)</text><text class="sub" x="996" y="392">동시 중복도 여기서 차단</text>
+  <path class="flow" d="M1100 412 L1100 470 L942 470"/>
+  <rect class="step" x="680" y="436" width="260" height="66" rx="8"/><text class="label" x="696" y="462">⑨ 응답 (공통 봉투)</text><text class="sub" x="696" y="484">200 · message · data</text>
+  <path class="flow" d="M678 469 L340 469 L340 560 L322 560"/>
+  <rect class="step" x="60" y="526" width="260" height="66" rx="8"/><text class="label" x="76" y="552">⑩ 화면 바꾸기</text><text class="sub" x="76" y="574">"신청 완료" · 마이페이지 반영</text>
+  <text class="sub" x="380" y="620">어느 관문에서 막혔는지 = 어디를 고칠지 (③-9 디버깅)</text>
+  <text class="sub" x="50" y="686">※ FORIF web의 서버 액션과 백엔드 UserApplyService를 간추린 것 · 오류 코드는 일부만 표시</text>
+</svg>

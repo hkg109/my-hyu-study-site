@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="web-31-title web-31-desc">
+  <title id="web-31-title">FORIF 백엔드 배포 파이프라인</title>
+  <desc id="web-31-desc">개발자가 release 브랜치에 올리면 GitHub Actions가 빌드와 테스트(실제 MySQL에 마이그레이션 적용 포함)를 하고, 통과하면 EC2로 새 JAR를 보내 컨테이너를 다시 만들고, 상태 확인 주소가 200을 줄 때까지 확인하며, 실패하면 직전 버전으로 자동으로 되돌린다. 아래에는 프론트가 dev는 미리보기, release는 실제 배포로 Vercel에 올라가는 흐름이 있다.</desc>
+  <defs><marker id="web-31-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.ci{fill:#1d1d1a}.ok{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.bad{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-31-arrow)}.dash{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#web-31-arrow)}.sep{stroke:#d8d5cc;stroke-width:1.5}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sec{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 12px 'JetBrains Mono',monospace;fill:#65645e}.step{font:600 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="50" y="56">올리면 자동으로 검사하고, 배포하고, 확인하고, 안 되면 되돌린다</text>
+
+  <text class="sec" x="50" y="100">A · 백엔드 (GitHub Actions → EC2)</text>
+  <rect class="node" x="50" y="120" width="170" height="110" rx="10"/><text class="label" x="68" y="152">release에 push</text><text class="sub" x="68" y="178">PR 병합으로만</text><text class="sub" x="68" y="200">들어온다</text>
+  <line class="flow" x1="222" y1="175" x2="258" y2="175"/>
+  <rect class="ci" x="260" y="120" width="230" height="110" rx="10"/><text class="inv" x="278" y="152">① 빌드 + 테스트</text><text class="invsub" x="278" y="178">실제 MySQL(컨테이너)에</text><text class="invsub" x="278" y="200">마이그레이션까지 적용해 봄</text>
+  <line class="flow" x1="492" y1="175" x2="528" y2="175"/>
+  <rect class="ci" x="530" y="120" width="230" height="110" rx="10"/><text class="inv" x="548" y="152">② EC2로 보내기</text><text class="invsub" x="548" y="178">새 JAR 전송·교체</text><text class="invsub" x="548" y="200">직전 JAR는 백업(5개)</text>
+  <line class="flow" x1="762" y1="175" x2="798" y2="175"/>
+  <rect class="ci" x="800" y="120" width="200" height="110" rx="10"/><text class="inv" x="818" y="152">③ 컨테이너</text><text class="invsub" x="818" y="178">Docker로</text><text class="invsub" x="818" y="200">다시 만들기</text>
+  <line class="flow" x1="1002" y1="175" x2="1038" y2="175"/>
+  <rect class="ok" x="1040" y="120" width="190" height="110" rx="10"/><text class="label" x="1058" y="152">④ 상태 확인</text><text class="mono" x="1058" y="178">…/semesters/current</text><text class="sub" x="1058" y="200">200이면 성공</text>
+  <path class="dash" d="M1135 232 L1135 270"/>
+  <rect class="bad" x="800" y="272" width="430" height="70" rx="10"/><text class="label" x="820" y="302">200이 안 오면 → 직전 JAR로 자동 롤백</text><text class="sub" x="820" y="326">단, Flyway가 이미 DB를 바꿨다면 DB는 안 되돌아감 → 직접 확인</text>
+  <text class="sub" x="260" y="262">① 실패 → 여기서 멈춤 (서버는 그대로)</text>
+  <text class="sub" x="260" y="286">배포는 한 번에 하나씩 (겹치면 서로 덮어씀)</text>
+
+  <line class="sep" x1="50" y1="380" x2="1230" y2="380"/>
+  <text class="sec" x="50" y="422">B · 프론트 (Vercel)</text>
+  <rect class="node" x="50" y="442" width="200" height="90" rx="10"/><text class="label" x="68" y="474">feat/… 브랜치</text><text class="sub" x="68" y="500">작업 하나</text>
+  <line class="flow" x1="252" y1="487" x2="318" y2="487"/><text class="step" x="262" y="476">PR</text>
+  <rect class="ok" x="320" y="442" width="270" height="90" rx="10"/><text class="label" x="338" y="474">dev</text><text class="sub" x="338" y="500">PR 검사(린트·타입·테스트)</text><text class="sub" x="338" y="520">+ 미리보기 주소에서 확인</text>
+  <line class="flow" x1="592" y1="487" x2="658" y2="487"/><text class="step" x="602" y="476">PR</text>
+  <rect class="ci" x="660" y="442" width="260" height="90" rx="10"/><text class="inv" x="678" y="474">release</text><text class="invsub" x="678" y="500">실제 서비스로 배포</text><text class="invsub" x="678" y="520">운영 확인</text>
+  <line class="flow" x1="922" y1="487" x2="988" y2="487"/>
+  <rect class="node" x="990" y="442" width="240" height="90" rx="10"/><text class="label" x="1008" y="474">main</text><text class="sub" x="1008" y="500">"배포 완료" 기준선</text>
+  <text class="sub" x="50" y="600">※ FORIF 백엔드 deploy.yml과 프론트 GIT_WORKFLOW.md를 간추린 것 · 서버 주소·키는 적지 않음</text>
+</svg>
