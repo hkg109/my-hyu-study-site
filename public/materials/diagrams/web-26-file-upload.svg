@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-26-title web-26-desc">
+  <title id="web-26-title">파일은 저장소에, DB에는 열쇠 이름만</title>
+  <desc id="web-26-desc">브라우저가 이미지를 multipart로 서버에 보내면 서버가 크기와 종류를 검사한 뒤 파일 저장소에 넣고, DB에는 파일 자체가 아니라 파일을 찾는 열쇠 이름만 저장하며, 볼 때는 파일 주소로 따로 불러오는 흐름</desc>
+  <defs><marker id="web-26-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.server{fill:#1d1d1a}.store{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-26-arrow)}.dash{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#web-26-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#1d1d1a}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">파일은 파일 저장소에, DB에는 "어디 있는지"만</text>
+
+  <rect class="node" x="50" y="110" width="250" height="130" rx="12"/><text class="label" x="74" y="146">브라우저</text><text class="sub" x="74" y="174">스터디 썸네일 선택</text><text class="mono" x="74" y="204">multipart/form-data</text>
+  <line class="flow" x1="302" y1="175" x2="418" y2="175"/><text class="step" x="316" y="162">① 파일 + 글</text>
+
+  <rect class="server" x="420" y="90" width="340" height="190" rx="12"/><text class="inv" x="444" y="128">FORIF 서버</text>
+  <text class="invsub" x="444" y="162">② 크기 검사 — 파일당 5MB, 요청당 20MB</text><text class="invsub" x="444" y="188">③ 종류 검사 — 이미지가 맞나</text><text class="invsub" x="444" y="214">④ 겹치지 않는 새 이름 붙이기</text><text class="invsub" x="444" y="240">⑤ 저장 실패·롤백 시 올린 파일 회수</text>
+
+  <line class="flow" x1="762" y1="140" x2="898" y2="140"/><text class="step" x="776" y="128">파일 자체</text>
+  <rect class="store" x="900" y="90" width="330" height="100" rx="12"/><text class="label" x="924" y="126">파일 저장소</text><text class="sub" x="924" y="154">서버 폴더 (설정에 따라 다른 저장소)</text>
+  <line class="flow" x1="762" y1="250" x2="898" y2="250"/><text class="step" x="776" y="238">열쇠 이름만</text>
+  <rect class="node" x="900" y="210" width="330" height="100" rx="12"/><text class="label" x="924" y="246">DB (tb_study)</text><text class="mono" x="924" y="276">thumbnail_image = "studies/ab12….png"</text>
+
+  <rect class="node" x="50" y="370" width="250" height="110" rx="12"/><text class="label" x="74" y="406">다른 부원 화면</text><text class="sub" x="74" y="434">썸네일 보여 주기</text>
+  <path class="dash" d="M302 425 L1256 425 L1256 140 L1234 140"/><text class="step" x="520" y="414">⑥ GET /api/v1/files/studies/ab12….png 로 따로 불러옴</text>
+  <text class="sub" x="50" y="530">※ 크기 제한·경로는 FORIF 설정·FileController 기준, 파일 이름은 설명용 예시</text>
+</svg>

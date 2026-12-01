@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="web-24-title web-24-desc">
+  <title id="web-24-title">JWT의 세 부분과 FORIF 토큰의 일생</title>
+  <desc id="web-24-desc">위쪽은 JWT를 머리, 내용, 서명 세 부분으로 나누고 내용에 사용자 번호, 역할, 종류, 만료 시각이 들어 있음을 보여 준다. 아래쪽은 액세스 토큰 1시간, 리프레시 토큰 30일과 Redis 보관, 갱신 시 교체, 로그아웃 시 블랙리스트 등록 흐름을 보여 준다.</desc>
+  <defs><marker id="web-24-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.part{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.sig{fill:#1d1d1a}.store{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.bad{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-24-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sec{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.dot{font:800 30px 'JetBrains Mono',monospace;fill:#1d1d1a}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="640"/>
+  <text class="title" x="50" y="56">JWT = 누구나 읽을 수 있지만, 아무도 고칠 수 없는 출입증</text>
+
+  <rect class="part" x="50" y="90" width="300" height="170" rx="12"/><text class="label" x="74" y="124">① 머리 (header)</text><text class="mono" x="74" y="160">{ "alg": "HS…" }</text><text class="sub" x="74" y="200">어떤 방식으로 도장을</text><text class="sub" x="74" y="222">찍었는지</text>
+  <text class="dot" x="362" y="186">.</text>
+  <rect class="part" x="390" y="90" width="430" height="170" rx="12"/><text class="label" x="414" y="124">② 내용 (payload) — 누구나 해독 가능</text>
+  <text class="mono" x="414" y="158">"sub":  "1234"     ← 부원 번호</text><text class="mono" x="414" y="182">"role": "USER"     ← 역할</text><text class="mono" x="414" y="206">"type": "access"</text><text class="mono" x="414" y="230">"exp":  1735…      ← 만료 시각</text>
+  <text class="dot" x="832" y="186">.</text>
+  <rect class="sig" x="860" y="90" width="370" height="170" rx="12"/><text class="inv" x="884" y="124">③ 서명 (signature)</text><text class="invsub" x="884" y="160">①+②를 서버만 아는 비밀(JWT_SECRET)로</text><text class="invsub" x="884" y="184">도장 찍은 값</text><text class="invsub" x="884" y="222">②를 한 글자라도 고치면 도장이 안 맞음</text>
+
+  <text class="sec" x="50" y="318">FORIF 토큰의 일생</text>
+  <rect class="part" x="50" y="340" width="260" height="120" rx="12"/><text class="label" x="74" y="374">액세스 토큰</text><text class="sub" x="74" y="402">수명 1시간</text><text class="sub" x="74" y="426">매 요청 헤더에</text>
+  <rect class="part" x="50" y="480" width="260" height="120" rx="12"/><text class="label" x="74" y="514">리프레시 토큰</text><text class="sub" x="74" y="542">수명 30일</text><text class="sub" x="74" y="566">HttpOnly 쿠키</text>
+  <line class="flow" x1="312" y1="540" x2="408" y2="540"/><text class="step" x="322" y="528">갱신 요청</text>
+  <rect class="store" x="410" y="480" width="380" height="120" rx="12"/><text class="label" x="434" y="514">Redis에 보관된 리프레시 토큰</text><text class="sub" x="434" y="542">맞으면 → 새 액세스 + 새 리프레시 발급</text><text class="sub" x="434" y="566">옛 리프레시는 폐기 (교체, rotation)</text>
+  <line class="flow" x1="312" y1="400" x2="858" y2="400"/><text class="step" x="560" y="388">로그아웃</text>
+  <rect class="bad" x="860" y="340" width="370" height="120" rx="12"/><text class="label" x="884" y="374">Redis 블랙리스트</text><text class="sub" x="884" y="402">남은 수명 동안 "이 액세스 토큰 거절"</text><text class="sub" x="884" y="426">+ 리프레시 토큰 삭제</text>
+  <text class="sub" x="860" y="510">Redis = 빨리 읽고, 시간이 지나면</text><text class="sub" x="860" y="534">스스로 지워지는 메모리 저장소</text>
+  <text class="sub" x="50" y="626">※ 수명·항목 이름은 FORIF JwtProvider·RefreshTokenService 기준 · 서명 비밀 값은 적지 않음</text>
+</svg>

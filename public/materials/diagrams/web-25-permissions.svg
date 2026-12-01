@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-25-title web-25-desc">
+  <title id="web-25-title">FORIF 권한 다섯 단계와 판단 근거</title>
+  <desc id="web-25-desc">손님, 부원, 멘토, 운영진, 회장단 다섯 단계를 왼쪽에서 오른쪽으로 놓고, 각각 무엇으로 판단하는지와 할 수 있는 일의 예, 막혔을 때 돌아오는 오류 코드를 적은 그림</desc>
+  <style>.bg{fill:#f7f6f2}.card{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.top{fill:#1d1d1a}.how{fill:#e4e1d8}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.name{font:700 20px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.iname{font:700 20px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.h{font:700 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.ih{font:700 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#b9b6ac}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.isub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#65645e}.imono{font:500 13px 'JetBrains Mono',monospace;fill:#d8d5cc}.note{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">"누구인가"(인증) 다음엔 "무엇을 해도 되나"(권한)</text>
+
+  <rect class="card" x="50" y="90" width="220" height="400" rx="12"/><text class="name" x="70" y="128">손님</text><text class="h" x="70" y="160">판단 근거</text><text class="sub" x="70" y="184">토큰 없음</text>
+  <rect class="how" x="62" y="204" width="196" height="1"/><text class="h" x="70" y="232">할 수 있는 일</text><text class="sub" x="70" y="256">스터디 목록·상세</text><text class="sub" x="70" y="280">공지 보기</text>
+  <text class="h" x="70" y="420">막히면</text><text class="mono" x="70" y="444">401 · FOR017</text><text class="mono" x="70" y="466">토큰이 없습니다</text>
+
+  <rect class="card" x="290" y="90" width="220" height="400" rx="12"/><text class="name" x="310" y="128">부원</text><text class="h" x="310" y="160">판단 근거</text><text class="sub" x="310" y="184">토큰 role = USER</text>
+  <rect class="how" x="302" y="204" width="196" height="1"/><text class="h" x="310" y="232">할 수 있는 일</text><text class="sub" x="310" y="256">스터디 신청</text><text class="sub" x="310" y="280">마이페이지</text><text class="sub" x="310" y="304">해커톤 참가</text>
+  <text class="h" x="310" y="420">막히면</text><text class="mono" x="310" y="444">401 · FOR018/019</text><text class="mono" x="310" y="466">무효·만료 토큰</text>
+
+  <rect class="card" x="530" y="90" width="220" height="400" rx="12"/><text class="name" x="550" y="128">멘토</text><text class="h" x="550" y="160">판단 근거</text><text class="sub" x="550" y="184">부원 + 이 스터디의</text><text class="sub" x="550" y="206">멘토로 DB에 있음</text>
+  <rect class="how" x="542" y="222" width="196" height="1"/><text class="h" x="550" y="250">할 수 있는 일</text><text class="sub" x="550" y="274">내 스터디 출석·관리</text><text class="sub" x="550" y="298">개설 신청 취소</text>
+  <text class="h" x="550" y="420">막히면</text><text class="mono" x="550" y="444">403 · FOR021</text><text class="mono" x="550" y="466">해당 스터디 멘토 아님</text>
+
+  <rect class="card" x="770" y="90" width="220" height="400" rx="12"/><text class="name" x="790" y="128">운영진</text><text class="h" x="790" y="160">판단 근거</text><text class="sub" x="790" y="184">토큰 role = ADMIN</text><text class="sub" x="790" y="206">+ 운영진 계정 존재</text>
+  <rect class="how" x="782" y="222" width="196" height="1"/><text class="h" x="790" y="250">할 수 있는 일</text><text class="sub" x="790" y="274">스터디 승인·반려</text><text class="sub" x="790" y="298">공지·알림톡</text><text class="mono" x="790" y="330">hasRole('ADMIN')</text>
+  <text class="h" x="790" y="420">막히면</text><text class="mono" x="790" y="444">403 · FOR020</text><text class="mono" x="790" y="466">권한이 없습니다</text>
+
+  <rect class="top" x="1010" y="90" width="220" height="400" rx="12"/><text class="iname" x="1030" y="128">회장단</text><text class="ih" x="1030" y="160">판단 근거</text><text class="isub" x="1030" y="184">운영진 + 소속이</text><text class="isub" x="1030" y="206">회장·부회장</text>
+  <rect x="1022" y="222" width="196" height="1" fill="#65645e"/><text class="ih" x="1030" y="250">할 수 있는 일</text><text class="isub" x="1030" y="274">운영진 팀 관리</text><text class="isub" x="1030" y="298">학기 전환 (회장)</text>
+  <text class="ih" x="1030" y="420">막히면</text><text class="imono" x="1030" y="444">403</text>
+
+  <text class="note" x="50" y="530">401 = "누군지 모르겠다"(다시 로그인) · 403 = "누군진 알지만 이건 안 된다"(로그인해도 소용없음)</text>
+  <text class="note" x="50" y="556">멘토는 따로 계정·역할이 없다 — 요청마다 "이 스터디의 멘토인가"를 DB 관계로 확인한다</text>
+  <text class="mono" x="50" y="586">※ 역할·오류 코드는 FORIF 백엔드 코드 기준, 할 수 있는 일은 일부만 표시</text>
+</svg>
