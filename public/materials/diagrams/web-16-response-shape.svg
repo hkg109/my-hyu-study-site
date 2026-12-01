@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-16-title web-16-desc">
+  <title id="web-16-title">FORIF 응답 세 가지 모양</title>
+  <desc id="web-16-desc">같은 겉모양(timestamp, data, error_code, message) 안에 성공 목록, 입력값 검증 실패, 찾을 수 없음이 어떻게 담기는지 세 개의 응답을 나란히 놓은 그림</desc>
+  <style>.bg{fill:#f7f6f2}.card{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.head{fill:#1d1d1a}.hl{fill:#e4e1d8}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.dim{font:500 14px 'JetBrains Mono',monospace;fill:#929087}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">겉봉투는 늘 같고, 내용(data)만 달라진다</text>
+
+  <rect class="card" x="40" y="90" width="390" height="460" rx="12"/><rect class="head" x="40" y="90" width="390" height="46" rx="12"/><rect class="head" x="40" y="116" width="390" height="20"/>
+  <text class="inv" x="60" y="120">200 · 스터디 목록 성공</text>
+  <text class="dim" x="60" y="170">{ "timestamp": 1764…,</text>
+  <rect class="hl" x="56" y="182" width="360" height="236" rx="6"/>
+  <text class="mono" x="66" y="204">"data": {</text>
+  <text class="mono" x="84" y="230">"content": [ {…}, {…} ],</text>
+  <text class="mono" x="84" y="256">"next_cursor": 42,</text>
+  <text class="mono" x="84" y="282">"has_next": true,</text>
+  <text class="mono" x="84" y="308">"total_elements": 57,</text>
+  <text class="mono" x="84" y="334">"current_page": null,</text>
+  <text class="mono" x="84" y="360">"total_pages": null</text>
+  <text class="mono" x="66" y="386">},</text>
+  <text class="dim" x="60" y="440">"error_code": null,</text>
+  <text class="dim" x="60" y="466">"message": "Success" }</text>
+  <text class="sub" x="60" y="526">data 안에 목록 + 다음 페이지 정보</text>
+
+  <rect class="card" x="445" y="90" width="390" height="460" rx="12"/><rect class="head" x="445" y="90" width="390" height="46" rx="12"/><rect class="head" x="445" y="116" width="390" height="20"/>
+  <text class="inv" x="465" y="120">400 · 입력값 검증 실패</text>
+  <text class="dim" x="465" y="170">{ "timestamp": 1764…,</text>
+  <rect class="hl" x="461" y="182" width="360" height="160" rx="6"/>
+  <text class="mono" x="471" y="204">"data": [</text>
+  <text class="mono" x="489" y="230">{ "field": "intro",</text>
+  <text class="mono" x="507" y="256">"message": "10자 이상",</text>
+  <text class="mono" x="507" y="282">"rejected_value": "안녕" }</text>
+  <text class="mono" x="471" y="308">],</text>
+  <text class="mono" x="465" y="370">"error_code": "FOR003-400",</text>
+  <text class="mono" x="465" y="396">"message": "입력값 검증에</text>
+  <text class="mono" x="465" y="420">           실패했습니다." }</text>
+  <text class="sub" x="465" y="526">data 안에 칸별 오류 목록 → 칸 옆에 표시</text>
+
+  <rect class="card" x="850" y="90" width="390" height="460" rx="12"/><rect class="head" x="850" y="90" width="390" height="46" rx="12"/><rect class="head" x="850" y="116" width="390" height="20"/>
+  <text class="inv" x="870" y="120">404 · 없는 스터디</text>
+  <text class="dim" x="870" y="170">{ "timestamp": 1764…,</text>
+  <text class="mono" x="870" y="204">"data": null,</text>
+  <rect class="hl" x="866" y="218" width="360" height="70" rx="6"/>
+  <text class="mono" x="876" y="242">"error_code": "FOR022-404",</text>
+  <text class="mono" x="876" y="270">"message": "스터디가 존재하지 않습니다." }</text>
+  <text class="sub" x="870" y="526">error_code로 원인 구분, message는 보여 주기용</text>
+  <text class="sub" x="40" y="584">※ 항목 이름·오류 코드는 FORIF 백엔드 코드 기준, 값(숫자·문구 일부)은 설명용 예시</text>
+</svg>

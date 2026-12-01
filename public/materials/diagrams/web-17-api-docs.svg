@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" role="img" aria-labelledby="web-17-title web-17-desc">
+  <title id="web-17-title">API 문서 한 항목 읽는 순서</title>
+  <desc id="web-17-desc">API 문서 화면의 한 항목을 메서드와 경로, 설명, 인증, 파라미터, 요청 본문, 응답 예시, 직접 호출 버튼의 일곱 부분으로 나누어 번호를 붙인 그림</desc>
+  <style>.bg{fill:#f7f6f2}.doc{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.row{fill:#f0eee8}.verb{fill:#1d1d1a}.badge{fill:#1d1d1a}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'JetBrains Mono',monospace;fill:#f7f6f2}.code{font:600 17px 'JetBrains Mono',monospace;fill:#1d1d1a}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.label{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.num{font:800 15px 'JetBrains Mono',monospace;fill:#f7f6f2}.note{font:600 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="680"/>
+  <text class="title" x="50" y="56">API 문서(Scalar·Swagger) 한 항목 읽는 순서</text>
+  <rect class="doc" x="50" y="86" width="760" height="560" rx="14"/>
+  <rect class="verb" x="74" y="108" width="80" height="34" rx="6"/><text class="inv" x="114" y="131" text-anchor="middle">GET</text><text class="code" x="170" y="132">/api/v1/studies</text>
+  <text class="label" x="74" y="176">스터디 목록 조회</text><text class="sub" x="74" y="200">cursor 또는 page 중 하나를 사용하세요. 연도/학기/난이도/태그/…로 필터링</text>
+  <text class="sub" x="620" y="131">🔓 인증 필요 없음</text>
+  <rect class="row" x="74" y="220" width="712" height="160" rx="8"/><text class="label" x="90" y="246">Query Parameters</text>
+  <text class="mono" x="90" y="274">cursor     integer   이전 페이지의 마지막 스터디 ID</text>
+  <text class="mono" x="90" y="300">page       integer   페이지 번호, 0부터 시작</text>
+  <text class="mono" x="90" y="326">size       integer   페이지 당 항목 수 (기본 20)</text>
+  <text class="mono" x="90" y="352">year · semester · difficulties · tags · recruit_status · search</text>
+  <rect class="row" x="74" y="394" width="712" height="54" rx="8"/><text class="label" x="90" y="426">Request Body</text><text class="sub" x="230" y="426">없음 (GET) — POST·PATCH면 여기에 JSON 모양이 나온다</text>
+  <rect class="row" x="74" y="462" width="712" height="120" rx="8"/><text class="label" x="90" y="488">Responses</text>
+  <text class="mono" x="90" y="516">200  { "data": { "content": [StudyResponse…], "next_cursor": …, … } }</text>
+  <text class="mono" x="90" y="542">400  FOR005-400 파라미터 타입이 올바르지 않습니다</text>
+  <text class="mono" x="90" y="568">…</text>
+  <rect x="640" y="598" width="146" height="34" rx="8" fill="#1d1d1a"/><text class="inv" x="713" y="621" text-anchor="middle">Try it ▶</text>
+
+  <circle class="badge" cx="840" cy="125" r="15"/><text class="num" x="840" y="130" text-anchor="middle">1</text><text class="note" x="866" y="130">메서드 + 경로 — 무엇을 어디에</text>
+  <circle class="badge" cx="840" cy="185" r="15"/><text class="num" x="840" y="190" text-anchor="middle">2</text><text class="note" x="866" y="190">요약·설명 — 언제 쓰는지, 주의점</text>
+  <circle class="badge" cx="840" cy="245" r="15"/><text class="num" x="840" y="250" text-anchor="middle">3</text><text class="note" x="866" y="250">인증 — 로그인·권한이 필요한가 (🔒)</text>
+  <circle class="badge" cx="840" cy="305" r="15"/><text class="num" x="840" y="310" text-anchor="middle">4</text><text class="note" x="866" y="310">파라미터 — 경로·쿼리에 넣을 값</text>
+  <circle class="badge" cx="840" cy="425" r="15"/><text class="num" x="840" y="430" text-anchor="middle">5</text><text class="note" x="866" y="430">요청 본문 — 보낼 JSON의 모양</text>
+  <circle class="badge" cx="840" cy="520" r="15"/><text class="num" x="840" y="525" text-anchor="middle">6</text><text class="note" x="866" y="525">응답 — 상태 코드별로 돌아오는 모양</text>
+  <circle class="badge" cx="840" cy="615" r="15"/><text class="num" x="840" y="620" text-anchor="middle">7</text><text class="note" x="866" y="620">직접 호출 — 문서에서 바로 보내 보기</text>
+  <text class="sub" x="50" y="666">※ 설명 문구와 파라미터는 FORIF StudyController 기준으로 간추린 것 (화면 모양은 단순화)</text>
+</svg>

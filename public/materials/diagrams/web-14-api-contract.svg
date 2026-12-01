@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-14-title web-14-desc">
+  <title id="web-14-title">API는 식당의 주문 규칙</title>
+  <desc id="web-14-desc">손님(클라이언트)은 메뉴판(API 문서)을 보고 정해진 주문서(요청)를 내고, 주방(서버) 안은 보지 않은 채 정해진 접시(응답)를 받는다. 메뉴에 없는 주문은 거절된다.</desc>
+  <defs><marker id="web-14-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.menu{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.kitchen{fill:#1d1d1a}.wall{stroke:#1d1d1a;stroke-width:4;stroke-dasharray:2 0}.flow{stroke:#1d1d1a;stroke-width:2.2;fill:none;marker-end:url(#web-14-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.head{font:800 19px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:800 19px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.step{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">API = 정해진 주문 규칙 — 주방 안은 몰라도 주문할 수 있다</text>
+
+  <rect class="node" x="50" y="150" width="250" height="170" rx="14"/><text class="head" x="175" y="190" text-anchor="middle">손님</text><text class="sub" x="175" y="216" text-anchor="middle">클라이언트</text><text class="sub" x="175" y="240" text-anchor="middle">(web · admin · 앱)</text>
+  <rect class="menu" x="70" y="380" width="210" height="150" rx="12"/><text class="head" x="175" y="414" text-anchor="middle">메뉴판</text><text class="sub" x="175" y="440" text-anchor="middle">API 문서 (Scalar)</text><text class="mono" x="88" y="474">GET /studies</text><text class="mono" x="88" y="500">POST /users/apply</text>
+  <line class="flow" x1="175" y1="378" x2="175" y2="324"/><text class="sub" x="188" y="358">보고 고른다</text>
+
+  <path class="flow" d="M302 200 H 676"/><text class="step" x="330" y="186">❶ 주문서 (요청)</text><text class="mono" x="330" y="222">GET /api/v1/studies?size=20</text>
+  <path class="flow" d="M676 290 H 302"/><text class="step" x="330" y="276">❷ 접시 (응답)</text><text class="mono" x="330" y="312">200 · { data: [ … ] }</text>
+
+  <line class="wall" x1="690" y1="110" x2="690" y2="560"/><text class="sub" x="700" y="130">창구 — 손님은 여기까지</text>
+  <rect class="kitchen" x="720" y="150" width="500" height="380" rx="14"/>
+  <text class="inv" x="750" y="192">주방 (서버)</text>
+  <text class="invsub" x="750" y="230">· 로그인했나? 권한 있나? 검사</text>
+  <text class="invsub" x="750" y="258">· 규칙 확인 (모집 기간, 중복 신청)</text>
+  <text class="invsub" x="750" y="286">· 창고(DB)에서 재료 꺼내기</text>
+  <text class="invsub" x="750" y="314">· 정해진 접시 모양(JSON)으로 담기</text>
+  <text class="invsub" x="750" y="370">주방 안을 어떻게 바꾸든 (Java → 다른 언어,</text>
+  <text class="invsub" x="750" y="396">MySQL → 다른 DB) 메뉴판만 같으면</text>
+  <text class="invsub" x="750" y="422">손님은 아무것도 바꿀 필요가 없다</text>
+  <text class="invsub" x="750" y="478">메뉴에 없는 주문 → 거절 (404, 400)</text>
+</svg>

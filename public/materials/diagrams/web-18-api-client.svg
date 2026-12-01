@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-18-title web-18-desc">
+  <title id="web-18-title">공통 API client가 대신 해 주는 일</title>
+  <desc id="web-18-desc">화면 컴포넌트가 api.get('studies')만 부르면, 공통 API client가 서버 주소를 붙이고 토큰을 넣어 요청하고, 401이 오면 토큰을 새로 받아 한 번 더 시도하며, 그래도 실패하면 로그인 화면으로 보내는 흐름</desc>
+  <defs><marker id="web-18-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.client{fill:#1d1d1a}.server{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.bad{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-18-arrow)}.dash{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#web-18-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">화면은 한 줄만, 나머지는 공통 API client가</text>
+  <rect class="node" x="50" y="120" width="260" height="110" rx="12"/><text class="label" x="70" y="156">화면 컴포넌트</text><text class="mono" x="70" y="186">api.get("api/v1/studies")</text><text class="mono" x="70" y="210">  .json()</text>
+  <line class="flow" x1="312" y1="175" x2="388" y2="175"/>
+  <rect class="client" x="390" y="100" width="420" height="300" rx="14"/>
+  <text class="inv" x="414" y="138">공통 API client (packages/core, ky)</text>
+  <text class="invsub" x="414" y="176">① 서버 주소 붙이기 — 환경변수에서 (개발/운영 다름)</text>
+  <text class="invsub" x="414" y="206">② Authorization: Bearer 액세스 토큰 넣기</text>
+  <text class="invsub" x="414" y="236">③ 쿠키(리프레시 토큰) 같이 보내기</text>
+  <text class="invsub" x="414" y="266">④ 응답이 401이면 → 토큰 새로 받기 → 한 번 더</text>
+  <text class="invsub" x="414" y="296">⑤ 그래도 안 되면 → 로그인 화면(/signin)으로</text>
+  <text class="invsub" x="414" y="356">화면마다 이걸 쓰면 빠뜨리는 곳이 생긴다</text>
+  <text class="invsub" x="414" y="380">→ 한 곳에 모아 모두가 같이 쓴다</text>
+  <line class="flow" x1="812" y1="180" x2="928" y2="180"/><text class="step" x="826" y="168">요청</text>
+  <rect class="server" x="930" y="120" width="300" height="110" rx="12"/><text class="label" x="950" y="158">API 서버</text><text class="mono" x="950" y="186">200 → 데이터</text><text class="mono" x="950" y="210">401 → 토큰 만료</text>
+  <path class="dash" d="M1080 232 C 1080 300, 1000 330, 814 330"/><text class="step" x="930" y="300">401</text>
+  <rect class="bad" x="930" y="440" width="300" height="110" rx="12"/><text class="label" x="950" y="476">POST …/users/refresh</text><text class="mono" x="950" y="504">성공 → 새 토큰으로 재시도</text><text class="mono" x="950" y="528">실패 → /signin</text>
+  <path class="flow" d="M700 402 C 700 480, 820 495, 928 495"/><text class="step" x="686" y="452" text-anchor="end">④ 갱신 시도</text>
+  <text class="mono" x="50" y="580">※ 흐름은 FORIF packages/core의 api-client 동작을 요약한 것</text>
+</svg>

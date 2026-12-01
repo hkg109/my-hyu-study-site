@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" role="img" aria-labelledby="web-15-title web-15-desc">
+  <title id="web-15-title">REST 엔드포인트 한 줄 읽기</title>
+  <desc id="web-15-desc">PATCH /api/v1/admin/studies/12/approve를 메서드, API 표시, 버전, 영역, 자원, 아이디, 행동으로 나누고, GET /api/v1/studies?year=2025&amp;size=20을 경로와 쿼리로 나눈 그림</desc>
+  <style>.bg{fill:#f7f6f2}.verb{fill:#1d1d1a}.seg{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.var{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 22px 'JetBrains Mono',monospace;fill:#f7f6f2}.code{font:600 22px 'JetBrains Mono',monospace;fill:#1d1d1a}.tag{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="520"/>
+  <text class="title" x="50" y="56">엔드포인트 한 줄 = 동사 + 명사들 (+ 조건)</text>
+  <rect class="verb" x="50" y="100" width="120" height="56" rx="8"/><text class="inv" x="110" y="136" text-anchor="middle">PATCH</text>
+  <rect class="seg" x="190" y="100" width="90" height="56" rx="8"/><text class="code" x="235" y="136" text-anchor="middle">/api</text>
+  <rect class="seg" x="290" y="100" width="70" height="56" rx="8"/><text class="code" x="325" y="136" text-anchor="middle">/v1</text>
+  <rect class="seg" x="370" y="100" width="120" height="56" rx="8"/><text class="code" x="430" y="136" text-anchor="middle">/admin</text>
+  <rect class="seg" x="500" y="100" width="150" height="56" rx="8"/><text class="code" x="575" y="136" text-anchor="middle">/studies</text>
+  <rect class="var" x="660" y="100" width="80" height="56" rx="8"/><text class="code" x="700" y="136" text-anchor="middle">/12</text>
+  <rect class="seg" x="750" y="100" width="150" height="56" rx="8"/><text class="code" x="825" y="136" text-anchor="middle">/approve</text>
+  <text class="tag" x="110" y="186" text-anchor="middle">메서드</text><text class="sub" x="110" y="206" text-anchor="middle">무엇을 (일부 수정)</text>
+  <text class="tag" x="235" y="186" text-anchor="middle">API</text><text class="sub" x="235" y="206" text-anchor="middle">화면 주소와 구분</text>
+  <text class="tag" x="325" y="186" text-anchor="middle">버전</text><text class="sub" x="325" y="206" text-anchor="middle">약속 1판</text>
+  <text class="tag" x="430" y="186" text-anchor="middle">영역</text><text class="sub" x="430" y="206" text-anchor="middle">운영진 전용</text>
+  <text class="tag" x="575" y="186" text-anchor="middle">자원 (복수형)</text><text class="sub" x="575" y="206" text-anchor="middle">스터디들</text>
+  <text class="tag" x="700" y="186" text-anchor="middle">ID</text><text class="sub" x="700" y="206" text-anchor="middle">그중 12번</text>
+  <text class="tag" x="825" y="186" text-anchor="middle">행동</text><text class="sub" x="825" y="206" text-anchor="middle">승인하기</text>
+
+  <rect class="verb" x="50" y="290" width="90" height="56" rx="8"/><text class="inv" x="95" y="326" text-anchor="middle">GET</text>
+  <rect class="seg" x="160" y="290" width="290" height="56" rx="8"/><text class="code" x="305" y="326" text-anchor="middle">/api/v1/studies</text>
+  <rect class="var" x="460" y="290" width="440" height="56" rx="8"/><text class="code" x="680" y="326" text-anchor="middle">?year=2025&amp;size=20</text>
+  <text class="tag" x="305" y="376" text-anchor="middle">경로: 무엇을 (스터디 목록)</text>
+  <text class="tag" x="680" y="376" text-anchor="middle">쿼리: 어떤 조건으로 (2025년, 20개씩)</text>
+  <rect class="var" x="960" y="100" width="60" height="30" rx="6"/><text class="sub" x="1030" y="120">= 바뀌는 값</text>
+  <text class="sub" x="50" y="470">※ PATCH …/approve, GET …/studies의 경로와 쿼리 이름은 FORIF API에 실제로 있는 것 (값은 예시)</text>
+</svg>
