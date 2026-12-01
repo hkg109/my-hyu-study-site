@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="web-08-title web-08-desc">
+  <title id="web-08-title">JavaScript와 TypeScript가 실수를 발견하는 시점</title>
+  <desc id="web-08-desc">위쪽 JavaScript는 이름을 잘못 쓴 실수를 사용자가 화면을 볼 때 비로소 발견하고, 아래쪽 TypeScript는 코드를 쓰는 순간 편집기가 빨간 줄로 알려 준다</desc>
+  <defs><marker id="web-08-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.stage{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.bad{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-08-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.lane{font:800 20px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.mono{font:500 15px 'JetBrains Mono',monospace;fill:#65645e}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.wave{stroke:#c0392b;stroke-width:2.4;fill:none}</style>
+  <rect class="bg" width="1280" height="540"/>
+  <text class="title" x="50" y="56">study.mentr — 오타 하나를 언제 발견하나?</text>
+  <text class="lane" x="50" y="120">JavaScript</text>
+  <rect class="stage" x="220" y="90" width="230" height="80" rx="10"/><text class="label" x="240" y="122">코드 쓰기</text><text class="mono" x="240" y="150">study.mentr</text>
+  <line class="flow" x1="452" y1="130" x2="490" y2="130"/>
+  <rect class="stage" x="492" y="90" width="200" height="80" rx="10"/><text class="label" x="512" y="122">배포</text><text class="sub" x="512" y="150">아무 경고 없음</text>
+  <line class="flow" x1="694" y1="130" x2="732" y2="130"/>
+  <rect class="bad" x="734" y="90" width="480" height="80" rx="10"/><text class="inv" x="754" y="122">사용자가 화면에서 발견 😱</text><text class="mono" x="754" y="150" style="fill:#d8d5cc">멘토: undefined</text>
+
+  <text class="lane" x="50" y="290">TypeScript</text>
+  <rect class="bad" x="220" y="250" width="420" height="96" rx="10"/><text class="inv" x="240" y="282">코드 쓰는 순간 편집기가 알림 ✋</text>
+  <text class="mono" x="240" y="316" style="fill:#d8d5cc">study.mentr</text><path class="wave" d="M240 324 q4 5 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0"/>
+  <line class="flow" x1="642" y1="298" x2="680" y2="298"/>
+  <rect class="stage" x="682" y="258" width="250" height="80" rx="10"/><text class="label" x="702" y="290">mentor로 고치기</text><text class="sub" x="702" y="318">"mentor를 말한 건가요?"</text>
+  <line class="flow" x1="934" y1="298" x2="972" y2="298"/>
+  <rect class="stage" x="974" y="258" width="240" height="80" rx="10"/><text class="label" x="994" y="290">배포</text><text class="sub" x="994" y="318">사용자는 문제를 못 봄</text>
+  <text class="sub" x="50" y="420">TypeScript는 "study에는 name, mentor가 있다"는 모양(타입)을 알고 있어서, 없는 이름을 쓰면 바로 알려 준다</text>
+  <text class="sub" x="50" y="450">→ 실수를 사용자보다 먼저, 그것도 코드를 쓰는 순간에 찾는다</text>
+</svg>

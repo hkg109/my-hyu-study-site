@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 660" role="img" aria-labelledby="web-04-title web-04-desc">
+  <title id="web-04-title">HTTP 요청과 응답의 생김새</title>
+  <desc id="web-04-desc">왼쪽은 메서드·주소·헤더·본문으로 이루어진 HTTP 요청, 오른쪽은 상태 코드·헤더·본문으로 이루어진 HTTP 응답</desc>
+  <defs><marker id="web-04-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.card{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.band{fill:#1d1d1a}.row{fill:#f0eee8}.flow{stroke:#1d1d1a;stroke-width:2.4;fill:none;marker-end:url(#web-04-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 19px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.mono{font:500 17px 'JetBrains Mono',monospace;fill:#1d1d1a}.monosoft{font:500 16px 'JetBrains Mono',monospace;fill:#65645e}.tag{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="660"/>
+  <text class="title" x="50" y="56">HTTP 메시지 — 요청 한 통, 응답 한 통</text>
+
+  <rect class="card" x="50" y="90" width="560" height="520" rx="14"/>
+  <rect class="band" x="50" y="90" width="560" height="50" rx="14"/><rect class="band" x="50" y="120" width="560" height="20"/>
+  <text class="inv" x="75" y="122">요청 (Request) · 브라우저 → 서버</text>
+  <rect class="row" x="70" y="160" width="520" height="56" rx="8"/><text class="mono" x="88" y="194">GET /api/v1/studies/12</text>
+  <text class="tag" x="70" y="240">① 시작줄 — 메서드 + 주소</text><text class="sub" x="300" y="240">무엇을 어디에</text>
+  <rect class="row" x="70" y="262" width="520" height="118" rx="8"/>
+  <text class="mono" x="88" y="294">Host: api.example.org</text>
+  <text class="mono" x="88" y="324">Authorization: Bearer eyJ…</text>
+  <text class="mono" x="88" y="354">Accept: application/json</text>
+  <text class="tag" x="70" y="404">② 헤더 — 덧붙이는 정보</text><text class="sub" x="290" y="404">누가, 어떤 형식으로</text>
+  <rect class="row" x="70" y="426" width="520" height="80" rx="8"/><text class="monosoft" x="88" y="472">(GET은 보통 본문이 비어 있음)</text>
+  <text class="tag" x="70" y="530">③ 본문 — 보내는 내용</text><text class="sub" x="270" y="530">POST·PATCH일 때 JSON 등</text>
+  <text class="sub" x="70" y="585">※ 주소·토큰은 설명용 예시</text>
+
+  <line class="flow" x1="618" y1="350" x2="662" y2="350"/>
+
+  <rect class="card" x="670" y="90" width="560" height="520" rx="14"/>
+  <rect class="band" x="670" y="90" width="560" height="50" rx="14"/><rect class="band" x="670" y="120" width="560" height="20"/>
+  <text class="inv" x="695" y="122">응답 (Response) · 서버 → 브라우저</text>
+  <rect class="row" x="690" y="160" width="520" height="56" rx="8"/><text class="mono" x="708" y="194">HTTP/1.1 404 Not Found</text>
+  <text class="tag" x="690" y="240">① 상태줄 — 상태 코드</text><text class="sub" x="900" y="240">결과가 어땠나</text>
+  <rect class="row" x="690" y="262" width="520" height="88" rx="8"/>
+  <text class="mono" x="708" y="294">Content-Type: application/json</text>
+  <text class="mono" x="708" y="324">Date: …</text>
+  <text class="tag" x="690" y="374">② 헤더 — 덧붙이는 정보</text>
+  <rect class="row" x="690" y="396" width="520" height="140" rx="8"/>
+  <text class="mono" x="708" y="428">{ "timestamp": 1764…,</text>
+  <text class="mono" x="708" y="456">  "data": null,</text>
+  <text class="mono" x="708" y="484">  "error_code": "FOR022-404",</text>
+  <text class="mono" x="708" y="512">  "message": "스터디가 존재하지 않습니다." }</text>
+  <text class="tag" x="690" y="560">③ 본문 — FORIF의 공통 응답 모양</text>
+</svg>

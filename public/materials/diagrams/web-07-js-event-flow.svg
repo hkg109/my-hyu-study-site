@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" role="img" aria-labelledby="web-07-title web-07-desc">
+  <title id="web-07-title">버튼을 누르면 JavaScript가 하는 일</title>
+  <desc id="web-07-desc">클릭 이벤트가 일어나면 함수가 실행되어 버튼을 잠그고, 서버에 요청을 보낸 뒤 응답을 기다렸다가, 성공이면 화면을 바꾸고 실패면 오류를 보여 주는 흐름</desc>
+  <defs><marker id="web-07-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.focal{fill:#1d1d1a}.wait{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5;stroke-dasharray:6 5}.flow{stroke:#1d1d1a;stroke-width:2.2;fill:none;marker-end:url(#web-07-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.num{font:800 15px 'JetBrains Mono',monospace;fill:#65645e}.label{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.mono{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}.sub{font:600 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="520"/>
+  <text class="title" x="50" y="56">"신청하기"를 누르면 — 이벤트 → 함수 → 요청 → 화면 바꾸기</text>
+  <rect class="focal" x="50" y="150" width="200" height="110" rx="12"/><text class="num" x="70" y="178" style="fill:#d8d5cc">01 이벤트</text><text class="inv" x="70" y="212">클릭!</text><text class="mono" x="70" y="240" style="fill:#d8d5cc">onClick</text>
+  <line class="flow" x1="252" y1="205" x2="290" y2="205"/>
+  <rect class="node" x="292" y="150" width="210" height="110" rx="12"/><text class="num" x="312" y="178">02 함수 실행</text><text class="label" x="312" y="212">버튼 잠그기</text><text class="mono" x="312" y="240">disabled = true</text>
+  <line class="flow" x1="504" y1="205" x2="542" y2="205"/>
+  <rect class="node" x="544" y="150" width="220" height="110" rx="12"/><text class="num" x="564" y="178">03 요청 보내기</text><text class="label" x="564" y="212">서버에 신청</text><text class="mono" x="564" y="240">fetch / API client</text>
+  <line class="flow" x1="766" y1="205" x2="804" y2="205"/>
+  <rect class="wait" x="806" y="150" width="190" height="110" rx="12"/><text class="num" x="826" y="178">04 기다리기</text><text class="label" x="826" y="212">응답 대기 ⏳</text><text class="mono" x="826" y="240">await</text>
+  <path class="flow" d="M998 190 C 1050 190, 1050 130, 1086 130"/>
+  <path class="flow" d="M998 220 C 1050 220, 1050 300, 1086 300"/>
+  <rect class="node" x="1088" y="90" width="160" height="80" rx="12"/><text class="label" x="1104" y="124">성공 200</text><text class="sub" x="1104" y="152">"신청 완료" 표시</text>
+  <rect class="node" x="1088" y="260" width="160" height="80" rx="12"/><text class="label" x="1104" y="294">실패 4xx</text><text class="sub" x="1104" y="322">오류 문구 표시</text>
+  <text class="sub" x="50" y="400">잠그는 이유: 응답을 기다리는 동안 또 누르면 신청이 두 번 갈 수 있다</text>
+  <text class="sub" x="50" y="432">기다리는 이유: 서버는 멀리 있어 답이 오는 데 시간이 걸린다 (그동안 화면은 멈추지 않는다)</text>
+  <text class="sub" x="50" y="464">갈림길이 있는 이유: 요청은 언제든 실패할 수 있다 — 성공과 실패를 둘 다 처리해야 한다</text>
+</svg>

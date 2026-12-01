@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-05-title web-05-desc">
+  <title id="web-05-title">HTML · CSS · JavaScript가 쌓여 화면이 된다</title>
+  <desc id="web-05-desc">같은 스터디 카드가 HTML만 있을 때(뼈대), CSS를 더했을 때(모양), JavaScript를 더했을 때(동작) 어떻게 달라지는지 세 단계로 보여 주는 그림</desc>
+  <defs><marker id="web-05-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.flow{stroke:#1d1d1a;stroke-width:2.2;fill:none;marker-end:url(#web-05-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.head{font:800 22px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.serif{font:400 18px 'Times New Roman',serif;fill:#000}.serifb{font:700 22px 'Times New Roman',serif;fill:#000}.link{font:400 18px 'Times New Roman',serif;fill:#0000ee;text-decoration:underline}.name{font:700 20px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.meta{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.btn{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.toast{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">스터디 카드 한 장 — 뼈대 → 모양 → 동작</text>
+
+  <text class="head" x="60" y="120">① HTML</text><text class="sub" x="160" y="120">무엇이 있나 (뼈대·내용)</text>
+  <rect x="60" y="140" width="340" height="250" fill="#ffffff" stroke="#b9b6ac"/>
+  <text class="serifb" x="80" y="180">웹 개발 입문</text>
+  <text class="serif" x="80" y="214">멘토: 김포리</text>
+  <text class="serif" x="80" y="244">매주 목요일 19시</text>
+  <rect x="80" y="266" width="96" height="30" fill="#efefef" stroke="#767676"/><text class="serif" x="128" y="288" text-anchor="middle">신청하기</text>
+  <text class="link" x="80" y="330">자세히 보기</text>
+
+  <line class="flow" x1="410" y1="265" x2="460" y2="265"/>
+
+  <text class="head" x="470" y="120">② + CSS</text><text class="sub" x="582" y="120">어떻게 보이나 (모양)</text>
+  <rect x="470" y="140" width="340" height="250" rx="16" fill="#fffefb" stroke="#b9b6ac" stroke-width="1.5"/>
+  <rect x="494" y="164" width="72" height="26" rx="13" fill="#e4e1d8"/><text class="meta" x="508" y="182">입문</text>
+  <text class="name" x="494" y="226">웹 개발 입문</text>
+  <text class="meta" x="494" y="256">멘토 김포리 · 목 19:00</text>
+  <rect x="494" y="300" width="292" height="52" rx="10" fill="#1d1d1a"/><text class="btn" x="640" y="332" text-anchor="middle">신청하기</text>
+
+  <line class="flow" x1="820" y1="265" x2="870" y2="265"/>
+
+  <text class="head" x="880" y="120">③ + JavaScript</text><text class="sub" x="1048" y="120">무엇을 하나 (동작)</text>
+  <rect x="880" y="140" width="340" height="250" rx="16" fill="#fffefb" stroke="#b9b6ac" stroke-width="1.5"/>
+  <rect x="904" y="164" width="72" height="26" rx="13" fill="#e4e1d8"/><text class="meta" x="918" y="182">입문</text>
+  <text class="name" x="904" y="226">웹 개발 입문</text>
+  <text class="meta" x="904" y="256">멘토 김포리 · 목 19:00</text>
+  <rect x="904" y="300" width="292" height="52" rx="10" fill="#65645e"/><text class="btn" x="1050" y="332" text-anchor="middle">신청 완료 ✓</text>
+  <rect x="930" y="410" width="240" height="44" rx="22" fill="#e4e1d8"/><text class="toast" x="1050" y="438" text-anchor="middle">"신청되었습니다"</text>
+  <text class="sub" x="880" y="490">클릭 → 서버에 요청 → 응답 받고 화면 바꾸기</text>
+  <text class="sub" x="60" y="560">※ 카드 내용은 설명용 예시</text>
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-06-title web-06-desc">
+  <title id="web-06-title">HTML 태그는 나무 모양으로 겹쳐 있다</title>
+  <desc id="web-06-desc">article 태그 안에 h3, p, button이 들어 있는 스터디 카드 HTML과, 그것을 부모와 자식 관계의 나무로 그린 그림</desc>
+  <style>.bg{fill:#f7f6f2}.code{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.root{fill:#1d1d1a}.node{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.leaf{fill:#f7f6f2;stroke:#b9b6ac;stroke-width:1.5}.edge{stroke:#65645e;stroke-width:2;fill:none}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.mono{font:500 17px 'JetBrains Mono',monospace;fill:#1d1d1a}.monosoft{font:500 17px 'JetBrains Mono',monospace;fill:#65645e}.inv{font:700 17px 'JetBrains Mono',monospace;fill:#f7f6f2}.tag{font:700 17px 'JetBrains Mono',monospace;fill:#1d1d1a}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">HTML은 상자 안에 상자 — 나무(DOM)로 읽는다</text>
+  <rect class="code" x="50" y="90" width="560" height="330" rx="12"/>
+  <text class="mono" x="74" y="130">&lt;article class="study-card"&gt;</text>
+  <text class="mono" x="104" y="166">&lt;h3&gt;웹 개발 입문&lt;/h3&gt;</text>
+  <text class="mono" x="104" y="202">&lt;p&gt;멘토 김포리 · 목 19:00&lt;/p&gt;</text>
+  <text class="mono" x="104" y="238">&lt;ul&gt;</text>
+  <text class="mono" x="134" y="274">&lt;li&gt;HTML&lt;/li&gt;</text>
+  <text class="mono" x="134" y="310">&lt;li&gt;React&lt;/li&gt;</text>
+  <text class="mono" x="104" y="346">&lt;/ul&gt;</text>
+  <text class="mono" x="104" y="382">&lt;button&gt;신청하기&lt;/button&gt;</text>
+  <text class="mono" x="74" y="410">&lt;/article&gt;</text>
+  <text class="sub" x="50" y="450">들여쓰기 = 안에 들어 있다는 표시</text>
+
+  <rect class="root" x="830" y="100" width="180" height="50" rx="10"/><text class="inv" x="920" y="131" text-anchor="middle">article</text>
+  <path class="edge" d="M920 150 V185 M700 185 H1140 M700 185 V215 M850 185 V215 M990 185 V215 M1140 185 V215"/>
+  <rect class="node" x="650" y="215" width="100" height="46" rx="8"/><text class="tag" x="700" y="244" text-anchor="middle">h3</text>
+  <rect class="node" x="800" y="215" width="100" height="46" rx="8"/><text class="tag" x="850" y="244" text-anchor="middle">p</text>
+  <rect class="node" x="940" y="215" width="100" height="46" rx="8"/><text class="tag" x="990" y="244" text-anchor="middle">ul</text>
+  <rect class="node" x="1080" y="215" width="120" height="46" rx="8"/><text class="tag" x="1140" y="244" text-anchor="middle">button</text>
+  <path class="edge" d="M990 261 V300 M940 300 H1040 M940 300 V325 M1040 300 V325"/>
+  <rect class="leaf" x="895" y="325" width="90" height="42" rx="8"/><text class="tag" x="940" y="352" text-anchor="middle">li</text>
+  <rect class="leaf" x="995" y="325" width="90" height="42" rx="8"/><text class="tag" x="1040" y="352" text-anchor="middle">li</text>
+  <text class="sub" x="650" y="420">article = 부모, h3·p·ul·button = 자식, li = 손자</text>
+  <text class="sub" x="650" y="448">JavaScript와 CSS는 이 나무에서 원하는 상자를 찾아 바꾼다</text>
+  <text class="sub" x="50" y="520">※ 카드 내용은 설명용 예시</text>
+</svg>
