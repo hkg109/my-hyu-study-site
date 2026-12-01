@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-40-title web-40-desc">
+  <title id="web-40-title">AI가 만든 코드가 머지되기까지 다섯 겹의 거름망</title>
+  <desc id="web-40-desc">AI가 만든 변경이 diff 읽기, 자동 검사, 체크리스트, 직접 실행, 동료 리뷰 다섯 단계를 차례로 통과해야 머지된다는 흐름. 각 단계 아래에 무엇을 거르는지 적혀 있다.</desc>
+  <defs><marker id="web-40-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.ai{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.st{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.hot{fill:#1d1d1a}.ok{fill:#fffefb;stroke:#1d1d1a;stroke-width:2}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-40-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.num{font:800 14px 'JetBrains Mono',monospace;fill:#65645e}.inum{font:800 14px 'JetBrains Mono',monospace;fill:#b9b6ac}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.isub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 12px 'JetBrains Mono',monospace;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">AI 코드는 다섯 겹을 통과해야 들어간다</text>
+
+  <rect class="ai" x="50" y="100" width="150" height="110" rx="12"/><text class="label" x="70" y="140">AI가 만든</text><text class="label" x="70" y="164">변경</text><text class="sub" x="70" y="192">파일 여러 개</text>
+  <line class="flow" x1="202" y1="155" x2="226" y2="155"/>
+  <rect class="st" x="228" y="100" width="180" height="110" rx="12"/><text class="num" x="246" y="128">①</text><text class="label" x="246" y="154">diff 직접 읽기</text><text class="sub" x="246" y="180">무엇이 바뀌었나</text>
+  <line class="flow" x1="410" y1="155" x2="434" y2="155"/>
+  <rect class="st" x="436" y="100" width="180" height="110" rx="12"/><text class="num" x="454" y="128">②</text><text class="label" x="454" y="154">자동 검사</text><text class="mono" x="454" y="180">lint·type·test</text>
+  <line class="flow" x1="618" y1="155" x2="642" y2="155"/>
+  <rect class="hot" x="644" y="100" width="200" height="110" rx="12"/><text class="inum" x="662" y="128">③</text><text class="inv" x="662" y="154">체크리스트</text><text class="isub" x="662" y="180">권한·데이터·약속…</text>
+  <line class="flow" x1="846" y1="155" x2="870" y2="155"/>
+  <rect class="st" x="872" y="100" width="180" height="110" rx="12"/><text class="num" x="890" y="128">④</text><text class="label" x="890" y="154">직접 실행</text><text class="sub" x="890" y="180">미리보기에서 눌러 봄</text>
+  <line class="flow" x1="1054" y1="155" x2="1078" y2="155"/>
+  <rect class="ok" x="1080" y="100" width="150" height="110" rx="12"/><text class="num" x="1098" y="128">⑤</text><text class="label" x="1098" y="154">동료 리뷰</text><text class="sub" x="1098" y="180">→ 머지</text>
+
+  <text class="sub" x="246" y="246">거르는 것:</text><text class="sub" x="246" y="270">건드리면 안 되는 파일</text><text class="sub" x="246" y="294">이해 안 되는 코드</text>
+  <text class="sub" x="454" y="246">거르는 것:</text><text class="sub" x="454" y="270">문법·타입 오류</text><text class="sub" x="454" y="294">깨진 기존 기능</text>
+  <text class="sub" x="662" y="246">거르는 것:</text><text class="sub" x="662" y="270">테스트가 못 잡는 것</text><text class="sub" x="662" y="294">(권한 누락, 비밀 값…)</text>
+  <text class="sub" x="890" y="246">거르는 것:</text><text class="sub" x="890" y="270">화면 깨짐, 빈 목록·</text><text class="sub" x="890" y="294">오류 상태 처리</text>
+  <text class="sub" x="1098" y="246">거르는 것:</text><text class="sub" x="1098" y="270">구조·설계 문제</text>
+
+  <rect x="50" y="340" width="1180" height="200" rx="12" fill="#fffefb" stroke="#b9b6ac" stroke-width="1.5"/>
+  <text class="label" x="74" y="376">③ 체크리스트 일곱 줄</text>
+  <text class="sub" x="74" y="410">1. 권한: 서버에서 역할·관계를 확인하나? 사용자 번호는 토큰에서 꺼내나?</text>
+  <text class="sub" x="74" y="436">2. 데이터: 실행된 마이그레이션을 고치지 않았나? 제약조건·트랜잭션이 있나?</text>
+  <text class="sub" x="74" y="462">3. 약속: API 이름·모양을 바꿨다면 쓰는 쪽도 고쳤나?</text>
+  <text class="sub" x="74" y="488">4. 실패: 빈 값·오류·동시 요청을 처리하나?</text>
+  <text class="sub" x="660" y="410">5. 비밀: 키·토큰·개인정보가 코드·로그·테스트에 없나?</text>
+  <text class="sub" x="660" y="436">6. 비용: 반복 호출·N+1·외부 API 무한 재시도가 없나?</text>
+  <text class="sub" x="660" y="462">7. 군더더기: 안 쓰는 파일·의존성·추상화가 없나?</text>
+  <text class="sub" x="660" y="488">+ 테스트를 통과시키려고 테스트를 고치지 않았나?</text>
+  <text class="sub" x="50" y="580">※ 단계 이름은 설명용 · 자동 검사 항목은 FORIF 프론트 PR 검사(lint·type-check·test) 기준</text>
+</svg>

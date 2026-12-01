@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="web-39-title web-39-desc">
+  <title id="web-39-title">AI에게 주는 명세서의 일곱 칸</title>
+  <desc id="web-39-desc">왼쪽에 명세서 한 장을 목표, 범위와 안 할 것, API 계약, 데이터, 규칙과 권한, 완료 기준, 하면 안 되는 것 일곱 칸으로 나누고, 오른쪽에 각 칸이 빠졌을 때 AI가 흔히 하는 실수를 짝지어 적은 그림</desc>
+  <style>.bg{fill:#f7f6f2}.doc{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.row{fill:#f0eee8}.hot{fill:#1d1d1a}.miss{fill:#fffefb;stroke:#1d1d1a;stroke-width:1.5;stroke-dasharray:6 4}.link{stroke:#929087;stroke-width:1.5;stroke-dasharray:3 4}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.num{font:800 15px 'JetBrains Mono',monospace;fill:#65645e}.inum{font:800 15px 'JetBrains Mono',monospace;fill:#b9b6ac}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.isub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.h{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="640"/>
+  <text class="title" x="50" y="56">명세서 한 장 = 일곱 칸, 빈칸마다 AI가 대신 정해 버린다</text>
+  <text class="h" x="70" y="100">명세서</text><text class="h" x="760" y="100">빠지면 AI가 흔히 하는 일</text>
+  <rect class="doc" x="50" y="112" width="620" height="490" rx="14"/>
+
+  <rect class="row" x="66" y="126" width="588" height="58" rx="8"/><text class="num" x="82" y="161">1</text><text class="label" x="110" y="152">목표</text><text class="sub" x="110" y="173">누가·무엇을·왜 (3줄)</text>
+  <rect class="row" x="66" y="192" width="588" height="58" rx="8"/><text class="num" x="82" y="227">2</text><text class="label" x="110" y="218">범위 · 안 할 것</text><text class="sub" x="110" y="239">이번에 할 것 / 하지 않을 것</text>
+  <rect class="row" x="66" y="258" width="588" height="58" rx="8"/><text class="num" x="82" y="293">3</text><text class="label" x="110" y="284">API 계약</text><text class="sub" x="110" y="305">주소·메서드·보낼 값·응답·error_code</text>
+  <rect class="row" x="66" y="324" width="588" height="58" rx="8"/><text class="num" x="82" y="359">4</text><text class="label" x="110" y="350">데이터</text><text class="sub" x="110" y="371">새 표·칸·제약조건, 새 마이그레이션 번호</text>
+  <rect class="hot" x="66" y="390" width="588" height="58" rx="8"/><text class="inum" x="82" y="425">5</text><text class="inv" x="110" y="416">규칙 · 권한</text><text class="isub" x="110" y="437">누가, 언제, 어떤 상태에서 — 서버에서 확인</text>
+  <rect class="row" x="66" y="456" width="588" height="58" rx="8"/><text class="num" x="82" y="491">6</text><text class="label" x="110" y="482">완료 기준</text><text class="sub" x="110" y="503">통과해야 할 테스트 (막혀야 할 경우 포함)</text>
+  <rect class="row" x="66" y="522" width="588" height="58" rx="8"/><text class="num" x="82" y="557">7</text><text class="label" x="110" y="548">하면 안 되는 것</text><text class="sub" x="110" y="569">건드리지 말 파일, 쓰지 말 값, 바꾸지 말 약속</text>
+
+  <rect class="miss" x="760" y="126" width="470" height="58" rx="8"/><text class="sub" x="780" y="160">그럴듯하지만 쓸모없는 기능</text>
+  <rect class="miss" x="760" y="192" width="470" height="58" rx="8"/><text class="sub" x="780" y="226">"더 좋게" 하려고 기능을 덧붙임</text>
+  <rect class="miss" x="760" y="258" width="470" height="58" rx="8"/><text class="sub" x="780" y="292">이름을 지어내 화면·서버가 서로 어긋남</text>
+  <rect class="miss" x="760" y="324" width="470" height="58" rx="8"/><text class="sub" x="780" y="358">실행된 마이그레이션 수정, 중복 칸</text>
+  <rect class="miss" x="760" y="390" width="470" height="58" rx="8"/><text class="label" x="780" y="424">권한 검사 누락 — 가장 위험</text>
+  <rect class="miss" x="760" y="456" width="470" height="58" rx="8"/><text class="sub" x="780" y="490">"되는 경우"만 확인하고 끝</text>
+  <rect class="miss" x="760" y="522" width="470" height="58" rx="8"/><text class="sub" x="780" y="556">설정·키 파일 수정, API 이름 변경</text>
+  <line class="link" x1="656" y1="155" x2="758" y2="155"/><line class="link" x1="656" y1="221" x2="758" y2="221"/><line class="link" x1="656" y1="287" x2="758" y2="287"/><line class="link" x1="656" y1="353" x2="758" y2="353"/><line class="link" x1="656" y1="419" x2="758" y2="419"/><line class="link" x1="656" y1="485" x2="758" y2="485"/><line class="link" x1="656" y1="551" x2="758" y2="551"/>
+  <text class="sub" x="50" y="626">늘 같은 7번(규칙·금지)은 매번 쓰지 말고 프로젝트 안내 파일(AGENTS.md 등)에 한 번 적어 둔다</text>
+</svg>

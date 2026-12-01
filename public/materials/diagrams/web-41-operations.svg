@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="web-41-title web-41-desc">
+  <title id="web-41-title">장애 대응 고리와 인수인계 문서</title>
+  <desc id="web-41-desc">왼쪽은 감지, 판단, 복구, 기록, 예방 다섯 단계가 고리로 이어진 장애 대응 흐름이고, 오른쪽은 인수인계 문서 묶음(구조, 개발 환경, 배포와 롤백, 운영 점검, 권한 목록, 결정 기록, 장애 기록)을 쌓아 놓은 그림</desc>
+  <defs><marker id="web-41-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.st{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.hot{fill:#1d1d1a}.doc{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.doc2{fill:#f0eee8;stroke:#b9b6ac;stroke-width:1.5}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-41-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sec{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.isub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 12px 'JetBrains Mono',monospace;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="50" y="56">운영 = 고장을 빨리 알고, 되돌리고, 다시 안 나게 하고, 남기는 일</text>
+  <text class="sec" x="50" y="100">장애 대응 고리</text>
+
+  <rect class="st" x="230" y="120" width="220" height="80" rx="12"/><text class="label" x="250" y="152">① 감지</text><text class="sub" x="250" y="178">알림·상태 확인·문의</text>
+  <path class="flow" d="M452 160 C 540 160, 560 200, 560 236"/>
+  <rect class="hot" x="460" y="238" width="200" height="80" rx="12"/><text class="inv" x="480" y="270">② 판단</text><text class="isub" x="480" y="296">얼마나 급한가, 언제부터</text>
+  <path class="flow" d="M560 320 C 560 370, 470 400, 452 402"/>
+  <rect class="st" x="230" y="364" width="220" height="80" rx="12"/><text class="label" x="250" y="396">③ 복구</text><text class="sub" x="250" y="422">롤백 먼저, 원인은 나중</text>
+  <path class="flow" d="M228 404 C 120 404, 90 360, 90 322"/>
+  <rect class="st" x="20" y="238" width="180" height="80" rx="12"/><text class="label" x="40" y="270">④ 기록</text><text class="sub" x="40" y="296">무엇·왜·어떻게</text>
+  <path class="flow" d="M110 236 C 110 180, 160 160, 228 160"/>
+  <text class="sub" x="232" y="230">⑤ 예방: 테스트·알림 추가</text>
+  <text class="sub" x="50" y="490">복구가 먼저다 — 원인 분석은 서비스를 살린 다음</text>
+  <text class="sub" x="50" y="514">기록은 사람 탓이 아니라 "무엇이 그걸 가능하게 했나"를 쓴다</text>
+
+  <text class="sec" x="740" y="100">인수인계 문서 묶음 (docs/)</text>
+  <rect class="doc" x="740" y="120" width="490" height="48" rx="8"/><text class="label" x="760" y="150">구조</text><text class="mono" x="900" y="150">architecture · domain</text>
+  <rect class="doc" x="740" y="176" width="490" height="48" rx="8"/><text class="label" x="760" y="206">개발 환경</text><text class="mono" x="900" y="206">development</text>
+  <rect class="doc" x="740" y="232" width="490" height="48" rx="8"/><text class="label" x="760" y="262">API · DB</text><text class="mono" x="900" y="262">api · database</text>
+  <rect class="doc" x="740" y="288" width="490" height="48" rx="8"/><text class="label" x="760" y="318">배포 · 롤백 · 점검</text><text class="mono" x="900" y="318">deployment</text>
+  <rect class="doc" x="740" y="344" width="490" height="48" rx="8"/><text class="label" x="760" y="374">협업 규칙</text><text class="mono" x="900" y="374">git-workflow</text>
+  <rect class="doc2" x="740" y="400" width="490" height="48" rx="8"/><text class="label" x="760" y="430">권한 목록</text><text class="sub" x="900" y="430">누가 무엇에 접근하나 (값은 적지 않음)</text>
+  <rect class="doc2" x="740" y="456" width="490" height="48" rx="8"/><text class="label" x="760" y="486">결정 기록 · 장애 기록</text><text class="sub" x="900" y="486">왜 그렇게 했나, 무엇이 터졌나</text>
+  <text class="sub" x="740" y="530">흰 칸: FORIF 백엔드 docs/에 이미 있음 · 회색 칸: 더하면 좋은 것</text>
+  <text class="sub" x="50" y="600">※ 문서 이름은 FORIF 백엔드 저장소 docs/ 기준 · 고리 단계 이름은 설명용</text>
+</svg>
