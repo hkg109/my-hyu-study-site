@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="web-21-title web-21-desc">
+  <title id="web-21-title">FORIF 스터디 관련 표들의 관계</title>
+  <desc id="web-21-desc">tb_user, tb_study, tb_user_apply, tb_study_tag, tb_study_tag_mapping 다섯 표를 칸 일부와 함께 그리고, 신청은 유저와 스터디를 가리키고, 태그 연결표가 스터디와 태그를 여러 대 여러로 잇는 관계를 선으로 나타낸 그림</desc>
+  <style>.bg{fill:#f7f6f2}.tbl{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.head{fill:#1d1d1a}.link{fill:#e4e1d8}.rel{stroke:#1d1d1a;stroke-width:2;fill:none}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'JetBrains Mono',monospace;fill:#f7f6f2}.col{font:500 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.pk{font:700 14px 'JetBrains Mono',monospace;fill:#1d1d1a}.fk{font:500 14px 'JetBrains Mono',monospace;fill:#65645e}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.note{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.card{font:700 14px 'JetBrains Mono',monospace;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="50" y="56">표(테이블)와 표를 잇는 번호 — FORIF 스터디 신청</text>
+
+  <rect class="tbl" x="50" y="100" width="300" height="200" rx="10"/><rect class="head" x="50" y="100" width="300" height="40" rx="10"/><rect class="head" x="50" y="124" width="300" height="16"/><text class="inv" x="70" y="127">tb_user (부원)</text>
+  <text class="pk" x="70" y="168">🔑 user_id</text><text class="col" x="70" y="194">email       UNIQUE</text><text class="col" x="70" y="220">user_name</text><text class="col" x="70" y="246">phone_num   UNIQUE</text><text class="col" x="70" y="272">department</text>
+
+  <rect class="tbl" x="490" y="100" width="300" height="200" rx="10"/><rect class="head" x="490" y="100" width="300" height="40" rx="10"/><rect class="head" x="490" y="124" width="300" height="16"/><text class="inv" x="510" y="127">tb_user_apply (신청)</text>
+  <text class="pk" x="510" y="168">🔑 user_apply_id</text><text class="fk" x="510" y="194">↗ applier_id</text><text class="fk" x="510" y="220">↗ primary_study   (1지망)</text><text class="fk" x="510" y="246">↗ secondary_study (2지망)</text><text class="col" x="510" y="272">apply_year · apply_semester</text>
+
+  <rect class="tbl" x="930" y="100" width="300" height="200" rx="10"/><rect class="head" x="930" y="100" width="300" height="40" rx="10"/><rect class="head" x="930" y="124" width="300" height="16"/><text class="inv" x="950" y="127">tb_study (스터디)</text>
+  <text class="pk" x="950" y="168">🔑 study_id</text><text class="col" x="950" y="194">study_name</text><text class="col" x="950" y="220">act_year · act_semester</text><text class="col" x="950" y="246">study_status</text><text class="fk" x="950" y="272">↗ primary_mentor_id</text>
+
+  <path class="rel" d="M488 185 L352 185"/><text class="card" x="360" y="176">1</text><text class="card" x="466" y="176">N</text>
+  <path class="rel" d="M792 210 L928 210"/><text class="card" x="800" y="201">N</text><text class="card" x="912" y="201">1</text>
+
+  <rect class="tbl" x="930" y="400" width="300" height="120" rx="10"/><rect class="head" x="930" y="400" width="300" height="40" rx="10"/><rect class="head" x="930" y="424" width="300" height="16"/><text class="inv" x="950" y="427">tb_study_tag (태그)</text>
+  <text class="pk" x="950" y="468">🔑 tag_id</text><text class="col" x="950" y="494">name  UNIQUE  ("C++")</text>
+
+  <rect class="link" x="540" y="400" width="250" height="120" rx="10"/><text class="inv" x="560" y="427" style="fill:#1d1d1a">tb_study_tag_mapping</text>
+  <text class="fk" x="560" y="468">↗ study_id</text><text class="fk" x="560" y="494">↗ tag_id</text>
+  <path class="rel" d="M1080 302 L1080 360 L700 360 L700 398"/><text class="card" x="1090" y="322">1</text><text class="card" x="710" y="390">N</text>
+  <path class="rel" d="M792 460 L928 460"/><text class="card" x="800" y="451">N</text><text class="card" x="912" y="451">1</text>
+  <text class="sub" x="50" y="420">연결표 — 스터디 하나에 태그 여러 개,</text><text class="sub" x="50" y="444">태그 하나에 스터디 여러 개 (N:M)</text>
+
+  <text class="note" x="50" y="320">한 사람은 한 학기에 신청서 1장</text>
+  <text class="sub" x="50" y="344">UNIQUE(apply_year, apply_semester, applier_id)</text>
+  <text class="sub" x="50" y="572">🔑 = 기본 키(줄마다 다른 번호) · ↗ = 외래 키(다른 표의 번호를 가리킴) · 1–N = 하나가 여러 개와 이어짐</text>
+  <text class="sub" x="50" y="598">※ 표·칸 이름은 FORIF 마이그레이션(V1) 기준, 칸은 일부만 표시</text>
+</svg>

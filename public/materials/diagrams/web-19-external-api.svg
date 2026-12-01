@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="web-19-title web-19-desc">
+  <title id="web-19-title">외부 API는 서버를 거쳐 부른다</title>
+  <desc id="web-19-desc">위쪽은 Google 로그인 흐름으로, 브라우저가 Google에서 받은 표를 FORIF 서버에 보내고 서버가 Google에 이메일을 물어본 뒤 FORIF 토큰을 발급한다. 아래쪽은 알림톡 발송으로, 운영진 화면이 FORIF 서버에 요청하면 서버가 환경변수의 API 키로 메시지 발송 회사 API를 부른다.</desc>
+  <defs><marker id="web-19-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.server{fill:#1d1d1a}.ext{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.key{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-19-arrow)}.sep{stroke:#d8d5cc;stroke-width:1.5}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sec{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#65645e}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="640"/>
+  <text class="title" x="50" y="56">외부 회사 API는 우리 서버가 부르고, 열쇠는 서버에만 둔다</text>
+
+  <text class="sec" x="50" y="104">A · Google 로그인</text>
+  <rect class="node" x="50" y="124" width="250" height="110" rx="12"/><text class="label" x="70" y="160">브라우저 (FORIF web)</text><text class="sub" x="70" y="186">Google 창에서 로그인</text><text class="sub" x="70" y="208">→ Google이 준 표를 받음</text>
+  <line class="flow" x1="302" y1="179" x2="478" y2="179"/><text class="step" x="318" y="166">① 표 전달</text><text class="mono" x="318" y="204">POST …/users/signin</text>
+  <rect class="server" x="480" y="124" width="300" height="110" rx="12"/><text class="inv" x="500" y="160">FORIF 서버</text><text class="invsub" x="500" y="186">③ 이메일로 부원 찾기</text><text class="invsub" x="500" y="208">④ FORIF 토큰(JWT) 발급</text>
+  <line class="flow" x1="782" y1="179" x2="958" y2="179"/><text class="step" x="798" y="166">② 이 표 누구 거야?</text>
+  <rect class="ext" x="960" y="124" width="270" height="110" rx="12"/><text class="label" x="980" y="160">Google API</text><text class="mono" x="980" y="186">oauth2/v3/userinfo</text><text class="sub" x="980" y="208">→ 이메일 돌려줌</text>
+
+  <line class="sep" x1="50" y1="290" x2="1230" y2="290"/>
+
+  <text class="sec" x="50" y="338">B · 카카오 알림톡 보내기</text>
+  <rect class="node" x="50" y="358" width="250" height="110" rx="12"/><text class="label" x="70" y="394">운영진 화면 (admin)</text><text class="sub" x="70" y="420">"합격 안내 보내기"</text><text class="sub" x="70" y="442">키는 모른다</text>
+  <line class="flow" x1="302" y1="413" x2="478" y2="413"/><text class="step" x="318" y="400">① 발송 요청</text><text class="mono" x="318" y="438">+ 운영진 토큰</text>
+  <rect class="server" x="480" y="358" width="300" height="110" rx="12"/><text class="inv" x="500" y="394">FORIF 서버</text><text class="invsub" x="500" y="420">권한 확인 → 받는 사람 정리</text><text class="invsub" x="500" y="442">→ 따로 일꾼에게 맡김(비동기)</text>
+  <line class="flow" x1="782" y1="413" x2="958" y2="413"/><text class="step" x="798" y="400">② API 키 + 메시지</text>
+  <rect class="ext" x="960" y="358" width="270" height="110" rx="12"/><text class="label" x="980" y="394">메시지 발송 회사 API</text><text class="sub" x="980" y="420">(Solapi) → 카카오</text><text class="sub" x="980" y="442">→ 부원 휴대폰</text>
+
+  <rect class="key" x="480" y="500" width="300" height="84" rx="10"/><text class="label" x="500" y="532">🔑 서버 환경변수</text><text class="mono" x="500" y="560">SMS_API_KEY · SMS_API_SECRET</text>
+  <line class="flow" x1="630" y1="498" x2="630" y2="470"/>
+  <text class="sub" x="810" y="532">브라우저에는 절대 내려가지 않는다</text>
+  <text class="sub" x="810" y="556">(화면 코드·NEXT_PUBLIC_ 금지)</text>
+  <text class="mono" x="50" y="620">※ 흐름은 FORIF 코드(GoogleOAuthClientImpl, NotificationClient)를 요약한 것 · 키 값은 어디에도 적지 않음</text>
+</svg>

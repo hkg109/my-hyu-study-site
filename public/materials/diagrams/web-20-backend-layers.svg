@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-20-title web-20-desc">
+  <title id="web-20-title">백엔드 네 계층과 스터디 승인 요청</title>
+  <desc id="web-20-desc">스터디 승인 요청이 web 계층(컨트롤러)에서 application 계층(서비스), domain 계층(Study 객체의 approve 규칙)을 거쳐 infrastructure 계층(DB 저장)으로 가는 흐름. domain은 다른 계층을 모르고, infrastructure가 domain의 약속을 구현한다.</desc>
+  <defs><marker id="web-20-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.layer{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.core{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-20-arrow)}.dash{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#web-20-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.tag{font:700 13px 'JetBrains Mono',monospace;fill:#65645e}.itag{font:700 13px 'JetBrains Mono',monospace;fill:#b9b6ac}.label{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#1d1d1a}.imono{font:500 13px 'JetBrains Mono',monospace;fill:#f7f6f2}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">요청 하나가 지나가는 네 층 — "12번 스터디 승인"</text>
+  <text class="step" x="50" y="104">PATCH /api/v1/admin/studies/12/approve</text>
+  <line class="flow" x1="160" y1="114" x2="160" y2="138"/>
+
+  <rect class="layer" x="50" y="140" width="270" height="250" rx="12"/><text class="tag" x="70" y="170">web</text><text class="label" x="70" y="200">창구 (Controller)</text>
+  <text class="sub" x="70" y="232">주소·메서드 받기</text><text class="sub" x="70" y="256">입력값 형식 검사</text><text class="sub" x="70" y="280">운영진인가? (권한)</text><text class="sub" x="70" y="304">결과를 공통 봉투에</text><text class="mono" x="70" y="356">StudyController</text>
+  <line class="flow" x1="322" y1="265" x2="368" y2="265"/>
+
+  <rect class="layer" x="370" y="140" width="270" height="250" rx="12"/><text class="tag" x="390" y="170">application</text><text class="label" x="390" y="200">일 순서 (Service)</text>
+  <text class="sub" x="390" y="232">① 지금 심사 기간인가</text><text class="sub" x="390" y="256">② 12번 스터디 꺼내기</text><text class="sub" x="390" y="280">③ study.approve()</text><text class="sub" x="390" y="304">④ 모집 상태 채우기</text><text class="mono" x="390" y="356">StudyService</text>
+  <line class="flow" x1="642" y1="265" x2="688" y2="265"/>
+
+  <rect class="core" x="690" y="140" width="270" height="250" rx="12"/><text class="itag" x="710" y="170">domain</text><text class="inv" x="710" y="200">업무 규칙 (Study)</text>
+  <text class="invsub" x="710" y="232">대기·재신청일 때만 승인 가능</text><text class="invsub" x="710" y="256">아니면 → 잘못된 요청 오류</text><text class="invsub" x="710" y="280">상태 → APPROVED</text><text class="invsub" x="710" y="304">DB·HTTP를 모른다</text><text class="imono" x="710" y="356">Study.approve()</text>
+
+  <rect class="layer" x="1010" y="140" width="220" height="250" rx="12"/><text class="tag" x="1030" y="170">infrastructure</text><text class="label" x="1030" y="200">바깥 연결</text>
+  <text class="sub" x="1030" y="232">DB 저장 (JPA)</text><text class="sub" x="1030" y="256">Google·알림톡 호출</text><text class="sub" x="1030" y="280">파일 저장</text><text class="mono" x="1030" y="356">StudyRepositoryImpl</text>
+  <path class="dash" d="M1120 392 L1120 440 L825 440 L825 394"/><text class="step" x="870" y="468">domain의 약속(StudyRepository)을 구현</text>
+
+  <text class="sub" x="50" y="520">화살표 방향 = 누가 누구를 아는가. 바깥(web·infrastructure)은 안쪽(domain)을 알지만, domain은 바깥을 모른다.</text>
+  <text class="sub" x="50" y="546">→ DB나 외부 회사를 바꿔도 업무 규칙은 그대로 둘 수 있다.</text>
+  <text class="mono" x="50" y="584">※ 클래스 이름과 순서는 FORIF 백엔드 코드 기준으로 간추린 것</text>
+</svg>

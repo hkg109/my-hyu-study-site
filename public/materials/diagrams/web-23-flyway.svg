@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-23-title web-23-desc">
+  <title id="web-23-title">Flyway 마이그레이션이 DB를 한 칸씩 바꾸는 모습</title>
+  <desc id="web-23-desc">V1 기본 표부터 V15까지 번호 붙은 SQL 파일이 순서대로 놓여 있고, 서버가 켜질 때 Flyway가 기록표를 보고 아직 안 한 파일만 실행한 뒤, JPA가 엔티티와 표가 맞는지 검사하는 흐름</desc>
+  <defs><marker id="web-23-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.done{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.new{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.box{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.core{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-23-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.v{font:800 18px 'JetBrains Mono',monospace;fill:#1d1d1a}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#65645e}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">DB 변경도 번호 붙은 파일로, 순서대로 한 번씩</text>
+
+  <rect class="done" x="50" y="100" width="210" height="110" rx="10"/><text class="v" x="70" y="134">V1</text><text class="label" x="70" y="164">처음 표 전부</text><text class="mono" x="70" y="190">baseline_schema</text>
+  <line class="flow" x1="262" y1="155" x2="288" y2="155"/>
+  <rect class="done" x="290" y="100" width="210" height="110" rx="10"/><text class="v" x="310" y="134">V3</text><text class="label" x="310" y="164">전화번호 정리</text><text class="mono" x="310" y="190">숫자만 + UNIQUE</text>
+  <line class="flow" x1="502" y1="155" x2="528" y2="155"/>
+  <rect class="done" x="530" y="100" width="210" height="110" rx="10"/><text class="v" x="550" y="134">V4</text><text class="label" x="550" y="164">단과대·학과 표</text><text class="mono" x="550" y="190">+ user.department_id</text>
+  <line class="flow" x1="742" y1="155" x2="768" y2="155"/>
+  <rect class="done" x="770" y="100" width="210" height="110" rx="10"/><text class="v" x="790" y="134">V5 … V14</text><text class="label" x="790" y="164">운영진 모집·면접</text><text class="mono" x="790" y="190">명예의 전당 …</text>
+  <line class="flow" x1="982" y1="155" x2="1008" y2="155"/>
+  <rect class="new" x="1010" y="100" width="220" height="110" rx="10"/><text class="v" x="1030" y="134">V15</text><text class="label" x="1030" y="164">면접 결과 확정 시각</text><text class="mono" x="1030" y="190">아직 이 DB엔 안 함</text>
+
+  <rect class="box" x="50" y="280" width="360" height="150" rx="12"/><text class="label" x="74" y="314">기록표 (flyway_schema_history)</text>
+  <text class="mono" x="74" y="346">V1  ✔   V2  ✔   V3  ✔</text><text class="mono" x="74" y="372">…   V14 ✔</text><text class="sub" x="74" y="406">DB 안에 "어디까지 했나"가 적혀 있다</text>
+  <line class="flow" x1="412" y1="355" x2="478" y2="355"/>
+
+  <rect class="core" x="480" y="280" width="360" height="150" rx="12"/><text class="inv" x="504" y="314">서버가 켜질 때 Flyway</text>
+  <text class="invsub" x="504" y="346">① 기록표와 파일 목록 비교</text><text class="invsub" x="504" y="372">② 안 한 V15만 실행 → 기록</text><text class="invsub" x="504" y="398">③ 이미 한 파일이 바뀌었으면 멈춤</text>
+  <line class="flow" x1="842" y1="355" x2="908" y2="355"/>
+
+  <rect class="box" x="910" y="280" width="320" height="150" rx="12"/><text class="label" x="934" y="314">JPA 검사 (ddl-auto: validate)</text>
+  <text class="sub" x="934" y="346">엔티티 코드와 실제 표가</text><text class="sub" x="934" y="370">맞는지 확인만 한다</text><text class="sub" x="934" y="402">다르면 서버가 안 켜진다</text>
+
+  <text class="step" x="50" y="482">규칙: 한 번 실행된 파일은 고치지 않는다 → 바꿀 게 생기면 새 번호 파일을 추가</text>
+  <text class="sub" x="50" y="538">※ 파일 번호와 주제는 FORIF 백엔드 db/migration 기준으로 간추린 것</text>
+</svg>
