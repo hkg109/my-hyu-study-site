@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="web-38-title web-38-desc">
+  <title id="web-38-title">기획이 코드가 되기까지 네 단계</title>
+  <desc id="web-38-desc">요구사항, 화면, API 계약, 데이터 모델 네 단계를 왼쪽에서 오른쪽으로 놓고, 스터디 후기 기능을 예로 각 단계에 무엇을 적는지 보여 준다. 아래에는 범위를 꼭 할 것, 다음에, 안 할 것으로 나누는 띠가 있다.</desc>
+  <defs><marker id="web-38-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.col{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.head{fill:#1d1d1a}.must{fill:#1d1d1a}.next{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.no{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-38-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.label{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 12px 'JetBrains Mono',monospace;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="600"/>
+  <text class="title" x="50" y="56">말 → 화면 → 약속 → 표 (예: "수료한 스터디에 후기 남기기")</text>
+
+  <rect class="col" x="50" y="90" width="270" height="300" rx="12"/><rect class="head" x="50" y="90" width="270" height="56" rx="12"/><rect class="head" x="50" y="126" width="270" height="20"/><text class="inv" x="70" y="124">① 요구사항</text>
+  <text class="sub" x="70" y="176">누가: 그 스터디를 수료한 부원</text><text class="sub" x="70" y="200">무엇을: 별점 1~5 + 한 줄 후기</text><text class="sub" x="70" y="224">왜: 다음 학기 선택에 참고</text><text class="sub" x="70" y="260">규칙</text><text class="sub" x="70" y="284">· 스터디당 한 사람 한 번</text><text class="sub" x="70" y="308">· 수정 가능, 삭제는 본인·운영진</text><text class="sub" x="70" y="332">· 스터디 상세에 평균 별점</text>
+  <line class="flow" x1="322" y1="240" x2="348" y2="240"/>
+  <rect class="col" x="350" y="90" width="270" height="300" rx="12"/><rect class="head" x="350" y="90" width="270" height="56" rx="12"/><rect class="head" x="350" y="126" width="270" height="20"/><text class="inv" x="370" y="124">② 화면</text>
+  <text class="sub" x="370" y="176">· 마이페이지: "후기 쓰기" 버튼</text><text class="sub" x="370" y="200">  (수료한 스터디에만)</text><text class="sub" x="370" y="224">· 작성 폼: 별점 + 글</text><text class="sub" x="370" y="248">· 스터디 상세: 평균 + 목록</text><text class="sub" x="370" y="284">상태 네 가지 (②-5)</text><text class="sub" x="370" y="308">로딩 · 비었음 · 오류 · 성공</text>
+  <line class="flow" x1="622" y1="240" x2="648" y2="240"/>
+  <rect class="col" x="650" y="90" width="290" height="300" rx="12"/><rect class="head" x="650" y="90" width="290" height="56" rx="12"/><rect class="head" x="650" y="126" width="290" height="20"/><text class="inv" x="670" y="124">③ API 계약</text>
+  <text class="mono" x="670" y="176">GET    /studies/{id}/reviews</text><text class="mono" x="670" y="200">POST   /studies/{id}/reviews</text><text class="mono" x="670" y="224">PATCH  /reviews/{reviewId}</text><text class="mono" x="670" y="248">DELETE /reviews/{reviewId}</text><text class="sub" x="670" y="284">본문: rating, content</text><text class="sub" x="670" y="308">오류: 수료 안 함 403,</text><text class="sub" x="670" y="332">      이미 씀 400</text>
+  <line class="flow" x1="942" y1="240" x2="968" y2="240"/>
+  <rect class="col" x="970" y="90" width="260" height="300" rx="12"/><rect class="head" x="970" y="90" width="260" height="56" rx="12"/><rect class="head" x="970" y="126" width="260" height="20"/><text class="inv" x="990" y="124">④ 데이터 모델</text>
+  <text class="mono" x="990" y="176">tb_study_review</text><text class="sub" x="990" y="200">review_id (PK)</text><text class="sub" x="990" y="224">study_id → tb_study</text><text class="sub" x="990" y="248">user_id → tb_user</text><text class="sub" x="990" y="272">rating 1~5 (CHECK)</text><text class="sub" x="990" y="296">content, created_at</text><text class="sub" x="990" y="320">UNIQUE(study_id, user_id)</text>
+
+  <text class="label" x="50" y="440">범위 정하기</text>
+  <rect class="must" x="50" y="456" width="400" height="80" rx="10"/><text class="inv" x="70" y="488">꼭 할 것 (이번)</text><text class="invsub" x="70" y="514">작성·목록·평균 · 한 번만 · 본인 수정</text>
+  <rect class="next" x="470" y="456" width="370" height="80" rx="10"/><text class="label" x="490" y="488">다음에</text><text class="sub" x="490" y="514">사진 첨부 · 정렬 · 신고</text>
+  <rect class="no" x="860" y="456" width="370" height="80" rx="10"/><text class="label" x="880" y="488">안 할 것</text><text class="sub" x="880" y="514">익명 후기 · 댓글 · 좋아요</text>
+  <text class="sub" x="50" y="580">※ 후기 기능은 설명용 가상 기능 — 주소는 /api/v1 생략</text>
+</svg>

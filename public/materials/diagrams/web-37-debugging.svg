@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="web-37-title web-37-desc">
+  <title id="web-37-title">"안 돼요"를 좁혀 가는 순서</title>
+  <desc id="web-37-desc">문제가 생기면 먼저 개발자 도구 Network 탭에서 요청이 나갔는지 본다. 안 나갔으면 Console의 화면 오류를 본다. 나갔으면 상태 코드로 나눈다. 400대는 요청 본문과 error_code, 401은 토큰, 403은 권한, 404는 주소와 번호, 500대는 서버 로그, 200인데 화면이 이상하면 응답 JSON과 화면 코드를 본다.</desc>
+  <defs><marker id="web-37-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.q{fill:#1d1d1a}.a{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.hl{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-37-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.label{font:700 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.code{font:700 15px 'JetBrains Mono',monospace;fill:#1d1d1a}.step{font:600 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="640"/>
+  <text class="title" x="50" y="56">"안 돼요" → 두 번의 질문으로 반쯤 좁힌다</text>
+
+  <rect class="q" x="50" y="90" width="360" height="70" rx="10"/><text class="inv" x="70" y="122">① Network 탭: 요청이 나갔나?</text><text class="sub" x="70" y="146" style="fill:#d8d5cc">F12 → Network → 버튼 다시 누르기</text>
+  <path class="flow" d="M230 162 L230 218"/><text class="step" x="242" y="196">안 나감</text>
+  <rect class="hl" x="50" y="220" width="360" height="110" rx="10"/><text class="label" x="70" y="250">화면(브라우저) 문제</text><text class="sub" x="70" y="276">Console 탭의 빨간 오류 읽기</text><text class="sub" x="70" y="298">폼 검사에 막혔나? 버튼이 비활성인가?</text>
+
+  <path class="flow" d="M412 125 L498 125"/><text class="step" x="424" y="114">나감</text>
+  <rect class="q" x="500" y="90" width="330" height="70" rx="10"/><text class="inv" x="520" y="122">② 상태 코드는?</text><text class="sub" x="520" y="146" style="fill:#d8d5cc">요청 클릭 → Headers·Response</text>
+
+  <path class="flow" d="M665 162 L665 186 L130 186 L130 218" style="display:none"/>
+  <path class="rel" d="M665 162 L665 200" style="stroke:#1d1d1a;stroke-width:2"/>
+  <path d="M480 200 L1190 200" style="stroke:#1d1d1a;stroke-width:2;fill:none"/>
+  <path class="flow" d="M480 200 L480 238"/><path class="flow" d="M620 200 L620 238"/><path class="flow" d="M760 200 L760 238"/><path class="flow" d="M900 200 L900 238"/><path class="flow" d="M1040 200 L1040 238"/><path class="flow" d="M1190 200 L1190 238"/>
+
+  <rect class="a" x="430" y="240" width="120" height="160" rx="10"/><text class="code" x="446" y="270">400</text><text class="sub" x="446" y="296">보낸 값 확인</text><text class="sub" x="446" y="318">error_code</text><text class="sub" x="446" y="340">칸별 오류</text>
+  <rect class="a" x="565" y="240" width="120" height="160" rx="10"/><text class="code" x="581" y="270">401</text><text class="sub" x="581" y="296">토큰 없음·</text><text class="sub" x="581" y="318">만료 → 다시</text><text class="sub" x="581" y="340">로그인</text>
+  <rect class="a" x="700" y="240" width="120" height="160" rx="10"/><text class="code" x="716" y="270">403</text><text class="sub" x="716" y="296">권한 없음</text><text class="sub" x="716" y="318">역할·관계</text><text class="sub" x="716" y="340">확인 (②-12)</text>
+  <rect class="a" x="840" y="240" width="120" height="160" rx="10"/><text class="code" x="856" y="270">404</text><text class="sub" x="856" y="296">주소 오타?</text><text class="sub" x="856" y="318">없는 번호?</text>
+  <rect class="hl" x="980" y="240" width="120" height="160" rx="10"/><text class="code" x="996" y="270">500</text><text class="sub" x="996" y="296">서버 문제</text><text class="sub" x="996" y="318">→ 서버 로그</text><text class="sub" x="996" y="340">같은 시각</text>
+  <rect class="a" x="1115" y="240" width="145" height="160" rx="10"/><text class="code" x="1131" y="270">200</text><text class="sub" x="1131" y="296">그런데 화면이</text><text class="sub" x="1131" y="318">이상 → 응답</text><text class="sub" x="1131" y="340">JSON·캐시·</text><text class="sub" x="1131" y="362">화면 코드</text>
+
+  <rect class="a" x="50" y="440" width="1180" height="150" rx="12"/>
+  <text class="label" x="74" y="474">오류 메시지 읽는 법</text>
+  <text class="sub" x="74" y="504">1. 맨 위 한 줄(무슨 오류) + 내 코드 파일이 처음 나오는 줄(어디서)만 먼저 본다 — 라이브러리 내부 줄은 건너뛴다</text>
+  <text class="sub" x="74" y="530">2. "undefined를 읽을 수 없음" = 값이 아직 없거나 이름이 틀림 (snake_case? null?)</text>
+  <text class="sub" x="74" y="556">3. AI에게는 오류 전문 + 그 요청의 상태 코드·응답 + 바꾼 코드를 함께 — 토큰·쿠키·개인정보는 지우고</text>
+  <text class="sub" x="50" y="626">※ 상태 코드별 원인은 FORIF 공통 응답(②-3) 기준으로 간추린 것</text>
+</svg>

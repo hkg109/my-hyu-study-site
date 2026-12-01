@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="web-35-title web-35-desc">
+  <title id="web-35-title">스터디 상태가 바뀌는 길</title>
+  <desc id="web-35-desc">멘토가 개설 신청하면 대기(PENDING)가 되고, 운영진이 승인하면 승인(APPROVED), 학기가 시작되면 스케줄러가 진행(STARTED)으로 바꾼다. 대기에서 반려되면 반려(REJECTED), 멘토가 고쳐 다시 내면 재신청(RE_APPLIED)이 되고 다시 승인이나 반려를 받는다. 대기 상태에서는 멘토가 신청을 취소할 수 있다.</desc>
+  <defs><marker id="web-35-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.st{fill:#fffefb;stroke:#1d1d1a;stroke-width:2}.done{fill:#1d1d1a}.neg{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-35-arrow)}.dash{stroke:#65645e;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#web-35-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.code{font:700 15px 'JetBrains Mono',monospace;fill:#1d1d1a}.icode{font:700 15px 'JetBrains Mono',monospace;fill:#f7f6f2}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.who{font:600 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 12px 'JetBrains Mono',monospace;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="50" y="56">상태가 있으면 "어디서 어디로 갈 수 있나"를 먼저 그린다</text>
+
+  <circle cx="80" cy="180" r="10" fill="#1d1d1a"/>
+  <line class="flow" x1="92" y1="180" x2="198" y2="180"/><text class="who" x="104" y="166">멘토 개설 신청</text><text class="mono" x="60" y="244">POST /study-apply</text>
+  <rect class="st" x="200" y="140" width="200" height="80" rx="40"/><text class="label" x="300" y="174" text-anchor="middle">대기</text><text class="code" x="300" y="198" text-anchor="middle">PENDING</text>
+  <line class="flow" x1="402" y1="180" x2="558" y2="180"/><text class="who" x="414" y="166">운영진 승인</text><text class="mono" x="414" y="204">PATCH …/approve</text>
+  <rect class="st" x="560" y="140" width="200" height="80" rx="40"/><text class="label" x="660" y="174" text-anchor="middle">승인</text><text class="code" x="660" y="198" text-anchor="middle">APPROVED</text>
+  <line class="flow" x1="762" y1="180" x2="918" y2="180"/><text class="who" x="774" y="166">학기 시작</text><text class="mono" x="774" y="204">스케줄러가 자동</text>
+  <rect class="done" x="920" y="140" width="200" height="80" rx="40"/><text class="inv" x="1020" y="174" text-anchor="middle">진행</text><text class="icode" x="1020" y="198" text-anchor="middle">STARTED</text>
+
+  <path class="flow" d="M300 222 L300 338"/><text class="who" x="312" y="276">운영진 반려</text><text class="mono" x="312" y="296">+ 반려 사유</text>
+  <rect class="neg" x="200" y="340" width="200" height="80" rx="40"/><text class="label" x="300" y="374" text-anchor="middle">반려</text><text class="code" x="300" y="398" text-anchor="middle">REJECTED</text>
+  <line class="flow" x1="402" y1="380" x2="558" y2="380"/><text class="who" x="414" y="366">멘토가 고쳐 다시 냄</text><text class="mono" x="414" y="404">PATCH …/re-apply</text>
+  <rect class="st" x="560" y="340" width="200" height="80" rx="40"/><text class="label" x="660" y="374" text-anchor="middle">재신청</text><text class="code" x="660" y="398" text-anchor="middle">RE_APPLIED</text>
+  <path class="flow" d="M660 338 L660 222"/><text class="who" x="672" y="276">승인</text>
+  <path class="flow" d="M600 422 C 560 480, 380 480, 330 422"/><text class="who" x="420" y="486">다시 반려</text>
+
+  <path class="dash" d="M200 168 C 140 120, 140 100, 120 96"/><text class="who" x="50" y="90">멘토 취소(대기일 때만)</text>
+
+  <rect x="840" y="300" width="390" height="150" rx="12" fill="#fffefb" stroke="#b9b6ac" stroke-width="1.5"/>
+  <text class="label" x="860" y="332">화살표에 없는 길은 막힌다</text>
+  <text class="sub" x="860" y="360">승인됨 → 다시 승인: 잘못된 요청 (FOR001)</text>
+  <text class="sub" x="860" y="384">승인됨 → 멘토 취소: 이미 승인됨 (FOR006)</text>
+  <text class="sub" x="860" y="408">진행 → 반려: 화살표 없음</text>
+  <text class="sub" x="860" y="432">규칙은 Study 객체 안에 (②-7)</text>
+  <text class="sub" x="50" y="536">※ 상태 이름은 FORIF StudyStatus, 주소는 /api/v1 아래 실제 경로를 줄인 것</text>
+</svg>

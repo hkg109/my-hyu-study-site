@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 660" role="img" aria-labelledby="web-36-title web-36-desc">
+  <title id="web-36-title">해커톤 기능의 관계와 단계</title>
+  <desc id="web-36-desc">위쪽은 해커톤 단계가 모집, 팀 구성, 진행, 심사, 종료 순으로 흐르는 띠. 아래쪽은 해커톤 하나에 참가자, 팀, 심사 기준, 상이 여럿 달리고, 팀에는 팀원(팀장·팀원), 합류 요청, 제출물 하나, 평가가 달리며, 평가는 기준별 점수로 이루어진 관계도.</desc>
+  <defs><marker id="web-36-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.ph{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.phn{fill:#1d1d1a}.ent{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.hub{fill:#1d1d1a}.team{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.rel{stroke:#1d1d1a;stroke-width:1.8;fill:none}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-36-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.code{font:700 13px 'JetBrains Mono',monospace;fill:#65645e}.icode{font:700 13px 'JetBrains Mono',monospace;fill:#b9b6ac}.label{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 13px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.card{font:700 13px 'JetBrains Mono',monospace;fill:#1d1d1a}</style>
+  <rect class="bg" width="1280" height="660"/>
+  <text class="title" x="50" y="56">관계가 많은 기능 — 해커톤</text>
+
+  <rect class="ph" x="50" y="84" width="210" height="64" rx="8"/><text class="label" x="68" y="112">① 모집</text><text class="code" x="68" y="134">RECRUITING</text>
+  <line class="flow" x1="262" y1="116" x2="286" y2="116"/>
+  <rect class="ph" x="288" y="84" width="210" height="64" rx="8"/><text class="label" x="306" y="112">② 팀 구성</text><text class="code" x="306" y="134">TEAM_BUILDING</text>
+  <line class="flow" x1="500" y1="116" x2="524" y2="116"/>
+  <rect class="ph" x="526" y="84" width="210" height="64" rx="8"/><text class="label" x="544" y="112">③ 진행·제출</text><text class="code" x="544" y="134">IN_PROGRESS</text>
+  <line class="flow" x1="738" y1="116" x2="762" y2="116"/>
+  <rect class="ph" x="764" y="84" width="210" height="64" rx="8"/><text class="label" x="782" y="112">④ 심사</text><text class="code" x="782" y="134">JUDGING</text>
+  <line class="flow" x1="976" y1="116" x2="1000" y2="116"/>
+  <rect class="phn" x="1002" y="84" width="228" height="64" rx="8"/><text class="inv" x="1020" y="112">⑤ 종료·기록</text><text class="icode" x="1020" y="134">ENDED → 아카이브</text>
+
+  <rect class="hub" x="80" y="300" width="200" height="90" rx="12"/><text class="inv" x="100" y="336">해커톤</text><text class="sub" x="100" y="362" style="fill:#d8d5cc">상태 · 일정</text>
+
+  <rect class="ent" x="370" y="190" width="200" height="70" rx="10"/><text class="label" x="390" y="222">참가자</text><text class="code" x="390" y="244">REGISTERED·CANCELED</text>
+  <rect class="team" x="370" y="310" width="200" height="70" rx="10"/><text class="label" x="390" y="342">팀</text><text class="code" x="390" y="364">FORMING·CONFIRMED</text>
+  <rect class="ent" x="370" y="430" width="200" height="70" rx="10"/><text class="label" x="390" y="462">심사 기준</text><text class="sub" x="390" y="484">예: 완성도·창의성</text>
+  <rect class="ent" x="370" y="550" width="200" height="70" rx="10"/><text class="label" x="390" y="582">상 (award)</text><text class="sub" x="390" y="604">대상·최우수…</text>
+  <path class="rel" d="M282 345 L330 345 L330 225 L368 225"/><path class="rel" d="M282 345 L368 345"/><path class="rel" d="M330 345 L330 465 L368 465"/><path class="rel" d="M330 465 L330 585 L368 585"/>
+  <text class="card" x="290" y="336">1</text><text class="card" x="352" y="216">N</text><text class="card" x="352" y="336">N</text><text class="card" x="352" y="456">N</text><text class="card" x="352" y="576">N</text>
+
+  <rect class="ent" x="680" y="190" width="230" height="70" rx="10"/><text class="label" x="700" y="222">팀원</text><text class="code" x="700" y="244">LEADER · MEMBER</text>
+  <rect class="ent" x="680" y="290" width="230" height="70" rx="10"/><text class="label" x="700" y="322">합류 요청</text><text class="code" x="700" y="344">PENDING→APPROVED/…</text>
+  <rect class="ent" x="680" y="390" width="230" height="70" rx="10"/><text class="label" x="700" y="422">제출물</text><text class="sub" x="700" y="444">팀당 하나 · 파일·링크</text>
+  <rect class="ent" x="680" y="490" width="230" height="70" rx="10"/><text class="label" x="700" y="522">평가</text><text class="code" x="700" y="544">PARTICIPANT · ADMIN</text>
+  <path class="rel" d="M572 345 L620 345 L620 225 L678 225"/><path class="rel" d="M620 345 L620 325 L678 325"/><path class="rel" d="M620 345 L620 425 L678 425"/><path class="rel" d="M620 425 L620 525 L678 525"/>
+  <text class="card" x="580" y="336">1</text><text class="card" x="660" y="216">N</text><text class="card" x="660" y="316">N</text><text class="card" x="660" y="416">1</text><text class="card" x="660" y="516">N</text>
+
+  <rect class="ent" x="1000" y="490" width="230" height="70" rx="10"/><text class="label" x="1020" y="522">기준별 점수</text><text class="sub" x="1020" y="544">평가 × 심사 기준</text>
+  <path class="rel" d="M912 525 L998 525"/><text class="card" x="920" y="516">1</text><text class="card" x="980" y="516">N</text>
+  <path class="rel" d="M572 465 L600 465 L600 640 L1115 640 L1115 562"/><text class="sub" x="760" y="632">점수는 어떤 기준에 대한 것인지도 가리킨다</text>
+
+  <text class="sub" x="960" y="210">단계(위)마다 열리는 API가 다르다:</text><text class="sub" x="960" y="234">팀 구성 때만 합류 요청,</text><text class="sub" x="960" y="258">심사 때만 평가</text>
+  <text class="sub" x="960" y="320">표 12개(tb_hackathon…)</text><text class="sub" x="960" y="344">API 약 40개</text>
+</svg>
