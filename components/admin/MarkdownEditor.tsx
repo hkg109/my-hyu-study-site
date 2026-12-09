@@ -1,13 +1,19 @@
 "use client";
 
 import { Bold, Download, Edit3, Highlighter, RotateCcw, Save, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { expandSlashShortcut } from "@/lib/admin-markdown";
 import { remarkDocumentHeadings, remarkStudySyntax } from "@/lib/markdown";
 import { loadNoteDraft, NOTE_FILE_STATUS_EVENT, NOTE_UPDATE_EVENT, removeNoteDraft, saveNoteDraft, type NoteFileStatus } from "@/lib/note-draft";
 import { useAdmin } from "./AdminContext";
+
+const previewPlugins = [remarkGfm, remarkStudySyntax, remarkDocumentHeadings];
+const previewComponents = {
+  table: ({ children }: { children?: React.ReactNode }) => <div className="table-scroll"><table>{children}</table></div>,
+  details: ({ children, className }: { children?: React.ReactNode; className?: string }) => <details className={className} open>{children}</details>,
+};
 
 // source: the markdown, when the page carries it (dev server). A deployed page doesn't send it to every
 // visitor, so the editor fetches it from the admin API the first time an admin opens it.
@@ -20,6 +26,9 @@ export function MarkdownEditor({ path, filename, source: initialSource, children
   const [fileStatus, setFileStatus] = useState<NoteFileStatus | "idle">("idle");
   const [view, setView] = useState<"edit" | "split" | "preview">("split");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // Re-parsing the whole note on every keystroke made typing lag: the textarea updates first, the preview catches up.
+  const previewValue = useDeferredValue(value);
+  const preview = useMemo(() => <ReactMarkdown remarkPlugins={previewPlugins} components={previewComponents}>{previewValue}</ReactMarkdown>, [previewValue]);
   useEffect(() => {
     document.documentElement.classList.toggle("note-editor-open", isAdmin && editing);
     return () => document.documentElement.classList.remove("note-editor-open");
@@ -117,7 +126,7 @@ export function MarkdownEditor({ path, filename, source: initialSource, children
     <div className="editor-format-toolbar" role="toolbar" aria-label="마크다운 서식"><button type="button" aria-label="굵은 글씨" onClick={() => insert("**", "**")}><Bold size={15} /></button><button type="button" onClick={() => insert("==", "==")}><Highlighter size={15} />형광펜</button><button type="button" onClick={() => insert("{{", "}}", "정답")}>빈칸</button><button type="button" onClick={() => insert("\n> [!NOTE]\n> ", "\n", "안내 내용")}>안내 상자</button><button type="button" onClick={() => insert("\n> [!QUIZ]\n> ", "\n\n> [!ANSWER]\n> 정답과 해설\n", "질문")}>확인 문제</button><button type="button" onClick={() => insert("\n> [!FLASHCARD]\n> Q: ", "\n> A: 정답\n", "질문")}>플래시카드</button><span>/ 를 입력해도 됩니다</span></div>
     <div className="editor-grid">
       <div className="editor-input-pane"><div className="editor-pane-label">MARKDOWN <span>학습 문법을 실시간으로 확인할 수 있습니다.</span></div><details className="editor-syntax-help"><summary>학습 문법 도움말</summary><div><code>==중요 내용==</code><code>==red:주의 내용==</code><code>{"{{빈칸 정답}}"}</code><code>&gt; [!DEFINITION]</code><code>&gt; [!EXAM]</code><code>&gt; [!CAUTION]</code><code>&gt; [!EXAMPLE]</code><code>&gt; [!ADVANCED]</code><code>&gt; [!QUIZ] + [!ANSWER]</code><code>&gt; [!FLASHCARD] + Q: + A:</code></div></details><textarea ref={inputRef} value={value} spellCheck={false} onChange={onChange} aria-label="마크다운 노트 내용" /></div>
-      <div className="editor-preview-pane"><div className="editor-pane-label">미리보기 · 독자 화면과 같음</div><div className="prose"><ReactMarkdown remarkPlugins={[remarkGfm, remarkStudySyntax, remarkDocumentHeadings]} components={{ table: ({ children: tableChildren }) => <div className="table-scroll"><table>{tableChildren}</table></div>, details: ({ children: detailChildren, className }) => <details className={className} open>{detailChildren}</details> }}>{value}</ReactMarkdown></div></div>
+      <div className="editor-preview-pane"><div className="editor-pane-label">미리보기 · 독자 화면과 같음</div><div className="prose">{view !== "edit" && preview}</div></div>
     </div>
     <footer className="editor-status"><span>줄 {value.split("\n").length} · {value.length.toLocaleString()}자</span><span>변경 내용은 자동 저장됩니다</span></footer>
   </section>;

@@ -6,6 +6,15 @@ export const NOTE_FILE_STATUS_EVENT = "hyu-hjs-note-file-status";
 export type NoteFileStatus = "saving" | "saved" | "error";
 
 const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const updateTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+// Listeners (the tables of contents) re-parse the whole note, so typing only tells them once it pauses.
+function announceNoteUpdate(path: string, value: string, delay = 0) {
+  clearTimeout(updateTimers.get(path));
+  updateTimers.delete(path);
+  const send = () => { updateTimers.delete(path); window.dispatchEvent(new CustomEvent(NOTE_UPDATE_EVENT, { detail: { path, value } })); };
+  if (delay) updateTimers.set(path, setTimeout(send, delay)); else send();
+}
 
 function announceFileStatus(path: string, status: NoteFileStatus) {
   window.dispatchEvent(new CustomEvent(NOTE_FILE_STATUS_EVENT, { detail: { path, status } }));
@@ -46,7 +55,7 @@ export function loadNoteDraft(path: string, fallback: string) {
 
 export function saveNoteDraft(path: string, value: string) {
   try { localStorage.setItem(NOTE_STORAGE_PREFIX + path, value); } catch { /* Keep the in-memory edit. */ }
-  window.dispatchEvent(new CustomEvent(NOTE_UPDATE_EVENT, { detail: { path, value } }));
+  announceNoteUpdate(path, value, 300);
   queueFileSave(path, { content: value });
 }
 
@@ -64,11 +73,13 @@ export function savePracticeMetadata(path: string, metadata: PracticeMetadata) {
 
 export function removeNoteDraft(path: string, source: string) {
   try { localStorage.removeItem(NOTE_STORAGE_PREFIX + path); } catch { /* Keep the in-memory reset. */ }
-  window.dispatchEvent(new CustomEvent(NOTE_UPDATE_EVENT, { detail: { path, value: source } }));
+  announceNoteUpdate(path, source);
   queueFileSave(path, { content: source });
 }
 
 export function forgetNoteDraft(path: string) {
+  clearTimeout(updateTimers.get(path));
+  updateTimers.delete(path);
   for (const timerKey of [path, `title:${path}`, `metadata:${path}`]) {
     const timer = saveTimers.get(timerKey);
     if (timer) clearTimeout(timer);
