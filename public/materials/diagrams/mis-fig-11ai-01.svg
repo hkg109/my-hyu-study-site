@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="mis-fig-11ai-01-title mis-fig-11ai-01-desc">
+  <title id="mis-fig-11ai-01-title">Figure 11.1 How a Neural Network Works</title>
+  <desc id="mis-fig-11ai-01-desc">나이, 소득, 구매 이력, 구매 빈도, 평균 구매 금액 데이터가 입력층 네 노드로 들어가 은닉층 세 노드를 거쳐 출력층 두 노드에서 정상 구매와 사기 구매로 분류되는 신경망 그림</desc>
+  <style>.bg{fill:#f7f6f2}.n{fill:#e4e1d8;stroke:#1d1d1a;stroke-width:2}.h{fill:#1d1d1a}.w{stroke:#65645e;stroke-width:1.4}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.head{font:700 19px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.label{font:600 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="560"/>
+  <text class="title" x="60" y="62">Figure 11.1 · 신경망은 데이터에서 배운 은닉층으로 분류한다</text>
+  <text class="head" x="400" y="118" text-anchor="middle">Input Layer</text>
+  <text class="head" x="640" y="118" text-anchor="middle">Hidden Layer</text>
+  <text class="head" x="880" y="118" text-anchor="middle">Output Layer</text>
+  <g>
+    <line class="w" x1="400" y1="170" x2="640" y2="210"/><line class="w" x1="400" y1="170" x2="640" y2="290"/><line class="w" x1="400" y1="170" x2="640" y2="370"/>
+    <line class="w" x1="400" y1="250" x2="640" y2="210"/><line class="w" x1="400" y1="250" x2="640" y2="290"/><line class="w" x1="400" y1="250" x2="640" y2="370"/>
+    <line class="w" x1="400" y1="330" x2="640" y2="210"/><line class="w" x1="400" y1="330" x2="640" y2="290"/><line class="w" x1="400" y1="330" x2="640" y2="370"/>
+    <line class="w" x1="400" y1="410" x2="640" y2="210"/><line class="w" x1="400" y1="410" x2="640" y2="290"/><line class="w" x1="400" y1="410" x2="640" y2="370"/>
+    <line class="w" x1="640" y1="210" x2="880" y2="250"/><line class="w" x1="640" y1="210" x2="880" y2="330"/>
+    <line class="w" x1="640" y1="290" x2="880" y2="250"/><line class="w" x1="640" y1="290" x2="880" y2="330"/>
+    <line class="w" x1="640" y1="370" x2="880" y2="250"/><line class="w" x1="640" y1="370" x2="880" y2="330"/>
+  </g>
+  <circle class="n" cx="400" cy="170" r="26"/><circle class="n" cx="400" cy="250" r="26"/><circle class="n" cx="400" cy="330" r="26"/><circle class="n" cx="400" cy="410" r="26"/>
+  <circle class="h" cx="640" cy="210" r="28"/><circle class="h" cx="640" cy="290" r="28"/><circle class="h" cx="640" cy="370" r="28"/>
+  <circle class="n" cx="880" cy="250" r="26"/><circle class="n" cx="880" cy="330" r="26"/>
+  <text class="head" x="60" y="160">Data</text>
+  <text class="label" x="60" y="196">• Age</text>
+  <text class="label" x="60" y="226">• Income</text>
+  <text class="label" x="60" y="256">• Purchase history</text>
+  <text class="label" x="60" y="286">• Frequency of purchases</text>
+  <text class="label" x="60" y="316">• Average purchase size</text>
+  <text class="head" x="960" y="200">Results</text>
+  <text class="label" x="960" y="256">Valid purchase</text>
+  <text class="label" x="960" y="336">Fraudulent purchase</text>
+  <text class="sub" x="640" y="452" text-anchor="middle">검은 노드 = 데이터의 패턴에서 "배운" 논리</text>
+  <text class="sub" x="60" y="520">신용카드 구매 하나를 나이·소득·구매 이력·빈도·평균 금액으로 보고 정상인지 사기인지 분류한다 · 원본 Figure 11.1을 단순화</text>
+</svg>

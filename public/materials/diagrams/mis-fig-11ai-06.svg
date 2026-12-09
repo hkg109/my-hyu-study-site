@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" role="img" aria-labelledby="mis-fig-11ai-06-title mis-fig-11ai-06-desc">
+  <title id="mis-fig-11ai-06-title">Figure 11-5 Fuzzy Logic for Temperature Control</title>
+  <desc id="mis-fig-11ai-06-desc">온도를 가로축, 소속 정도 0에서 1을 세로축으로 하여 Cold, Cool, Norm, Warm, Hot 다섯 소속 함수가 서로 겹치는 사다리꼴과 삼각형으로 그려진 퍼지 논리 그림</desc>
+  <style>.bg{fill:#f7f6f2}.plot{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.ax{stroke:#1d1d1a;stroke-width:1.5}.grid{stroke:#d8d5cc;stroke-width:1;stroke-dasharray:4 6}.cold{fill:none;stroke:#1d1d1a;stroke-width:3}.cool{fill:none;stroke:#65645e;stroke-width:3;stroke-dasharray:10 6}.norm{fill:none;stroke:#1d1d1a;stroke-width:4.5}.warm{fill:none;stroke:#65645e;stroke-width:3;stroke-dasharray:3 5}.hot{fill:none;stroke:#1d1d1a;stroke-width:3;stroke-dasharray:14 5 3 5}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.lab{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.tick{font:500 15px 'JetBrains Mono',monospace;fill:#65645e}.axl{font:700 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="580"/>
+  <text class="title" x="60" y="62">Figure 11-5 · "따뜻함" 같은 말을 0~1의 소속 정도로 바꾼다</text>
+  <rect class="plot" x="140" y="130" width="1000" height="350"/>
+  <line class="grid" x1="140" y1="160" x2="1140" y2="160"/><line class="grid" x1="140" y1="310" x2="1140" y2="310"/>
+  <line class="ax" x1="140" y1="460" x2="1140" y2="460"/><line class="ax" x1="140" y1="130" x2="140" y2="480"/>
+  <text class="tick" x="126" y="166" text-anchor="end">1</text><text class="tick" x="126" y="316" text-anchor="end">0.5</text><text class="tick" x="126" y="466" text-anchor="end">0</text>
+  <polyline class="cold" points="230,160 590,160 680,460"/>
+  <polyline class="cool" points="545,460 680,160 734,160 770,460"/>
+  <polyline class="norm" points="680,460 770,160 860,460"/>
+  <polyline class="warm" points="770,460 806,160 842,160 950,460"/>
+  <polyline class="hot" points="860,460 995,160 1130,160"/>
+  <text class="lab" x="410" y="148" text-anchor="middle">Cold</text>
+  <text class="lab" x="700" y="148" text-anchor="middle">Cool</text>
+  <text class="lab" x="770" y="122" text-anchor="middle">Norm</text>
+  <text class="lab" x="830" y="148" text-anchor="middle">Warm</text>
+  <text class="lab" x="1060" y="148" text-anchor="middle">Hot</text>
+  <text class="tick" x="230" y="490" text-anchor="middle">10</text><text class="tick" x="500" y="490" text-anchor="middle">40</text><text class="tick" x="590" y="490" text-anchor="middle">50</text><text class="tick" x="680" y="490" text-anchor="middle">60</text><text class="tick" x="770" y="490" text-anchor="middle">70</text><text class="tick" x="860" y="490" text-anchor="middle">80</text><text class="tick" x="950" y="490" text-anchor="middle">90</text><text class="tick" x="1040" y="490" text-anchor="middle">100</text>
+  <text class="axl" x="640" y="522" text-anchor="middle">Temperature</text>
+  <text class="sub" x="60" y="560">예: 72도는 Norm에도, Warm에도 일부 속한다 — 0 또는 1이 아니라 정도로 판단 · 곡선 위치는 원본 그림을 단순화</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" role="img" aria-labelledby="mis-fig-11ai-05-title mis-fig-11ai-05-desc">
+  <title id="mis-fig-11ai-05-title">Rules in an Expert System</title>
+  <desc id="mis-fig-11ai-05-desc">신용 승인 전문가 시스템의 if/then 규칙. 소득이 5만 이상이면 자동차 할부를 묻고, 자동차 할부가 소득의 10% 미만이면 주택 대출 상환액을 묻고, 20% 미만이면 신용 한도를 준다. 근속 4년 이상이면 한도 1만, 4년 미만이면 다른 부채를 물어 5% 미만이면 한도 1만, 아니면 한도 3천을 준다</desc>
+  <defs><marker id="mis-fig-11ai-05-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
+  <style>.bg{fill:#f7f6f2}.r{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.res{fill:#1d1d1a}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#mis-fig-11ai-05-arrow)}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.k{font:700 16px 'JetBrains Mono',monospace;fill:#1d1d1a}.t{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.ik{font:700 16px 'JetBrains Mono',monospace;fill:#f7f6f2}.it{font:600 16px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.sub{font:500 15px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}</style>
+  <rect class="bg" width="1280" height="680"/>
+  <text class="title" x="60" y="62">전문가 시스템 · 신용 승인 if/then 규칙</text>
+  <rect class="r" x="60" y="96" width="300" height="104" rx="8"/><text class="k" x="78" y="124">A → B</text><text class="t" x="78" y="148">If INC &gt; 50,000</text><text class="t" x="78" y="170">Ask about car payments</text><text class="t" x="78" y="192">Else EXIT</text>
+  <rect class="r" x="440" y="96" width="360" height="104" rx="8"/><text class="k" x="458" y="124">B → C</text><text class="t" x="458" y="148">If car payment &lt; 10% of income</text><text class="t" x="458" y="170">Ask about mortgage payment</text><text class="t" x="458" y="192">Else EXIT</text>
+  <rect class="r" x="440" y="236" width="360" height="104" rx="8"/><text class="k" x="458" y="262">C → D</text><text class="t" x="458" y="284">If mortgage payment &lt; 20% of income</text><text class="t" x="458" y="306">Grant credit</text><text class="t" x="458" y="328">Else EXIT</text>
+  <rect class="res" x="880" y="254" width="260" height="68" rx="34"/><text class="ik" x="1010" y="282" text-anchor="middle">D</text><text class="it" x="1010" y="306" text-anchor="middle">Grant credit line</text>
+  <rect class="r" x="60" y="386" width="300" height="104" rx="8"/><text class="k" x="78" y="412">D → E</text><text class="t" x="78" y="436">If D, ask about</text><text class="t" x="78" y="458">years employed</text>
+  <rect class="r" x="440" y="386" width="360" height="104" rx="8"/><text class="k" x="458" y="412">E → F</text><text class="t" x="458" y="436">If years ≥ 4</text><text class="t" x="458" y="458">Grant 10,000 line</text><text class="t" x="458" y="480">Else do G</text>
+  <rect class="res" x="880" y="404" width="260" height="68" rx="34"/><text class="ik" x="1010" y="432" text-anchor="middle">F</text><text class="it" x="1010" y="456" text-anchor="middle">Limit 10,000</text>
+  <rect class="r" x="60" y="546" width="300" height="104" rx="8"/><text class="k" x="78" y="572">G → H</text><text class="t" x="78" y="596">If years &lt; 4</text><text class="t" x="78" y="618">Ask about other debt</text>
+  <rect class="r" x="440" y="546" width="360" height="104" rx="8"/><text class="k" x="458" y="572">H → F</text><text class="t" x="458" y="596">If other debt &lt; 5% of income</text><text class="t" x="458" y="618">Do F</text><text class="t" x="458" y="640">Else do I</text>
+  <rect class="res" x="880" y="564" width="260" height="68" rx="34"/><text class="ik" x="1010" y="592" text-anchor="middle">I</text><text class="it" x="1010" y="616" text-anchor="middle">Limit 3,000</text>
+  <line class="flow" x1="362" y1="148" x2="436" y2="148"/>
+  <line class="flow" x1="620" y1="202" x2="620" y2="232"/>
+  <line class="flow" x1="802" y1="288" x2="876" y2="288"/>
+  <path class="flow" d="M1010 324 L1010 362 L210 362 L210 382"/>
+  <line class="flow" x1="362" y1="438" x2="436" y2="438"/>
+  <line class="flow" x1="802" y1="438" x2="876" y2="438"/>
+  <line class="flow" x1="210" y1="492" x2="210" y2="542"/>
+  <line class="flow" x1="362" y1="598" x2="436" y2="598"/>
+  <line class="flow" x1="802" y1="610" x2="876" y2="610"/>
+  <path class="flow" d="M780 544 L780 518 L1060 518 L1060 476"/>
+  <text class="sub" x="880" y="200">결과(검은 칸)는 미리 정해져 있고 수가 제한적,</text><text class="sub" x="880" y="222">F로 가는 길은 두 가지</text>
+</svg>
