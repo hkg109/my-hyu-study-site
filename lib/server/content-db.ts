@@ -55,7 +55,7 @@ const strings = (value: unknown) => Array.isArray(value) ? value.filter((x): x i
 export async function dbDocuments(kind: ContentKind, catalog: AcademicCatalog): Promise<DocumentMeta[]> {
   const rows = must(`documents ${kind}`, await client()
     .from("documents")
-    .select("id, grade_id, semester_id, subject_id, slug, title, description, sort, meta, format, published")
+    .select("id, grade_id, semester_id, subject_id, slug, title, description, sort, meta, format, published, access_key")
     .eq("kind", kind)
     .eq("published", true));
   const place = new Map<string, { names: [string, string, string]; rank: [number, number, number] }>();
@@ -73,6 +73,8 @@ export async function dbDocuments(kind: ContentKind, catalog: AcademicCatalog): 
       ...(typeof meta.difficulty === "string" && { difficulty: meta.difficulty as Difficulty }),
       ...(strings(meta.tags) && { tags: strings(meta.tags) }),
       ...(kind === "lectures" && strings(meta.objectives) && { objectives: strings(meta.objectives) }),
+      // Only the fact that a lecture is locked leaves the server, never its key.
+      ...(kind === "lectures" && row.access_key && { locked: true }),
       gradeId: row.grade_id, gradeName: at.names[0], semesterId: row.semester_id, semesterName: at.names[1], subjectId: row.subject_id, subjectName: at.names[2],
       slug, path: `/${kind}/${slug.join("/")}`, kind, format: row.format === "mdx" ? "mdx" : "md",
       rank: [...at.rank, row.sort],

@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { lockedViewPath } from "@/lib/access";
 import { getAllLectures, getLectureBySlug, getSubjects } from "@/lib/lectures";
 import { findSubject, hasContent } from "@/lib/subjects";
 import { DocumentPage } from "@/components/lecture/DocumentPage";
@@ -30,5 +31,7 @@ export default async function LecturePage({ params }: Props) {
   if (subject) return <SubjectPage subject={subject} />;
   const lecture = await getLectureBySlug(slug);
   if (!lecture) notFound();
+  // This page is static, so a locked lecture only redirects; /locked/… checks the password per request.
+  if (lecture.locked) redirect(lockedViewPath(lecture.path));
   return <DocumentPage document={lecture} />;
 }

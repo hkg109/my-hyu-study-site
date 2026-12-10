@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { accessKeyError, DEFAULT_PRACTICE_PASSWORD_ENV, practicePasswordEnvName } from "../lib/access-keys";
-import { ADMIN_COOKIE_MAX_AGE, adminRequestError, adminToken, hasAdminSession, hasPracticeAccess, isPasswordMatch, PRACTICE_COOKIE_MAX_AGE, practiceCookieName, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, safePracticePath, type PracticeCredential } from "../lib/access";
+import { ADMIN_COOKIE_MAX_AGE, adminRequestError, adminToken, hasAdminSession, hasPracticeAccess, isPasswordMatch, PRACTICE_COOKIE_MAX_AGE, practiceCookieName, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, lockedViewPath, openSecret, safePracticePath, sealSecret, type PracticeCredential } from "../lib/access";
 import { practiceAccessReference } from "../lib/academic-practice";
 import { getSearchIndex } from "../lib/search";
 import { readCollection } from "../lib/content";
@@ -120,12 +120,27 @@ test("admin APIs require the local dev server, the same origin for changes and a
   assert.equal(adminRequestError({ ...deployed, signedIn: false })?.status, 401);
 });
 
-test("unlock redirects stay inside the practice section", async () => {
+test("unlock redirects stay inside exams and lectures", async () => {
   assert.equal(safePracticePath("/practice/grade-01/semester-muheifg4/subject-muhz2xir/exam-04"), "/practice/grade-01/semester-muheifg4/subject-muhz2xir/exam-04");
   assert.equal(safePracticePath("https://example.com/practice"), "/practice");
   assert.equal(safePracticePath("//example.com"), "/practice");
-  assert.equal(safePracticePath("/lectures"), "/practice");
+  assert.equal(safePracticePath("/lectures/grade-01/semester-01/subject-a/lecture-02"), "/lectures/grade-01/semester-01/subject-a/lecture-02");
+  assert.equal(safePracticePath("/review"), "/practice");
   assert.equal(safePracticePath(undefined), "/practice");
+  assert.equal(lockedViewPath("/lectures/grade-01/semester-01/subject-a/lecture-02"), "/locked/grade-01/semester-01/subject-a/lecture-02");
+});
+
+test("sealed passwords open only with the same secret and only when untouched", () => {
+  const secret = "s".repeat(32);
+  const sealed = sealSecret(secret, "비밀번호-1234");
+  assert.notEqual(sealed, sealSecret(secret, "비밀번호-1234"));
+  assert.doesNotMatch(sealed, /1234/);
+  assert.equal(openSecret(secret, sealed), "비밀번호-1234");
+  assert.equal(openSecret("t".repeat(32), sealed), undefined);
+  const [version, iv, tag, body] = sealed.split(".");
+  assert.equal(openSecret(secret, [version, iv, tag, body.slice(0, -2) + (body.endsWith("A") ? "BB" : "AA")].join(".")), undefined);
+  assert.equal(openSecret(secret, null), undefined);
+  assert.equal(openSecret(secret, "garbage"), undefined);
 });
 
 test("search index and browser-bound documents expose neither locked content nor access settings", async () => {

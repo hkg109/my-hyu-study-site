@@ -1,4 +1,4 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { practicePasswordEnvName } from "./access-keys";
 
 // Pure helpers for exam and admin authentication. Secrets are always passed in, so this
@@ -86,7 +86,30 @@ export function adminRequestError({ nodeEnv, remoteAllowed = false, url, origin,
   return undefined;
 }
 
-// Only allow redirects back into the practice section after unlocking.
+// Only allow redirects back into an exam or a lecture after unlocking.
 export function safePracticePath(next: string | null | undefined) {
-  return next && /^\/practice(?:\/[\w\-/]*)?$/.test(next) ? next : "/practice";
+  return next && /^\/(?:practice|lectures)(?:\/[\w\-/]*)?$/.test(next) ? next : "/practice";
+}
+
+export { lockedViewPath } from "./access-paths";
+
+// Passwords an admin sets are kept next to their hash as AES-256-GCM ciphertext, so the admin list can show
+// them. The key is derived from AUTH_SECRET; changing AUTH_SECRET makes old ciphertext unreadable (shown as unknown).
+const vaultKey = (secret: string) => Buffer.from(hkdfSync("sha256", secret, "hjs-password-vault", "v1", 32));
+
+export function sealSecret(secret: string, plain: string) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", vaultKey(secret), iv);
+  const body = Buffer.concat([cipher.update(plain, "utf8"), cipher.final()]);
+  return ["v1", iv, cipher.getAuthTag(), body].map(part => typeof part === "string" ? part : part.toString("base64url")).join(".");
+}
+
+export function openSecret(secret: string, sealed: string | null | undefined) {
+  const [version, iv, tag, body, ...rest] = (sealed ?? "").split(".");
+  if (version !== "v1" || !iv || !tag || body === undefined || rest.length) return undefined;
+  try {
+    const decipher = createDecipheriv("aes-256-gcm", vaultKey(secret), Buffer.from(iv, "base64url"));
+    decipher.setAuthTag(Buffer.from(tag, "base64url"));
+    return Buffer.concat([decipher.update(Buffer.from(body, "base64url")), decipher.final()]).toString("utf8");
+  } catch { return undefined; }
 }

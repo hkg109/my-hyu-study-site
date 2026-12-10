@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getDocument } from "@/lib/content";
 import { getSubjects } from "@/lib/lectures";
 import { findSubject } from "@/lib/subjects";
-import { hasPracticeCookie, isAdminViewer, practiceLockFor } from "@/lib/server/auth";
+import { documentLockFor, hasPracticeCookie, isAdminViewer } from "@/lib/server/auth";
 import { DocumentPage } from "@/components/lecture/DocumentPage";
 
 interface Props { params: Promise<{ slug: string[] }> }
@@ -21,7 +21,7 @@ export default async function PracticeDocument({ params }: Props) {
   if (!doc) notFound();
   // A signed-in admin can open (and edit) any exam, even one whose password isn't configured.
   if (await isAdminViewer()) return <DocumentPage document={doc} />;
-  const lock = await practiceLockFor(slug);
+  const lock = await documentLockFor("practice", slug);
   if (!lock.ok || !(await hasPracticeCookie(lock.credential))) redirect(`/unlock?next=${encodeURIComponent(doc.path)}`);
   return <DocumentPage document={doc} />;
 }
