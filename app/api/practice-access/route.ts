@@ -1,18 +1,20 @@
 import { getDocument } from "@/lib/content";
-import { practiceCookieName, PRACTICE_COOKIE_MAX_AGE, safePracticePath } from "@/lib/access";
-import { isPracticePassword, practiceCookieValue, practiceLockFor } from "@/lib/server/auth";
+import { lockedViewPath, practiceCookieName, PRACTICE_COOKIE_MAX_AGE, safePracticePath } from "@/lib/access";
+import { documentLockFor, isPracticePassword, practiceCookieValue } from "@/lib/server/auth";
 
 const redirect = (request: Request, path: string) => Response.redirect(new URL(path, request.url), 303);
 
+// Unlocks one exam or one locked lecture. A lecture's cookie and page live at its /locked/… view.
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => undefined);
   const password = String(form?.get("password") ?? "");
   const next = safePracticePath(String(form?.get("next") ?? ""));
-  const slug = next.split("/").slice(2);
-  const doc = await getDocument("practice", slug);
-  if (!doc) return redirect(request, "/practice");
-  // An exam whose password or AUTH_SECRET is missing stays locked; the unlock page explains that.
-  const lock = await practiceLockFor(slug);
+  const [, kind, ...slug] = next.split("/") as [string, "practice" | "lectures", ...string[]];
+  const doc = await getDocument(kind, slug);
+  if (!doc || (kind === "lectures" && !doc.locked)) return redirect(request, doc?.path ?? "/practice");
+  const viewPath = kind === "lectures" ? lockedViewPath(doc.path) : doc.path;
+  // A document whose password or AUTH_SECRET is missing stays locked; the unlock page explains that.
+  const lock = await documentLockFor(kind, slug);
   if (!lock.ok) return redirect(request, `/unlock?next=${encodeURIComponent(doc.path)}`);
 
   if (!password || !(await isPracticePassword(lock, password))) {
@@ -21,9 +23,9 @@ export async function POST(request: Request) {
     return redirect(request, `/unlock?next=${encodeURIComponent(doc.path)}&error=1`);
   }
 
-  const response = redirect(request, doc.path);
+  const response = redirect(request, viewPath);
   const headers = new Headers(response.headers);
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  headers.append("Set-Cookie", `${practiceCookieName(doc.path)}=${practiceCookieValue(lock.credential)}; Path=${doc.path}; Max-Age=${PRACTICE_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`);
+  headers.append("Set-Cookie", `${practiceCookieName(viewPath)}=${practiceCookieValue(lock.credential)}; Path=${viewPath}; Max-Age=${PRACTICE_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`);
   return new Response(null, { status: 303, headers });
 }

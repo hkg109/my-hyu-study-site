@@ -385,3 +385,19 @@
 @media print {
   .document-reading-actions, .mobile-reading-title, .editor-format-toolbar, .editor-status { display: none !important; }
 }
+
+/* Admin: link in the admin bar and the password list */
+.admin-mode-bar .admin-bar-link { border: 1px solid #54524c; padding: 3px 11px; border-radius: 5px; font-size: 11px; color: #f7f6f2; }
+.password-list-page h1 { margin: 18px 0 8px; font-size: 28px; letter-spacing: -.03em; }
+.password-default { margin: 26px 0 8px; }
+.password-default h2 { font-size: 17px; margin-bottom: 4px; }
+.password-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.password-table th, .password-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.password-table th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+.password-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.password-table .password-cell { margin-top: 0; }
+.password-cell input { width: 140px; min-height: 32px; padding: 0 9px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--background); font-size: 13px; }
+.password-current { min-width: 120px; }
+.password-current code, .access-current-password code { font-family: "JetBrains Mono", monospace; padding: 2px 6px; background: var(--surface-active); border-radius: 4px; }
+.password-current em, .access-current-password span { color: var(--muted); font-style: normal; font-size: 12px; }
+.access-current-password { margin-top: 10px; font-size: 13px; }

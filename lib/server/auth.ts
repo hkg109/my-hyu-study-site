@@ -3,7 +3,8 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { practicePasswordEnvName } from "@/lib/access-keys";
 import { practiceAccessReference } from "@/lib/academic-practice";
-import { ADMIN_COOKIE_MAX_AGE, ADMIN_COOKIE_NAME, adminRequestError, adminToken, hasAdminSession, hasPracticeAccess, isPasswordMatch, practiceCookieName, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, type AdminCredential, type PracticeCredential } from "@/lib/access";
+import { ADMIN_COOKIE_MAX_AGE, ADMIN_COOKIE_NAME, adminRequestError, adminToken, hasAdminSession, hasPracticeAccess, isPasswordMatch, lockedViewPath, openSecret, practiceCookieName, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, sealSecret, type AdminCredential, type PracticeCredential } from "@/lib/access";
+import type { ContentKind } from "@/types/content";
 import { contentFromDb } from "@/lib/content-source";
 
 // The only module that reads password and secret environment variables. Values never leave the
@@ -44,25 +45,31 @@ export function adminSetupProblems() {
 export const adminAvailable = () => development() || remoteAdminAllowed();
 
 // ---------------------------------------------------------------------
-// Exams
+// Exams and locked lectures
 // ---------------------------------------------------------------------
 
 /**
- * ok: the credential that signs this exam's cookie. In DB mode `password` holds the stored hash, so
- * changing the password still signs everyone out of the exam; the plain password is never read.
+ * ok: the credential that signs this document's cookie. In DB mode `password` holds the stored hash, so
+ * changing the password still signs everyone out; the plain password is never read here.
  */
 export type PracticeLock = { ok: true; credential: PracticeCredential; documentId?: string } | { ok: false };
 
-/** The credential that unlocks an exam, or ok: false when it cannot be opened with the current settings. */
-export async function practiceLockFor(slug: string[]): Promise<PracticeLock> {
+/**
+ * The credential that unlocks an exam or a locked lecture, or ok: false when it cannot be opened with the
+ * current settings. A lecture's cookie belongs to its /locked/… view, where it is checked.
+ */
+export async function documentLockFor(kind: ContentKind, slug: string[]): Promise<PracticeLock> {
   const secret = authSecret();
-  const examPath = `/practice/${slug.join("/")}`;
+  const documentPath = `/${kind}/${slug.join("/")}`;
+  const examPath = kind === "lectures" ? lockedViewPath(documentPath) : documentPath;
   if (contentFromDb()) {
-    const { dbPracticeLock } = await import("./content-admin");
-    const lock = await dbPracticeLock(slug);
+    const { dbDocumentLock } = await import("./content-admin");
+    const lock = await dbDocumentLock(kind, slug);
     if (!secret || !lock) return { ok: false };
     return { ok: true, documentId: lock.documentId, credential: { secret, examPath, accessKey: lock.accessKey, password: lock.passwordHash } };
   }
+  // Lectures can only be locked in DB mode.
+  if (kind === "lectures") return { ok: false };
   const reference = practiceAccessReference(slug);
   if (!reference || reference.error !== undefined) return { ok: false };
   const password = readPracticePassword(reference.accessKey, process.env);
@@ -71,11 +78,15 @@ export async function practiceLockFor(slug: string[]): Promise<PracticeLock> {
   return { ok: true, credential: { secret, examPath, accessKey: reference.accessKey, password } };
 }
 
-/** Whether a typed password opens the exam. DB mode asks the database to compare against the hash. */
+/** Ciphertext of a password for the admin list, or null without AUTH_SECRET (the password then shows as unknown). */
+export const sealPassword = (password: string) => { const secret = authSecret(); return secret ? sealSecret(secret, password) : null; };
+export const openPassword = (sealed: string | null | undefined) => { const secret = authSecret(); return secret ? openSecret(secret, sealed) : undefined; };
+
+/** Whether a typed password opens the document. DB mode asks the database to compare against the hash. */
 export async function isPracticePassword(lock: Extract<PracticeLock, { ok: true }>, input: string) {
   if (lock.documentId) {
-    const { dbVerifyPracticePassword } = await import("./content-admin");
-    return dbVerifyPracticePassword(lock.documentId, input);
+    const { dbVerifyDocumentPassword } = await import("./content-admin");
+    return dbVerifyDocumentPassword(lock.documentId, input);
   }
   return isPasswordMatch(input, lock.credential.password);
 }

@@ -22,6 +22,8 @@ export interface LectureMeta extends LectureFrontmatter {
   slug: string[];
   path: string;
   kind: ContentKind;
+  /** A lecture that opens only with its password (DB mode). Its page redirects to /locked/…. */
+  locked?: boolean;
 }
 
 /** The fields the site menu reads. Every page carries this list, so it holds nothing else. */

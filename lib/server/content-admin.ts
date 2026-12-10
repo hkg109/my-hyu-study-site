@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import type { ContentKind } from "@/types/content";
 import { CONTENT_TAG } from "./content-db";
+import { openPassword, sealPassword } from "./auth";
 
 // Admin writes and password checks against Supabase (CONTENT_SOURCE=db). Every caller has already
 // passed adminGuard (or, for exam passwords, is checking a visitor's typed password). Reads here are
@@ -37,50 +38,124 @@ async function findDocument(kind: ContentKind, slug: string[]) {
 }
 
 // ---------------------------------------------------------------------
-// Exams
+// Passwords (exams and locked lectures)
 // ---------------------------------------------------------------------
 
-/** The stored hash that signs an exam's cookie, or undefined when the exam can't be opened. */
-export async function dbPracticeLock(slug: string[]) {
-  const doc = await findDocument("practice", slug);
-  if (!doc?.published) return undefined;
-  const key = doc.access_key ?? "default";
+// An exam without a key opens with the shared 'default' password; a lecture without a key is open to everyone.
+const lockKey = (kind: ContentKind, accessKey: string | null) => kind === "practice" ? accessKey ?? "default" : accessKey ?? undefined;
+
+/** A document's own password key: one per document, so changing it never affects another. */
+const ownKey = (kind: ContentKind, documentId: string) => `${kind === "practice" ? "exam" : "lecture"}-${documentId}`;
+
+/** The stored hash that signs a document's cookie, or undefined when it can't be opened (or a lecture isn't locked). */
+export async function dbDocumentLock(kind: ContentKind, slug: string[]) {
+  const doc = await findDocument(kind, slug);
+  const key = doc?.published ? lockKey(kind, doc.access_key) : undefined;
+  if (!doc || !key) return undefined;
   const { data } = await client().from("practice_keys").select("password_hash, locked").eq("key", key).maybeSingle();
-  // A locked key has no password anyone knows: the exam reads as "can't be opened right now".
+  // A locked key has no password anyone knows: the document reads as "can't be opened right now".
   return data && !data.locked ? { documentId: doc.id, accessKey: doc.access_key ?? undefined, passwordHash: data.password_hash } : undefined;
 }
 
-export async function dbVerifyPracticePassword(documentId: string, password: string) {
-  const { data, error } = await client().rpc("verify_practice_password", { p_document_id: documentId, p_password: password });
+export async function dbVerifyDocumentPassword(documentId: string, password: string) {
+  const { data, error } = await client().rpc("verify_document_password", { p_document_id: documentId, p_password: password });
   return !error && data === true;
 }
 
-/** This exam's own password key: one per exam, so changing it never affects another exam. */
-const ownKey = (documentId: string) => `exam-${documentId}`;
-
-/** Whether the exam has its own password, or still opens with the shared default one (and whether that is set). */
-export async function dbExamPasswordStatus(slug: string[]) {
-  const doc = await findDocument("practice", slug);
-  if (!doc) return undefined;
-  const key = doc.access_key ?? "default";
-  const { data } = await client().from("practice_keys").select("locked").eq("key", key).maybeSingle();
-  return { own: key === ownKey(doc.id), set: Boolean(data && !data.locked) };
+async function readKeys(keys: string[]) {
+  const { data, error } = keys.length ? await client().from("practice_keys").select("key, locked, password_cipher").in("key", keys) : { data: [], error: null };
+  if (error) throw new Error(`password keys: ${error.message}`);
+  return new Map((data ?? []).map(row => [row.key, { set: !row.locked, password: row.locked ? null : openPassword(row.password_cipher) ?? null }]));
 }
 
-/** Sets this exam's password (stored only as a hash) and points the exam at it. Takes effect at once. */
-export async function dbSetExamPassword(slug: string[], password: string): Promise<{ saved: true } | { error: string; status: number }> {
+export type PasswordStatus = { open: boolean; own: boolean; set: boolean; password: string | null };
+
+/**
+ * open: a lecture without a password. own: the document has its own password. set: it can be opened with one.
+ * password: the plain password for the admin, or null when it was set before passwords were kept (set it again to see it).
+ */
+export async function dbDocumentPasswordStatus(kind: ContentKind, slug: string[]): Promise<PasswordStatus | undefined> {
+  const doc = await findDocument(kind, slug);
+  if (!doc) return undefined;
+  const key = lockKey(kind, doc.access_key);
+  if (!key) return { open: true, own: false, set: false, password: null };
+  const stored = (await readKeys([key])).get(key);
+  return { open: false, own: key === ownKey(kind, doc.id), set: Boolean(stored?.set), password: stored?.password ?? null };
+}
+
+async function savePassword(key: string, password: string): Promise<{ error: string; status: number } | undefined> {
   if (password.length < 4 || password.length > 100) return { error: "비밀번호는 4~100자로 입력해 주세요.", status: 400 };
-  const doc = await findDocument("practice", slug);
-  if (!doc) return { error: "족보를 찾을 수 없습니다.", status: 404 };
-  const key = ownKey(doc.id);
-  const { error } = await client().rpc("set_practice_password", { p_key: key, p_password: password });
-  if (error) return { error: "비밀번호를 저장하지 못했습니다.", status: 500 };
+  const { error } = await client().rpc("set_practice_password", { p_key: key, p_password: password, p_cipher: sealPassword(password) });
+  return error ? { error: "비밀번호를 저장하지 못했습니다.", status: 500 } : undefined;
+}
+
+/** Sets a document's own password (a hash, plus ciphertext for the admin list) and points it at it. Locks a lecture. */
+export async function dbSetDocumentPassword(kind: ContentKind, slug: string[], password: string): Promise<{ saved: true } | { error: string; status: number }> {
+  const doc = await findDocument(kind, slug);
+  if (!doc) return { error: "문서를 찾을 수 없습니다.", status: 404 };
+  const key = ownKey(kind, doc.id);
+  const failed = await savePassword(key, password);
+  if (failed) return failed;
   if (doc.access_key !== key) {
-    const { error: pointError } = await client().from("documents").update({ access_key: key }).eq("id", doc.id);
-    if (pointError) return { error: "비밀번호를 연결하지 못했습니다.", status: 500 };
+    const { error } = await client().from("documents").update({ access_key: key }).eq("id", doc.id);
+    if (error) return { error: "비밀번호를 연결하지 못했습니다.", status: 500 };
   }
   refreshContent();
   return { saved: true as const };
+}
+
+export const dbSetExamPassword = (slug: string[], password: string) => dbSetDocumentPassword("practice", slug, password);
+
+/** The shared password every exam without its own opens with. */
+export async function dbSetDefaultPassword(password: string): Promise<{ saved: true } | { error: string; status: number }> {
+  const failed = await savePassword("default", password);
+  if (failed) return failed;
+  refreshContent();
+  return { saved: true as const };
+}
+
+/** Makes a locked lecture public again and forgets its password. Exams can't be opened up this way. */
+export async function dbUnlockLecture(slug: string[]): Promise<{ saved: true } | { error: string; status: number }> {
+  const doc = await findDocument("lectures", slug);
+  if (!doc) return { error: "강의를 찾을 수 없습니다.", status: 404 };
+  if (doc.access_key) {
+    const db = client();
+    const { error } = await db.from("documents").update({ access_key: null }).eq("id", doc.id);
+    if (error) return { error: "잠금을 풀지 못했습니다.", status: 500 };
+    if (doc.access_key === ownKey("lectures", doc.id)) await db.from("practice_keys").delete().eq("key", doc.access_key);
+  }
+  refreshContent();
+  return { saved: true as const };
+}
+
+export type PasswordRow = {
+  kind: ContentKind; slug: string[]; path: string; title: string; published: boolean;
+  /** own: its own password. default: the shared default password. shared: an older key shared by name (key). */
+  mode: "own" | "default" | "shared"; key: string; set: boolean; password: string | null;
+};
+
+/** Every exam and every locked lecture with its password, for the admin list. Includes drafts. */
+export async function dbPasswordList() {
+  const { data, error } = await client().from("documents")
+    .select("id, kind, grade_id, semester_id, subject_id, slug, title, sort, access_key, published")
+    .or("kind.eq.practice,access_key.not.is.null");
+  if (error) throw new Error(`password list: ${error.message}`);
+  const docs = (data ?? []).flatMap(doc => {
+    const kind = doc.kind as ContentKind;
+    const key = lockKey(kind, doc.access_key);
+    return key ? [{ doc, kind, key }] : [];
+  });
+  const keys = await readKeys([...new Set(["default", ...docs.map(item => item.key)])]);
+  const rows: PasswordRow[] = docs.map(({ doc, kind, key }) => {
+    const slug = [doc.grade_id, doc.semester_id, doc.subject_id, doc.slug];
+    return {
+      kind, slug, path: `/${kind}/${slug.join("/")}`, title: doc.title, published: doc.published,
+      mode: key === ownKey(kind, doc.id) ? "own" : key === "default" ? "default" : "shared",
+      key, set: Boolean(keys.get(key)?.set), password: keys.get(key)?.password ?? null,
+    };
+  });
+  const fallback = keys.get("default");
+  return { defaultPassword: { set: Boolean(fallback?.set), password: fallback?.password ?? null }, rows };
 }
 
 // ---------------------------------------------------------------------
@@ -150,7 +225,9 @@ export async function dbUpsertDocument(doc: NewDocument, { overwrite = false } =
   const row = {
     kind: doc.kind, grade_id: doc.gradeId, semester_id: doc.semesterId, subject_id: doc.subjectId,
     slug: doc.slug, sort: doc.order, title: doc.title, description: doc.description ?? "",
-    meta: doc.meta ?? {}, format: doc.format ?? "md", access_key: doc.kind === "practice" ? doc.accessKey ?? null : null,
+    meta: doc.meta ?? {}, format: doc.format ?? "md",
+    // A lecture keeps its lock when it is overwritten; new lectures start open (the column defaults to null).
+    ...(doc.kind === "practice" && { access_key: doc.accessKey ?? null }),
     published: doc.published ?? true,
   };
   const query = overwrite
