@@ -7,6 +7,7 @@ import "./globals.css";
 import "./redesign.css";
 import "./exam-paper.css";
 import { Providers } from "@/components/layout/Providers";
+import { printSerif } from "@/lib/print-font";
 import { AdminProvider } from "@/components/admin/AdminProvider";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -44,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   </>;
   // The browser only learns whether this visitor is signed in; the admin password is checked by /api/admin/session.
   // The dev server reads the cookie here; a deployment keeps pages static and lets the provider ask after loading.
-  return <html lang="ko" suppressHydrationWarning><body><Providers>
+  return <html lang="ko" className={printSerif.variable} suppressHydrationWarning><body><Providers>
     {adminAvailable() ? <AdminProvider initialAdmin={development ? await isAdminViewer() : undefined}>{shell}</AdminProvider> : shell}
   </Providers></body></html>;
 }
