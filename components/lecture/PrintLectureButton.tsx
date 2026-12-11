@@ -4,11 +4,11 @@ import { FileDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildExamPaper, subjectTitle, type ExamPaperMode } from "@/lib/exam-paper";
+import { printSerif } from "@/lib/print-font";
 
 type PrintTheme = "light" | "dark";
 const RUNNING_HEADER_ID = "print-running-header";
 const EXAM_PAPER_CLASS = "print-exam-paper";
-const NUMBERED_CLASS = "print-numbered-sections";
 
 interface PrintState {
   title: string;
@@ -61,12 +61,16 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
     } else {
       // Exams have no theme picker, so one without numbered questions still prints light.
       root.classList.add("printing-document", `print-theme-${kind === "practice" ? "light" : theme}`);
-      // Section badges count 01, 02 … only when the note's own sections aren't already numbered ("1. …", "Slide 4 — …").
-      const sections = [...(prose?.querySelectorAll("h2") ?? [])];
-      if (sections.length && !sections.some(heading => /^\s*(\d|slide\b|part\b)/i.test(heading.textContent ?? ""))) root.classList.add(NUMBERED_CLASS);
-      // Document title on top of every page; subject and title beside the page number.
-      const footer = [subjectName, title].filter(Boolean).join(" · ");
-      header.textContent = `@page study-document { @top-left { content: ${JSON.stringify(title)}; } @bottom-right { content: ${JSON.stringify(footer)}; } }`;
+      // Book-style footers: page number and edge tab on the outer side of each page.
+      const label = JSON.stringify(kind === "practice" ? "문제 풀이" : "강의 정리");
+      // Page margins stay white even in the dark PDF, so the footer is always black on white.
+      const text = (value: string) => JSON.stringify(value.replace(/[\\"]/g, ""));
+      const left = text(`   ${[subjectName, title].filter(Boolean).join("  |  ")}`);
+      const right = text(`${title}  |  HJS STUDY   `);
+      const footer = `color:#111; font:700 8pt "Pretendard",sans-serif; padding:0 4mm;`;
+      const tab = `content:${label}; height:7mm; margin:auto 0 9mm; background:#111; color:#fff; font:600 7.5pt "Pretendard",sans-serif; text-align:center; vertical-align:middle;`;
+      header.textContent = `@page study-document:left { @bottom-left { content:counter(page, decimal-leading-zero) ${left}; ${footer} } @bottom-left-corner { ${tab} border-radius:0 1.5mm 1.5mm 0; } }
+@page study-document:right { @bottom-right { content:${right} counter(page, decimal-leading-zero); ${footer} } @bottom-right-corner { ${tab} border-radius:1.5mm 0 0 1.5mm; } }`;
     }
     document.head.appendChild(header);
     document.title = `${title.replace(/[\\/:*?"<>|]/g, "-")}${paper ? mode === "answers" ? " 정답과 해설" : mode === "questions" ? " 문제지" : "" : ""} - HJS STUDY`;
@@ -78,7 +82,7 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
     answerDetails().forEach((detail, index) => { detail.open = state.detailStates[index] ?? false; });
     state.paper?.remove();
     document.title = state.title;
-    document.documentElement.classList.remove("printing-document", "print-theme-light", "print-theme-dark", EXAM_PAPER_CLASS, NUMBERED_CLASS);
+    document.documentElement.classList.remove("printing-document", "print-theme-light", "print-theme-dark", EXAM_PAPER_CLASS);
     document.getElementById(RUNNING_HEADER_ID)?.remove();
     printState.current = null;
   }, []);
@@ -95,7 +99,10 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
 
   const print = () => {
     preparePrint();
-    requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+    // Wait for the serif body font so the first PDF doesn't fall back to a system font.
+    const family = printSerif.style.fontFamily.split(",")[0];
+    Promise.all([document.fonts.load(`400 10pt ${family}`, "가A"), document.fonts.load(`700 10pt ${family}`, "가A")]).catch(() => undefined)
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => window.print())));
   };
 
   return <div className="document-print-controls">
