@@ -139,3 +139,10 @@ test("[!ASK] splits a beginner's question from its answer", () => {
   assert.deepEqual(answer.data?.hProperties?.className, ["study-ask-answer"]);
   assert.equal(toString(answer), "서버는 일을 하는 컴퓨터예요.API는 그 서버에 일을 시키는 약속이에요.");
 });
+
+test("line breaks typed inside boxes stay line breaks", () => {
+  const tree = parseMarkdown("> [!BOARD]\n> 첫 줄\n> ==둘째== 줄\n\n> 일반 인용\n> 다음 줄\n\n본문 한 줄\n이어지는 줄", "md");
+  const breaks: string[] = [];
+  visit(tree, "break", (_node, _index, parent) => { breaks.push(toString(parent!)); });
+  assert.deepEqual(breaks, ["첫 줄둘째 줄", "일반 인용다음 줄"]);
+});
