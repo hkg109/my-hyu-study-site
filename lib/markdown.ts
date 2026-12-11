@@ -117,6 +117,19 @@ function transformCallouts(tree: Root) {
   });
 }
 
+// Inside `>` boxes every typed line break stays a line break, instead of folding into a space.
+function keepBoxLineBreaks(tree: Root) {
+  visit(tree, "blockquote", (box: Blockquote) => {
+    visit(box, "text", (node: Text, index, parent: Parent | undefined) => {
+      if (index === undefined || !parent || !node.value.includes("\n")) return;
+      const parts = node.value.split("\n");
+      const children = parts.flatMap((value, i) => [...(i ? [{ type: "break" } as PhrasingContent] : []), ...(value ? [{ type: "text", value } as Text] : [])]);
+      parent.children.splice(index, 1, ...children as RootContent[]);
+      return index + children.length;
+    });
+  });
+}
+
 type StudyBlockType = "QUIZ" | "ANSWER" | "TRANSLATION" | "ANSWER-TRANSLATION";
 
 function hasBlockMarker(node: RootContent | undefined, type: StudyBlockType) {
@@ -307,6 +320,7 @@ export function remarkStudySyntax() {
     transformHints(tree);
     transformFlashcards(tree);
     transformCallouts(tree);
+    keepBoxLineBreaks(tree);
     assignBlockIds(tree);
   };
 }
