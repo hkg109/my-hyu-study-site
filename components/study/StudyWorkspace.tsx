@@ -2,6 +2,7 @@
 
 import { Bookmark, BookOpenText, Highlighter, MessageSquareText, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { gradeShortAnswer, type ShortAnswerKey } from "@/lib/short-answer";
 import { listStudyRecords, removeStudyRecord, saveStudyRecord, type QuizResult, type StudyColor, type StudyRecord } from "@/lib/study-store";
 
 type SelectionInfo = { blockId: string; text: string; startOffset: number; endOffset: number; x: number; y: number };
@@ -46,6 +47,57 @@ function revealQuizResult(root: HTMLElement, quizId: string, choice: string) {
     elements.feedback.className = `study-quiz-feedback ${correct ? "correct" : "wrong"}`;
   }
   return correct ? "correct" as const : "wrong" as const;
+}
+
+function shortElements(root: HTMLElement, quizId: string) {
+  const quiz = root.querySelector<HTMLElement>(`.study-quiz-short[data-quiz-id="${CSS.escape(quizId)}"]`);
+  if (!quiz) return undefined;
+  return {
+    quiz,
+    inputs: [...quiz.querySelectorAll<HTMLInputElement>("[data-quiz-input]")],
+    confirm: quiz.querySelector<HTMLButtonElement>("[data-quiz-confirm]"),
+    feedback: quiz.querySelector<HTMLElement>("[data-quiz-feedback]"),
+  };
+}
+
+/** Back to "not checked yet", keeping what is typed. */
+function resetShortAnswer(root: HTMLElement, quizId: string) {
+  const elements = shortElements(root, quizId);
+  if (!elements) return;
+  const { quiz, inputs, confirm, feedback } = elements;
+  const filled = inputs.some(input => input.value.trim());
+  quiz.classList.remove("answered", "is-correct", "is-wrong");
+  for (const input of inputs) { input.classList.remove("correct", "wrong"); input.removeAttribute("aria-invalid"); }
+  if (confirm) { confirm.disabled = !filled; confirm.textContent = "정답 확인"; }
+  if (feedback) { feedback.textContent = filled ? "Enter나 정답 확인을 눌러 보세요." : "답을 입력해 주세요."; feedback.className = "study-quiz-feedback"; }
+}
+
+/** Grades what is typed. A saved result wins, so a student can overrule the grader with 맞음 · 헷갈림 · 틀림. */
+function revealShortAnswer(root: HTMLElement, quizId: string, saved?: QuizResult) {
+  const elements = shortElements(root, quizId);
+  if (!elements) return undefined;
+  const { quiz, inputs, confirm, feedback } = elements;
+  const marks = gradeShortAnswer(JSON.parse(quiz.dataset.quizKey!) as ShortAnswerKey, inputs.map(input => input.value));
+  const graded = marks.every(Boolean) ? "correct" as const : "wrong" as const;
+  const result = saved ?? graded;
+  inputs.forEach((input, index) => {
+    const correct = result === "correct" || marks[index];
+    input.classList.toggle("correct", correct); input.classList.toggle("wrong", !correct);
+    input.setAttribute("aria-invalid", String(!correct));
+  });
+  quiz.classList.add("answered"); quiz.classList.toggle("is-correct", result === "correct"); quiz.classList.toggle("is-wrong", result !== "correct");
+  if (confirm) { confirm.disabled = false; confirm.textContent = "다시 확인"; }
+  if (feedback) {
+    const verdict = result !== graded ? `직접 ${result === "correct" ? "맞음" : result === "unsure" ? "헷갈림" : "틀림"}으로 표시했습니다.`
+      : result === "correct" ? "정답입니다." : marks.some(Boolean) ? `오답입니다. ${marks.length}개 중 ${marks.filter(Boolean).length}개를 맞혔습니다.` : "오답입니다.";
+    feedback.textContent = `${verdict} 정답: ${quiz.dataset.quizKeyText}`;
+    feedback.className = `study-quiz-feedback ${result === "correct" ? "correct" : "wrong"}`;
+  }
+  return result;
+}
+
+function savedValues(choice: string): string[] {
+  try { const values: unknown = JSON.parse(choice); return Array.isArray(values) ? values.map(String) : []; } catch { return []; }
 }
 
 function textRange(block: Element, start: number, end: number) {
@@ -113,15 +165,24 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     root.querySelectorAll<HTMLButtonElement>("[data-quiz-result]").forEach(button => { button.classList.remove("selected"); button.setAttribute("aria-pressed", "false"); });
     root.querySelectorAll<HTMLButtonElement>("[data-quiz-choice]").forEach(button => { button.classList.remove("selected", "correct", "wrong"); button.setAttribute("aria-pressed", "false"); });
     root.querySelectorAll<HTMLElement>(".study-quiz-mcq").forEach(quiz => quiz.classList.remove("answered", "is-correct", "is-wrong"));
-    root.querySelectorAll<HTMLButtonElement>("[data-quiz-confirm]").forEach(button => { button.disabled = true; button.textContent = "정답 확인"; });
-    root.querySelectorAll<HTMLElement>("[data-quiz-feedback]").forEach(feedback => { feedback.textContent = "보기를 선택해 주세요."; feedback.className = "study-quiz-feedback"; });
+    root.querySelectorAll<HTMLButtonElement>(".study-quiz-mcq [data-quiz-confirm]").forEach(button => { button.disabled = true; button.textContent = "정답 확인"; });
+    root.querySelectorAll<HTMLElement>(".study-quiz-mcq [data-quiz-feedback]").forEach(feedback => { feedback.textContent = "보기를 선택해 주세요."; feedback.className = "study-quiz-feedback"; });
+    root.querySelectorAll<HTMLElement>(".study-quiz-short").forEach(quiz => resetShortAnswer(root, quiz.dataset.quizId!));
     root.querySelectorAll<HTMLButtonElement>("[data-card-result]").forEach(button => { button.classList.remove("selected"); button.setAttribute("aria-pressed", "false"); });
     for (const record of records) {
       if (record.type === "memo" || record.type === "bookmark") root.querySelector(`[data-block-id="${CSS.escape(record.blockId)}"]`)?.classList.add(`has-study-${record.type}`);
       if (record.type === "quiz" && record.quizResult) {
         const button = root.querySelector<HTMLButtonElement>(`[data-quiz-id="${CSS.escape(record.blockId)}"][data-quiz-result="${record.quizResult}"]`);
         button?.classList.add("selected"); button?.setAttribute("aria-pressed", "true");
-        if (record.quizChoice) { selectQuizChoice(root, record.blockId, record.quizChoice); revealQuizResult(root, record.blockId, record.quizChoice); }
+        const short = shortElements(root, record.blockId);
+        if (short) {
+          const values = savedValues(record.quizChoice ?? "");
+          // Reloading records after another answer must not overwrite what is being typed here.
+          if (values.length && short.inputs.every((input, index) => !input.value || input.value === values[index])) {
+            short.inputs.forEach((input, index) => { input.value = values[index] ?? ""; });
+            revealShortAnswer(root, record.blockId, record.quizResult);
+          }
+        } else if (record.quizChoice) { selectQuizChoice(root, record.blockId, record.quizChoice); revealQuizResult(root, record.blockId, record.quizChoice); }
       }
       if (record.type === "flashcard" && record.quizResult) {
         const button = root.querySelector<HTMLButtonElement>(`[data-card-id="${CSS.escape(record.blockId)}"][data-card-result="${record.quizResult}"]`);
@@ -208,6 +269,12 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     const confirmButton = target.closest<HTMLButtonElement>("[data-quiz-confirm]");
     if (confirmButton && rootRef.current) {
       const quizId = confirmButton.dataset.quizId!;
+      const short = shortElements(rootRef.current, quizId);
+      if (short) {
+        const result = revealShortAnswer(rootRef.current, quizId);
+        if (result) void setQuizResult(quizId, result, JSON.stringify(short.inputs.map(input => input.value.trim())));
+        return;
+      }
       const selected = rootRef.current.querySelector<HTMLButtonElement>(`[data-quiz-id="${CSS.escape(quizId)}"][data-quiz-choice].selected`);
       if (!selected) return;
       const choice = selected.dataset.quizChoice!;
@@ -225,10 +292,25 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     if (block) setActiveBlockId(block.dataset.blockId ?? "");
   };
 
+  const handleInput = (event: React.FormEvent) => {
+    const input = (event.target as HTMLElement).closest<HTMLInputElement>("[data-quiz-input]");
+    if (input && rootRef.current) resetShortAnswer(rootRef.current, input.dataset.quizId!);
+  };
+
+  // Enter moves to the next empty box of the question, then checks it. Enter that ends a Korean composition does neither.
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const input = (event.target as HTMLElement).closest<HTMLInputElement>("[data-quiz-input]");
+    if (!input || !rootRef.current || event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    const elements = shortElements(rootRef.current, input.dataset.quizId!);
+    const empty = input.value.trim() ? elements?.inputs.find(other => !other.value.trim()) : undefined;
+    if (empty) empty.focus(); else elements?.confirm?.click();
+  };
+
   const remove = async (id: string) => { await removeStudyRecord(id); await reload(); };
   const jump = (record: StudyRecord) => rootRef.current?.querySelector(`[data-block-id="${CSS.escape(record.blockId)}"], [data-quiz-id="${CSS.escape(record.blockId)}"], [data-card-id="${CSS.escape(record.blockId)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
 
-  return <div ref={rootRef} className="study-workspace" onMouseUp={captureSelection} onTouchEnd={() => setTimeout(captureSelection, 0)} onClick={handleClick}>
+  return <div ref={rootRef} className="study-workspace" onMouseUp={captureSelection} onTouchEnd={() => setTimeout(captureSelection, 0)} onClick={handleClick} onInput={handleInput} onKeyDown={handleKeyDown}>
     <div data-study-content>{children}</div>
     <div className="study-floating-actions"><button type="button" onClick={() => setPanelOpen(true)}><BookOpenText size={16} />학습 도구{records.length > 0 && <span>{records.length}</span>}</button><button type="button" disabled={!activeBlockId} onClick={addBookmark} title="마지막으로 선택한 문단 북마크"><Bookmark size={16} />북마크</button></div>
     {selection && <div className="selection-toolbar" style={{ left: selection.x, top: selection.y }} role="toolbar" aria-label="선택 영역 학습 도구">{colors.map(color => <button key={color} className={`selection-color ${color}`} aria-label={`${color} 형광펜`} onClick={() => void addHighlight(color)} />)}<button aria-label="메모 추가" onClick={openMemoDialog}><MessageSquareText size={15} /></button><button aria-label="선택 메뉴 닫기" onClick={() => setSelection(undefined)}><X size={15} /></button></div>}

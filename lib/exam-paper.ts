@@ -121,6 +121,8 @@ function cleanClone(node: Element, paper: "questions" | "answers") {
     item.removeAttribute("aria-pressed");
     item.removeAttribute("role");
   }
+  // An input box prints as the line it replaced.
+  clone.querySelectorAll("input.study-short-input").forEach(input => input.replaceWith(`: ${"_".repeat(32)}`));
   clone.querySelectorAll("mark").forEach(mark => mark.replaceWith(...mark.childNodes));
   clone.querySelectorAll("button.study-blank").forEach(blank => {
     const answer = blank.textContent ?? "";
