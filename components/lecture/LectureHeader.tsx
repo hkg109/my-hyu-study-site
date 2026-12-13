@@ -40,7 +40,7 @@ export function LectureHeader({ lecture, total, hideDescription = false }: { lec
 
   return <header className="lecture-header" id="document-start">
     <div className="eyebrow">{lecture.kind === "lectures" ? `${String(lecture.order).padStart(2, "0")} / ${String(total ?? 0).padStart(2, "0")}` : `족보 ${String(lecture.order).padStart(2, "0")}`}</div>
-    {isAdmin ? <input className="admin-title-input" value={title} onChange={event => updateTitle(event.target.value)} aria-label={`${lecture.kind === "practice" ? "족보" : "강의"} 제목 수정`} /> : <h1>{title}</h1>}
+    {isAdmin ? <><input className="admin-title-input" value={title} onChange={event => updateTitle(event.target.value)} aria-label={`${lecture.kind === "practice" ? "족보" : "강의"} 제목 수정`} /><h1 className="admin-print-title">{title}</h1></> : <h1>{title}</h1>}
     {!hideDescription && (isAdmin && lecture.kind === "practice" ? <textarea className="admin-description-input" rows={2} value={description} onChange={event => updateDescription(event.target.value)} aria-label="족보 설명 수정" /> : <p className="lead">{description}</p>)}
     {lecture.kind !== "practice" && <div className="lecture-metadata">{lecture.duration && <span>읽는 시간 약 {lecture.duration}분</span>}{lecture.difficulty && <span>{{ Beginner: "입문", Intermediate: "중급", Advanced: "심화" }[lecture.difficulty]}</span>}<span>{lecture.subjectName}</span></div>}
   </header>;

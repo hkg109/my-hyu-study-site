@@ -30,7 +30,7 @@ test("static production HTML includes MDX features, one H1, real TOC ids and no 
   assert.match(printableLecture, /다크 PDF/);
   assert.match(printableLecture, /PDF로 저장/);
   assert.match(printableLecture, /class="document-print-watermark"/);
-  assert.match(printableLecture, /26학번 한지석 제공/);
+  assert.match(printableLecture, /class="print-ai-credit"[^>]*>이 자료는 26학번 한지석이 만든/);
   // Exams are rendered per request after the password check, so the build must not contain their HTML.
   const practices = (await readCollection("practice"));
   assert.ok(practices.length > 0);
