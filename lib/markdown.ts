@@ -8,6 +8,7 @@ import GithubSlugger from "github-slugger";
 import type { Blockquote, Paragraph, Parent, PhrasingContent, Root, RootContent, Text } from "mdast";
 import type { Properties } from "hast";
 import type { Heading } from "@/types/content";
+import { shortAnswerKey } from "./short-answer";
 
 const CALLOUTS = {
   DEFINITION: { type: "definition", label: "정의" },
@@ -185,7 +186,7 @@ function transformChoiceParagraphs(block: Blockquote, quizId: string) {
   return choices.map(choice => choice.letter);
 }
 
-function quizCheckControls(quizId: string) {
+function quizCheckControls(quizId: string, prompt = "보기를 선택해 주세요.") {
   return {
     type: "paragraph",
     children: [
@@ -196,12 +197,45 @@ function quizCheckControls(quizId: string) {
       },
       {
         type: "emphasis",
-        children: [{ type: "text", value: "보기를 선택해 주세요." }],
+        children: [{ type: "text", value: prompt }],
         data: { hName: "span", hProperties: { className: ["study-quiz-feedback"], "data-quiz-id": quizId, "data-quiz-feedback": "", role: "status", "aria-live": "polite" } },
       },
     ],
     data: { hName: "div", hProperties: { className: ["study-quiz-check"] } },
   } as RootContent;
+}
+
+// A line to write on: "Answer: ____", "답: ____" or "(a): ____".
+const ANSWER_LINE = /^(?:Answer|답|정답|\([a-h]\))\s*:?\s*_{4,}$/i;
+
+/** Replaces the answer line of a short-answer question with input boxes. Returns its key, or undefined when it can't be graded. */
+function transformAnswerLine(quiz: Blockquote, answer: Blockquote, quizId: string) {
+  const lines = quiz.children.filter(node => node.type === "paragraph" && ANSWER_LINE.test(toString(node).trim()));
+  const lead = answer.children[0];
+  const bold = lead?.type === "paragraph" ? lead.children.find(node => toString(node).trim()) : undefined;
+  if (!lines.length || bold?.type !== "strong") return undefined;
+  const text = toString(bold);
+  const also = answer.children.map(node => /^인정 답안:\s*(.+)/.exec(toString(node))?.[1]).find(Boolean);
+  const key = shortAnswerKey(text, also);
+  if (!key) return undefined;
+  const boxes = key.map((items, index) => {
+    const label = key.length > 1 ? `(${"abcdefgh"[index]})` : "답";
+    return {
+      type: "paragraph",
+      children: [
+        { type: "text", value: label },
+        { type: "emphasis", children: [], data: { hName: "input", hProperties: {
+          type: "text", className: ["study-short-input"], "data-quiz-id": quizId, "data-quiz-input": "", "aria-label": key.length > 1 ? `${label} 답 입력` : "답 입력",
+          placeholder: items.length > 1 ? "여러 개면 쉼표로 구분" : "답 입력", maxLength: 300, autoComplete: "off", autoCapitalize: "off", spellCheck: "false", enterKeyHint: "done",
+        } } },
+      ],
+      data: { hName: "label", hProperties: { className: ["study-short-line"] } },
+    } as RootContent;
+  });
+  const at = quiz.children.indexOf(lines[0]);
+  quiz.children = quiz.children.filter(node => !lines.includes(node));
+  quiz.children.splice(at, 0, ...boxes as never[]);
+  return { key: JSON.stringify(key), text };
 }
 
 function transformQuizzes(tree: Root) {
@@ -231,13 +265,15 @@ function transformQuizzes(tree: Root) {
       }
       quiz.children.push(quizCheckControls(quizId) as never);
     }
+    const short = isMultipleChoice ? undefined : transformAnswerLine(quiz, answer, quizId);
+    if (short) quiz.children.push(quizCheckControls(quizId, "답을 입력해 주세요.") as never);
     setProperties(quiz, {
-      className: ["study-quiz", ...(isMultipleChoice ? ["study-quiz-mcq"] : [])],
+      className: ["study-quiz", ...(isMultipleChoice ? ["study-quiz-mcq"] : short ? ["study-quiz-short"] : [])],
       "data-quiz-id": quizId,
-      ...(isMultipleChoice ? { "data-quiz-answer": answerLetter } : {}),
-      "data-callout-label": isMultipleChoice ? "객관식 문제" : "확인 문제",
+      ...(isMultipleChoice ? { "data-quiz-answer": answerLetter } : short ? { "data-quiz-key": short.key, "data-quiz-key-text": short.text } : {}),
+      "data-callout-label": isMultipleChoice ? "객관식 문제" : short ? "단답형 문제" : "확인 문제",
     }, "section");
-    const summary = { type: "paragraph", children: [{ type: "text", value: isMultipleChoice ? "정답·해설 보기" : "정답 확인" }], data: { hName: "summary", hProperties: { className: ["study-answer-summary"] } } } as RootContent;
+    const summary = { type: "paragraph", children: [{ type: "text", value: isMultipleChoice || short ? "정답·해설 보기" : "정답 확인" }], data: { hName: "summary", hProperties: { className: ["study-answer-summary"] } } } as RootContent;
     const controls = { type: "paragraph", children: ([
       ["correct", "맞음"], ["unsure", "헷갈림"], ["wrong", "틀림"],
     ] as const).map(([result, label]) => ({ type: "emphasis", children: [{ type: "text", value: label }], data: { hName: "button", hProperties: { type: "button", "data-quiz-id": quizId, "data-quiz-result": result } } })), data: { hName: "div", hProperties: { className: ["study-quiz-results"] } } } as RootContent;

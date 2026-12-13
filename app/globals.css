@@ -908,3 +908,13 @@ kbd { font-family:inherit; font-size:11px; border:1px solid var(--border); borde
   .prose .study-callout.study-callout-board { padding:46px 18px 18px; font-size:15.5px; background-size:28px 28px; }
   .prose .study-callout.study-callout-board::before { top:16px; left:18px; }
 }
+.study-short-line { display:flex; align-items:center; gap:10px; margin:12px 0 0; font-size:14px; font-weight:650; }
+.study-short-input { flex:1; min-width:0; max-width:480px; min-height:44px; padding:8px 12px; border:1px solid var(--border-strong); border-radius:5px; background:var(--background); color:var(--foreground); font:inherit; font-size:16px; font-weight:400; }
+.study-short-input::placeholder { color:var(--muted); }
+.study-short-input:focus-visible { outline:2px solid var(--foreground); outline-offset:2px; }
+.study-short-input.correct { border-color:#16a34a; background:color-mix(in srgb,#22c55e 12%,var(--background)); }
+.study-short-input.wrong { border-color:#dc2626; background:color-mix(in srgb,#ef4444 12%,var(--background)); }
+@media print {
+  .study-short-input { max-width:none; min-height:7mm; padding:0; border:0; border-bottom:.3mm solid var(--foreground); border-radius:0; background:transparent; }
+  .study-short-input::placeholder { color:transparent; }
+}
