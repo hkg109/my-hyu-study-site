@@ -47,7 +47,7 @@ export function PrintCover({ document, lectures }: { document: ContentDocument; 
       {shown.map(item => <li key={item.path} className={item.path === document.path ? "current" : undefined}><i>{two(item.order)}</i>{item.title}</li>)}
     </ol>
     <div className="print-cover-foot">
-      <div><strong>강의 {two(document.order)} / {two(lectures.length)}</strong>26학번 한지석 제공</div>
+      <div><strong>강의 {two(document.order)} / {two(lectures.length)}</strong><span className="print-cover-credit">26학번 한지석</span></div>
       <div className="print-cover-vol">{two(document.order)}<small>VOL.</small></div>
     </div>
   </section>;

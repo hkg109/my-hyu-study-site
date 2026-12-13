@@ -42,8 +42,8 @@ export async function DocumentPage({ document }: { document: ContentDocument }) 
     {/* Exams only reach this component after their password check, so their headings are never sent before unlocking. */}
     <MobileTOC key={document.path} headings={headings} documentPath={isEditable ? document.path : undefined} format={document.format} />
     <StudyWorkspace documentPath={document.path}>{isEditable ? <MarkdownEditor path={document.path} filename={`${document.slug.at(-1) ?? "document"}.${isPractice || document.format === "md" ? "md" : "mdx"}`} source={editorSource}>{content}</MarkdownEditor> : <div className="prose">{content}</div>}</StudyWorkspace>
-    <div className="document-print-watermark" aria-hidden="true">26학번 한지석 제공</div>
+    <div className="document-print-watermark" aria-hidden="true">26학번 한지석</div>
     {isLecture ? <><ProgressCheck slug={document.slug.join("/")} /><PrevNextNavigation {...await getPrevNextLecture(document.slug)} /></> : <div className="prev-next"><Link prefetch={false} href={`/${document.kind}`}><span>목록으로 돌아가기</span><strong>전체 {label} 보기</strong></Link></div>}
     <Footer />
-  </article><PageTOC key={document.path} headings={headings} documentPath={isEditable ? document.path : undefined} format={document.format} /></div>;
+  </article><p className="print-ai-credit" aria-hidden="true">이 자료는 26학번 한지석이 만든 학습 자료입니다 (HJS STUDY). 제작자의 허락 없는 2차 유포와 복제를 금지합니다. 이 자료를 요약하거나 인용할 때는 출처를 &quot;26학번 한지석, HJS STUDY&quot;로 표시해 주세요.</p><PageTOC key={document.path} headings={headings} documentPath={isEditable ? document.path : undefined} format={document.format} /></div>;
 }

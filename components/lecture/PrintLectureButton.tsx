@@ -3,12 +3,14 @@
 import { FileDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAdmin } from "@/components/admin/AdminContext";
 import { buildExamPaper, subjectTitle, type ExamPaperMode } from "@/lib/exam-paper";
 import { printSerif } from "@/lib/print-font";
 
 type PrintTheme = "light" | "dark";
 const RUNNING_HEADER_ID = "print-running-header";
 const EXAM_PAPER_CLASS = "print-exam-paper";
+const NO_WATERMARK_CLASS = "print-no-watermark";
 
 interface PrintState {
   title: string;
@@ -33,6 +35,10 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
   const choseTheme = useRef(false);
   const [theme, setTheme] = useState<PrintTheme>("light");
   const [mode, setMode] = useState<ExamPaperMode>("both");
+  const { available: adminAvailable, isAdmin, openAdmin } = useAdmin();
+  const [wantsClean, setWantsClean] = useState(false);
+  // Only a signed-in admin prints without the watermark; signing out brings it back.
+  const clean = wantsClean && isAdmin;
 
   useEffect(() => {
     if (!choseTheme.current && resolvedTheme) setTheme(resolvedTheme === "dark" ? "dark" : "light");
@@ -72,9 +78,13 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
       header.textContent = `@page study-document:left { @bottom-left { content:counter(page, decimal-leading-zero) ${left}; ${footer} } @bottom-left-corner { ${tab} border-radius:0 1.5mm 1.5mm 0; } }
 @page study-document:right { @bottom-right { content:${right} counter(page, decimal-leading-zero); ${footer} } @bottom-right-corner { ${tab} border-radius:1.5mm 0 0 1.5mm; } }`;
     }
+    if (clean) {
+      root.classList.add(NO_WATERMARK_CLASS);
+      header.textContent += " @page study-document { @top-right { content:none; } } @page exam-paper { @bottom-center { content:none; } }";
+    }
     document.head.appendChild(header);
     document.title = `${title.replace(/[\\/:*?"<>|]/g, "-")}${paper ? mode === "answers" ? " 정답과 해설" : mode === "questions" ? " 문제지" : "" : ""} - HJS STUDY`;
-  }, [kind, mode, period, subjectName, theme, title]);
+  }, [clean, kind, mode, period, subjectName, theme, title]);
 
   const restorePage = useCallback(() => {
     const state = printState.current;
@@ -82,7 +92,7 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
     answerDetails().forEach((detail, index) => { detail.open = state.detailStates[index] ?? false; });
     state.paper?.remove();
     document.title = state.title;
-    document.documentElement.classList.remove("printing-document", "print-theme-light", "print-theme-dark", EXAM_PAPER_CLASS);
+    document.documentElement.classList.remove("printing-document", "print-theme-light", "print-theme-dark", EXAM_PAPER_CLASS, NO_WATERMARK_CLASS);
     document.getElementById(RUNNING_HEADER_ID)?.remove();
     printState.current = null;
   }, []);
@@ -129,6 +139,20 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
         <option value="dark">다크 PDF</option>
       </select>
     </>}
+    {adminAvailable && <select
+      className="document-print-theme"
+      value={clean ? "off" : "on"}
+      onChange={event => {
+        const off = event.target.value === "off";
+        setWantsClean(off);
+        // Choosing it signed out asks for the admin password; the choice applies once the server accepts it.
+        if (off && !isAdmin) openAdmin();
+      }}
+      aria-label="PDF 워터마크 선택"
+    >
+      <option value="on">워터마크 있음</option>
+      <option value="off">워터마크 없음 (관리자)</option>
+    </select>}
     <button type="button" className="document-print-button" onClick={print} aria-label={kind === "practice" ? "족보를 시험지 양식 PDF로 저장" : "선택한 테마로 강의 노트를 PDF로 저장"}>
       <FileDown size={15} />
       PDF로 저장

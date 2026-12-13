@@ -6,7 +6,7 @@
   margin:12mm 12mm 14mm;
   @top-center { content:"HJS STUDY"; vertical-align:bottom; color:#222; font:700 8.5pt "Pretendard",sans-serif; letter-spacing:.04em; }
   @top-right { content:counter(page); vertical-align:bottom; color:#000; font:italic 700 17pt "Times New Roman",Georgia,serif; }
-  @bottom-center { content:"26학번 한지석 제공"; color:#666; font:550 7pt "Pretendard",sans-serif; letter-spacing:.04em; }
+  @bottom-center { content:"26학번 한지석"; color:#666; font:550 7pt "Pretendard",sans-serif; letter-spacing:.04em; }
 }
 /* The first page carries the masthead, which has its own page number. */
 @page exam-paper:first {
