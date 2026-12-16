@@ -13,9 +13,10 @@ test("lecture and practice PDFs use a page-margin watermark with an iPad fallbac
   // The text-layer credit must stay outside the article: an exam paper hides everything else in it.
   assert.match(css, /\.print-ai-credit\s*\{[^}]*color:var\(--background\)/);
   assert.match(documentPage, /<\/article><p className="print-ai-credit"/);
-  // Printing without it needs a signed-in admin, not just the menu choice.
+  // No menu: everyone gets the watermark, and only a signed-in admin prints without it.
   const button = readFileSync("components/lecture/PrintLectureButton.tsx", "utf8");
-  assert.match(button, /const clean = wantsClean && isAdmin;/);
+  assert.match(button, /const clean = useAdmin\(\)\.isAdmin;/);
+  assert.doesNotMatch(button, /워터마크 선택/);
   assert.match(button, /if \(clean\) \{/);
   assert.match(documentPage, /className="document-main printable-document"/);
 });
