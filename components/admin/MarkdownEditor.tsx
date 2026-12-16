@@ -36,7 +36,7 @@ export function MarkdownEditor({ path, filename, source: initialSource, children
 
   const fetchSource = async () => {
     if (source !== undefined) return source;
-    const response = await fetch(`/api/admin/notes${path.replace(/^\/(lectures|practice)/, "")}?kind=${path.split("/")[1]}`, { cache: "no-store" });
+    const response = await fetch(`/api/admin/notes${path.replace(/^\/(lectures|practice|problems)/, "")}?kind=${path.startsWith("/lectures/") ? "lectures" : "practice"}`, { cache: "no-store" });
     const result = await response.json().catch(() => ({})) as { content?: string; error?: string };
     if (!response.ok || typeof result.content !== "string") throw new Error(result.error ?? "원본을 불러오지 못했습니다.");
     setSource(result.content);

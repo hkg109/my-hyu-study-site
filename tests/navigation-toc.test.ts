@@ -28,7 +28,7 @@ test("TOC headings skip folded answers but keep ids in step with the page", () =
 });
 
 test("desktop and mobile menus share one definition", () => {
-  assert.deepEqual(PRIMARY_NAV.map(item => item.label), ["강의 정리", "족보", "복습"]);
+  assert.deepEqual(PRIMARY_NAV.map(item => item.label), ["강의 정리", "족보", "문제", "복습"]);
   const practice = PRIMARY_NAV.find(item => item.href === "/practice")!;
   assert.ok(isNavActive("/practice/grade-01/x", practice));
   assert.ok(isNavActive("/unlock", practice));

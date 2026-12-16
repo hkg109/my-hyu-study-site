@@ -88,10 +88,10 @@ export function adminRequestError({ nodeEnv, remoteAllowed = false, url, origin,
 
 // Only allow redirects back into an exam or a lecture after unlocking.
 export function safePracticePath(next: string | null | undefined) {
-  return next && /^\/(?:practice|lectures)(?:\/[\w\-/]*)?$/.test(next) ? next : "/practice";
+  return next && /^\/(?:practice|problems|lectures)(?:\/[\w\-/]*)?$/.test(next) ? next : "/practice";
 }
 
-export { lockedViewPath } from "./access-paths";
+export { isProblemsPath, lockedViewPath } from "./access-paths";
 
 // Passwords an admin sets are kept next to their hash as AES-256-GCM ciphertext, so the admin list can show
 // them. The key is derived from AUTH_SECRET; changing AUTH_SECRET makes old ciphertext unreadable (shown as unknown).

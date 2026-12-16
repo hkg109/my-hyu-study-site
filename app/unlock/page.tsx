@@ -2,7 +2,7 @@ import { LockKeyhole } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getDocument } from "@/lib/content";
-import { lockedViewPath, safePracticePath } from "@/lib/access";
+import { isProblemsPath, lockedViewPath, safePracticePath } from "@/lib/access";
 import { documentLockFor, isAdminViewer } from "@/lib/server/auth";
 import { questionCount } from "@/lib/document-stats";
 
@@ -11,20 +11,22 @@ export const metadata = { title: "잠긴 문서", description: "비밀번호를 
 export default async function UnlockPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;
   // Every exam and locked lecture has its own password, so the form always unlocks one specific document.
-  const [, kind, ...slug] = safePracticePath(next).split("/") as [string, "practice" | "lectures", ...string[]];
+  const [, section, ...slug] = safePracticePath(next).split("/");
+  const kind = section === "lectures" ? "lectures" : "practice";
   const doc = await getDocument(kind, slug);
-  if (!doc) redirect("/practice");
+  if (!doc) redirect(section === "problems" ? "/problems" : "/practice");
   const isLecture = kind === "lectures";
   if (isLecture && !doc.locked) redirect(doc.path);
   const viewPath = isLecture ? lockedViewPath(doc.path) : doc.path;
   // A signed-in admin goes straight to the document.
   if (await isAdminViewer()) redirect(viewPath);
   // Visitors only learn that the document can't be opened right now, never which setting is missing.
-  const available = (await documentLockFor(kind, slug)).ok;
-  const label = isLecture ? "강의" : "족보";
-  const home = isLecture ? "/lectures" : "/practice";
+  const available = (await documentLockFor(kind, slug, viewPath)).ok;
+  const problems = isProblemsPath(doc.path);
+  const label = isLecture ? "강의" : problems ? "문제" : "족보";
+  const home = isLecture ? "/lectures" : problems ? "/problems" : "/practice";
   return <div className="index-page unlock-page">
-    <nav className="breadcrumb" aria-label="현재 위치"><Link href={home}>{isLecture ? "강의 정리" : "족보"}</Link><span>/</span><span>{doc.subjectName}</span></nav>
+    <nav className="breadcrumb" aria-label="현재 위치"><Link href={home}>{isLecture ? "강의 정리" : label}</Link><span>/</span><span>{doc.subjectName}</span></nav>
     <section className="unlock-card" aria-labelledby="unlock-title">
       <div className="unlock-preview"><span className="eyebrow">{label} {String(doc.order).padStart(2, "0")} · {doc.subjectName}</span><h2>{doc.title}</h2><p>{doc.description}</p>{!isLecture && <><div className="unlock-stats"><span><strong>{questionCount(doc.content, doc.format)}</strong>문항</span><span><strong>{doc.duration ? `${doc.duration}분` : "자율"}</strong>권장 시간</span></div><div className="unlock-includes"><span>정답·해설</span><span>포함</span></div><div className="unlock-includes"><span>시험지 양식 PDF</span><span>저장 가능</span></div></>}</div>
       <div className="unlock-form-pane">

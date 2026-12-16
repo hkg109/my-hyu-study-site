@@ -157,3 +157,14 @@ test("the browser-side admin provider never receives the admin password", async 
   assert.doesNotMatch(provider, /expectedPassword|ADMIN_PASSWORD/);
   assert.match(readFileSync("lib/server/auth.ts", "utf8"), /^import "server-only";/);
 });
+
+test("문제 sets are served and unlocked under /problems; other exams stay under /practice", async () => {
+  const { documentViewPath, isProblemsPath } = await import("../lib/access-paths");
+  const slug = ["grade-01", "semester-01", "subject-01", "exam-02"];
+  assert.equal(documentViewPath("practice", slug, "problems"), "/problems/grade-01/semester-01/subject-01/exam-02");
+  assert.equal(documentViewPath("practice", slug), "/practice/grade-01/semester-01/subject-01/exam-02");
+  assert.equal(documentViewPath("lectures", slug, "problems"), "/lectures/grade-01/semester-01/subject-01/exam-02");
+  assert.equal(isProblemsPath("/problems"), true);
+  assert.equal(isProblemsPath("/problemset"), false);
+  assert.equal(safePracticePath("/problems/grade-01/semester-01/subject-01/exam-02"), "/problems/grade-01/semester-01/subject-01/exam-02");
+});

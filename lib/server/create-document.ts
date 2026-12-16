@@ -10,6 +10,7 @@ import fs from "node:fs";
 import { makeRoomAt, nextDocumentSlot, parseRequestedOrder } from "@/lib/note-files";
 import { findTemplate, type TemplateKind } from "@/lib/note-templates";
 import { parseAccessChoice } from "./practice-access";
+import { documentViewPath } from "@/lib/access-paths";
 
 // Creates a new lecture note or exam from a template. Templates never touch existing files:
 // the file is opened with the "wx" flag, so a repeated or racing request fails instead of overwriting.
@@ -19,7 +20,7 @@ const label = (kind: TemplateKind) => kind === "practice" ? "족보" : "강의 �
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function createDocumentFromTemplate(kind: TemplateKind, request: Request) {
-  let body: { gradeId?: unknown; semesterId?: unknown; subjectId?: unknown; title?: unknown; templateId?: unknown; access?: unknown; order?: unknown };
+  let body: { gradeId?: unknown; semesterId?: unknown; subjectId?: unknown; title?: unknown; templateId?: unknown; access?: unknown; order?: unknown; section?: unknown };
   try { body = await request.json(); }
   catch { return fail(400, "요청 내용을 읽을 수 없습니다."); }
   const requested = parseRequestedOrder(body.order);
@@ -46,7 +47,7 @@ export async function createDocumentFromTemplate(kind: TemplateKind, request: Re
     const slug = next.slug;
     const order = requested && requested < next.order ? requested : next.order;
     if (order !== next.order) await dbMakeRoom(kind, gradeId, semesterId, subjectId, order);
-    const result = await dbUpsertDocument({ kind, gradeId, semesterId, subjectId, slug, order, title, body: template.body(kind) });
+    const result = await dbUpsertDocument({ kind, gradeId, semesterId, subjectId, slug, order, title, body: template.body(kind), ...(kind === "practice" && body.section === "problems" && { meta: { section: "problems" } }) });
     if ("error" in result) return fail(409, result.error ?? `새 ${label(kind)}를 만들지 못했습니다.`);
     if (typeof password === "string" && password) {
       const saved = await dbSetExamPassword([gradeId, semesterId, subjectId, slug], password);
@@ -64,7 +65,7 @@ export async function createDocumentFromTemplate(kind: TemplateKind, request: Re
   if (!target.startsWith(`${directory}${path.sep}`)) return fail(400, "저장 경로가 올바르지 않습니다.");
   if (fs.existsSync(target)) return fail(409, `같은 번호의 ${label(kind)} 파일(${id}.md)이 이미 있어 만들지 않았습니다. 목록을 새로고침한 뒤 다시 시도해 주세요.`);
   if (order !== next.order) makeRoomAt(kind, directory, order);
-  const content = matter.stringify(template.body(kind), { title, description: "", order, published: true, ...(accessKey && { accessKey }) });
+  const content = matter.stringify(template.body(kind), { title, description: "", order, published: true, ...(accessKey && { accessKey }), ...(kind === "practice" && body.section === "problems" && { section: "problems" }) });
   try {
     await mkdir(directory, { recursive: true });
     await writeFile(target, content, { encoding: "utf8", flag: "wx" });
@@ -73,7 +74,7 @@ export async function createDocumentFromTemplate(kind: TemplateKind, request: Re
     console.error(`Failed to create ${kind} document:`, error instanceof Error ? error.message : error);
     return fail(500, `새 ${label(kind)}를 만들지 못했습니다. 파일 쓰기 권한과 폴더를 확인해 주세요.`);
   }
-  const documentPath = `/${kind}/${gradeId}/${semesterId}/${subjectId}/${id}`;
+  const documentPath = documentViewPath(kind, [gradeId, semesterId, subjectId, id], body.section);
   revalidatePath("/", "layout"); revalidatePath(documentPath);
   return Response.json({ created: true, path: documentPath, file: path.relative(process.cwd(), target), templateId: template.id, order });
 }

@@ -16,6 +16,7 @@ import { PrintCover } from "./PrintCover";
 import { StudyWorkspace } from "@/components/study/StudyWorkspace";
 import { PracticeAccessSettings } from "@/components/admin/PracticeAccessSettings";
 import { subjectPathOf } from "@/lib/subjects";
+import { isProblemsPath } from "@/lib/access-paths";
 import { RecentVisitTracker } from "./RecentVisits";
 import { BookmarkButton } from "./BookmarkButton";
 import { adminAvailable } from "@/lib/server/auth";
@@ -28,14 +29,16 @@ export async function DocumentPage({ document }: { document: ContentDocument }) 
   // markdown source is not sent with the page; the editor fetches it when an admin starts editing.
   const isEditable = adminAvailable();
   const editorSource = process.env.NODE_ENV === "development" ? document.content : undefined;
-  const label = isLecture ? "강의 정리" : "족보";
+  const problems = isProblemsPath(document.path);
+  const label = isLecture ? "강의 정리" : problems ? "문제" : "족보";
+  const home = isLecture ? "/lectures" : problems ? "/problems" : "/practice";
   const subjectHome = subjectPathOf(document);
   // "제 N 교시" on the exam paper: this exam's place among the subject's exams.
   const siblings = (await (isPractice ? getAllExams() : getAllLectures())).filter(item => subjectPathOf(item) === subjectHome);
   const period = isPractice ? siblings.findIndex(exam => exam.path === document.path) + 1 || 1 : undefined;
   return <div className="document-grid"><RecentVisitTracker path={document.path} /><article className="document-main printable-document">
     {isLecture && <PrintCover document={document} lectures={siblings} />}
-    <div className="document-toolbar"><nav className="breadcrumb" aria-label="현재 위치"><Link prefetch={false} href={`/${document.kind}`}>{label}</Link><ChevronRight size={13} />{document.gradeName ? <><span>{document.gradeName}</span><ChevronRight size={13} /><span>{document.semesterName}</span><ChevronRight size={13} />{subjectHome ? <Link prefetch={false} href={isPractice ? `${subjectHome}#practice` : subjectHome}>{document.subjectName}</Link> : <span>{document.subjectName}</span>}</> : <span>{document.title}</span>}</nav><div className="document-toolbar-actions">{isEditable && <PracticeAccessSettings slug={document.slug} title={document.title} kind={document.kind} />}</div></div>
+    <div className="document-toolbar"><nav className="breadcrumb" aria-label="현재 위치"><Link prefetch={false} href={home}>{label}</Link><ChevronRight size={13} />{document.gradeName ? <><span>{document.gradeName}</span><ChevronRight size={13} /><span>{document.semesterName}</span><ChevronRight size={13} />{subjectHome ? <Link prefetch={false} href={isPractice ? `${subjectHome}#${problems ? "problems" : "practice"}` : subjectHome}>{document.subjectName}</Link> : <span>{document.subjectName}</span>}</> : <span>{document.title}</span>}</nav><div className="document-toolbar-actions">{isEditable && <PracticeAccessSettings slug={document.slug} title={document.title} kind={document.kind} />}</div></div>
     <LectureHeader lecture={document} total={siblings.length} hideDescription={isLecture} />
     <div className="document-reading-actions"><BookmarkButton path={document.path} title={document.title} /><PrintLectureButton title={document.title} kind={isPractice ? "practice" : "lecture"} subjectName={document.subjectName} period={period} /><div className="document-tags">{document.tags?.map(tag => <span key={tag}>#{tag}</span>)}</div></div>
     <LearningObjectives key={document.path} objectives={document.objectives} documentPath={document.path} />

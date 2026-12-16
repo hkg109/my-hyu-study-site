@@ -19,6 +19,6 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
     title: doc.title, description: doc.description, tags: doc.tags ?? [],
     // The index ships with every page, so exams and locked lectures are searchable by title only.
     body: kind === "practice" || doc.locked ? "" : markdownText(doc.content, doc.format), path: doc.path, kind,
-    location: kind === "lectures" ? [doc.gradeName, doc.semesterName, doc.subjectName].filter(Boolean).join(" · ") : "족보",
+    location: kind === "lectures" ? [doc.gradeName, doc.semesterName, doc.subjectName].filter(Boolean).join(" · ") : doc.path.startsWith("/problems/") ? "문제" : "족보",
   })));
 }

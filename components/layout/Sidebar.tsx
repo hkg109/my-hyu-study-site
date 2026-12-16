@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, ChevronDown, Download, FileArchive, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Download, FileArchive, MoreHorizontal, NotebookPen, Pencil, Plus, Trash2 } from "lucide-react";
 import type { AcademicCatalog, NavDocument } from "@/types/content";
 import { useProgress } from "@/components/lecture/ProgressProvider";
 import { useAdmin } from "@/components/admin/AdminContext";
@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { forgetNoteDraft, NOTE_TITLE_EVENT, saveNoteTitle } from "@/lib/note-draft";
 import { CreateDocumentDialog, type CreateTarget } from "@/components/admin/CreateDocumentDialog";
 import { subjectPath } from "@/lib/subjects";
+import { isProblemsPath } from "@/lib/access-paths";
 
 type Level = "grade" | "semester" | "subject";
 
@@ -18,8 +19,12 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
   const router = useRouter();
   const { progress } = useProgress();
   const { isAdmin } = useAdmin();
-  const practiceMode = pathname.startsWith("/practice");
-  const documents = practiceMode ? exams : lectures;
+  // 족보 (/practice) and 문제 (/problems) are both exams; each section lists only its own.
+  const problemsMode = isProblemsPath(pathname);
+  const practiceMode = problemsMode || pathname.startsWith("/practice");
+  const examLabel = problemsMode ? "문제" : "족보";
+  const examHome = problemsMode ? "/problems" : "/practice";
+  const documents = practiceMode ? exams.filter(exam => isProblemsPath(exam.path) === problemsMode) : lectures;
   const [editedTitles, setEditedTitles] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [createTarget, setCreateTarget] = useState<CreateTarget>();
@@ -88,7 +93,7 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
   };
 
   const deleteDocument = async (document: NavDocument) => {
-    const documentType = practiceMode ? "족보" : "강의 노트";
+    const documentType = practiceMode ? examLabel : "강의 노트";
     if (!window.confirm(`'${editedTitles[document.path] ?? document.title}' ${documentType}를 삭제할까요?\n삭제한 파일은 복구할 수 없습니다.`)) return;
     setPending(true);
     try {
@@ -105,7 +110,7 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
         delete next[document.path];
         return next;
       });
-      if (pathname === document.path) router.push(practiceMode ? "/practice" : "/");
+      if (pathname === document.path) router.push(practiceMode ? examHome : "/");
       router.refresh();
     } finally { setPending(false); }
   };
@@ -128,7 +133,7 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
   })).filter(item => isAdmin || item.semesters.length > 0);
 
   return <nav className="sidebar-content" aria-label="강의 탐색">
-    <div className="sidebar-admin-heading"><span className="nav-label">{practiceMode ? "족보 목록" : "강의 목록"}</span>{addButton("학년", () => catalogAction("add", "grade"))}</div>
+    <div className="sidebar-admin-heading"><span className="nav-label">{practiceMode ? `${examLabel} 목록` : "강의 목록"}</span>{addButton("학년", () => catalogAction("add", "grade"))}</div>
     {tree.map(({ grade, semesters }) => <details open className="catalog-grade" key={grade.id}>
       <summary><span>{grade.name}</span><span className="catalog-actions">{editButton(grade.name, () => catalogAction("rename", "grade", grade.name, { gradeId: grade.id }))}{deleteButton(grade.name, () => deleteCategory("grade", grade.name, { gradeId: grade.id }))}{addButton("학기", () => catalogAction("add", "semester", undefined, { gradeId: grade.id }))}<ChevronDown size={14} /></span></summary>
       {semesters.map(({ semester, subjects }) => <details open className="catalog-semester" key={semester.id}>
@@ -137,15 +142,15 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
           const onSubjectHome = pathname === subjectHome;
           return <details open={onSubjectHome || subjectDocuments.some(document => document.path === pathname)} className="catalog-subject" key={subject.id}><summary>
             {/* The name opens the subject page; the rest of the row folds the list. */}
-            <Link prefetch={false} href={practiceMode ? `${subjectHome}#practice` : subjectHome} onClick={onNavigate} className={`catalog-subject-link${onSubjectHome ? " active" : ""}`} aria-current={onSubjectHome ? "page" : undefined}>{subject.name}</Link>
-            <span className="catalog-actions">{editButton(subject.name, () => catalogAction("rename", "subject", subject.name, { gradeId: grade.id, semesterId: semester.id, subjectId: subject.id }))}{deleteButton(subject.name, () => deleteCategory("subject", subject.name, { gradeId: grade.id, semesterId: semester.id, subjectId: subject.id }))}{addButton(practiceMode ? "족보" : "노트", () => addDocument({ gradeId: grade.id, semesterId: semester.id, subjectId: subject.id, subjectName: subject.name }))}<ChevronDown size={12} /></span></summary>
+            <Link prefetch={false} href={practiceMode ? `${subjectHome}#${problemsMode ? "problems" : "practice"}` : subjectHome} onClick={onNavigate} className={`catalog-subject-link${onSubjectHome ? " active" : ""}`} aria-current={onSubjectHome ? "page" : undefined}>{subject.name}</Link>
+            <span className="catalog-actions">{editButton(subject.name, () => catalogAction("rename", "subject", subject.name, { gradeId: grade.id, semesterId: semester.id, subjectId: subject.id }))}{deleteButton(subject.name, () => deleteCategory("subject", subject.name, { gradeId: grade.id, semesterId: semester.id, subjectId: subject.id }))}{addButton(practiceMode ? examLabel : "노트", () => addDocument({ gradeId: grade.id, semesterId: semester.id, subjectId: subject.id, subjectName: subject.name }))}<ChevronDown size={12} /></span></summary>
             <div>{subjectDocuments.map(document => <div className="side-document-row" key={document.path}><Link prefetch={false} href={document.path} onClick={onNavigate} className={`side-link ${pathname === document.path ? "active" : ""}`} aria-current={pathname === document.path ? "page" : undefined}><span className="side-order">{String(document.order).padStart(2, "0")}</span><span>{editedTitles[document.path] ?? document.title}</span>{!practiceMode && progress[document.slug.join("/")] && <Check size={14} aria-label="학습 완료" className="trailing" />}</Link>{isAdmin && <details className="note-menu"><summary aria-label={`${editedTitles[document.path] ?? document.title} 메뉴`}><MoreHorizontal size={16} /></summary><div><button type="button" disabled={pending} onClick={() => { const title = window.prompt("노트 이름", editedTitles[document.path] ?? document.title); if (title?.trim()) saveNoteTitle(document.path, title.trim()); }}><Pencil size={14} />이름 바꾸기</button><button type="button" disabled={pending} onClick={() => void downloadDocument(document)}><Download size={14} />MD로 받기</button><button type="button" disabled={pending} className="note-menu-delete" onClick={() => void deleteDocument(document)}><Trash2 size={14} />삭제…</button></div></details>}</div>)}</div>
           </details>;
         })}
       </details>)}
     </details>)}
-    <div className="sidebar-section resources"><span className="nav-label">자료</span><Link prefetch={false} href="/practice" onClick={onNavigate} className={`side-link ${pathname.startsWith("/practice") ? "active" : ""}`}><FileArchive size={16} />족보</Link></div>
+    <div className="sidebar-section resources"><span className="nav-label">자료</span><Link prefetch={false} href="/practice" onClick={onNavigate} className={`side-link ${pathname.startsWith("/practice") ? "active" : ""}`}><FileArchive size={16} />족보</Link><Link prefetch={false} href="/problems" onClick={onNavigate} className={`side-link ${problemsMode ? "active" : ""}`}><NotebookPen size={16} />문제</Link></div>
     <div className="sidebar-note"><span className="small-logo">HJS STUDY</span><p>학년·학기·과목별로<br />차곡차곡 기록합니다.</p></div>
-    {isAdmin && <CreateDocumentDialog kind={practiceMode ? "practice" : "lectures"} target={createTarget} onClose={() => setCreateTarget(undefined)} onCreated={openCreated} />}
+    {isAdmin && <CreateDocumentDialog kind={practiceMode ? "practice" : "lectures"} problems={problemsMode} target={createTarget} onClose={() => setCreateTarget(undefined)} onCreated={openCreated} />}
   </nav>;
 }

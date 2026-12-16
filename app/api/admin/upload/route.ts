@@ -67,6 +67,7 @@ export async function POST(request: Request) {
   const body = rewriteImageReferences(parsed.content, uploaded);
 
   const meta: Record<string, unknown> = {};
+  if (kind === "practice" && form.get("section") === "problems") meta.section = "problems";
   if (Number.isInteger(parsed.data.duration) && parsed.data.duration > 0) meta.duration = parsed.data.duration;
   for (const field of ["tags", "objectives"] as const) {
     if (Array.isArray(parsed.data[field])) meta[field] = parsed.data[field].filter((item: unknown) => typeof item === "string");

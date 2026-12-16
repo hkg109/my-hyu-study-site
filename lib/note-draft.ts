@@ -21,7 +21,9 @@ function announceFileStatus(path: string, status: NoteFileStatus) {
 }
 
 function queueFileSave(path: string, payload: { content: string } | { title: string } | { title: string; description: string }, timerKey = path) {
-  const [kind, ...slug] = path.split("/").filter(Boolean);
+  const [section, ...slug] = path.split("/").filter(Boolean);
+  // A 문제 set (/problems/…) is stored as an exam.
+  const kind = section === "problems" ? "practice" : section;
   const validLecture = kind === "lectures" && slug.length === 4 && slug.every(part => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part));
   const validPractice = kind === "practice" && slug.length === 4 && slug.every(part => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part));
   if (!validLecture && !validPractice) { announceFileStatus(path, "error"); return; }

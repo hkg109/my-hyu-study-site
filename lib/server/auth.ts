@@ -58,10 +58,11 @@ export type PracticeLock = { ok: true; credential: PracticeCredential; documentI
  * The credential that unlocks an exam or a locked lecture, or ok: false when it cannot be opened with the
  * current settings. A lecture's cookie belongs to its /locked/… view, where it is checked.
  */
-export async function documentLockFor(kind: ContentKind, slug: string[]): Promise<PracticeLock> {
+/** viewPath: where the document is served (a 문제 set lives under /problems); its cookie is scoped there. */
+export async function documentLockFor(kind: ContentKind, slug: string[], viewPath?: string): Promise<PracticeLock> {
   const secret = authSecret();
   const documentPath = `/${kind}/${slug.join("/")}`;
-  const examPath = kind === "lectures" ? lockedViewPath(documentPath) : documentPath;
+  const examPath = kind === "lectures" ? lockedViewPath(documentPath) : viewPath ?? documentPath;
   if (contentFromDb()) {
     const { dbDocumentLock } = await import("./content-admin");
     const lock = await dbDocumentLock(kind, slug);

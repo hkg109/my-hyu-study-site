@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, BookOpen, FileArchive, Menu, Moon, RotateCcw, Sun, X, Search, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, FileArchive, Menu, NotebookPen, Moon, RotateCcw, Sun, X, Search, ShieldCheck } from "lucide-react";
 import type { AcademicCatalog, NavDocument } from "@/types/content";
 import { Sidebar } from "./Sidebar";
 import { SearchDialog } from "@/components/ui/SearchDialog";
@@ -13,7 +13,7 @@ import { useAdmin } from "@/components/admin/AdminContext";
 import { isNavActive, PRIMARY_NAV, type PrimaryNavItem } from "@/lib/navigation";
 import { BookmarkButton } from "@/components/lecture/BookmarkButton";
 
-const NAV_ICONS: Record<PrimaryNavItem["icon"], typeof BookOpen> = { lectures: BookOpen, practice: FileArchive, review: RotateCcw };
+const NAV_ICONS: Record<PrimaryNavItem["icon"], typeof BookOpen> = { lectures: BookOpen, practice: FileArchive, problems: NotebookPen, review: RotateCcw };
 
 export function Header({ lectures, exams, catalog }: { lectures: NavDocument[]; exams: NavDocument[]; catalog: AcademicCatalog }) {
   const path = usePathname();
@@ -28,7 +28,7 @@ export function Header({ lectures, exams, catalog }: { lectures: NavDocument[]; 
   if (drawerPath !== path) { setDrawerPath(path); setMenuOpen(false); }
   return <>
     <header className={`site-header${current ? " reading-header" : ""}`}><div className="header-inner">
-      {current && <div className="mobile-reading-title"><Link href={current.path.startsWith("/practice") ? "/practice" : `/lectures/${current.slug.slice(0, 3).join("/")}`} aria-label="과목 목록으로"><ArrowLeft size={19} /></Link><div><span>{subject?.name} · {String(current.order).padStart(2, "0")}</span><strong>{current.title}</strong></div><BookmarkButton path={current.path} title={current.title} compact /></div>}
+      {current && <div className="mobile-reading-title"><Link href={current.path.startsWith("/practice") ? "/practice" : current.path.startsWith("/problems") ? "/problems" : `/lectures/${current.slug.slice(0, 3).join("/")}`} aria-label="과목 목록으로"><ArrowLeft size={19} /></Link><div><span>{subject?.name} · {String(current.order).padStart(2, "0")}</span><strong>{current.title}</strong></div><BookmarkButton path={current.path} title={current.title} compact /></div>}
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}><Dialog.Trigger asChild><button className="icon-button mobile-only" aria-label="메뉴 열기"><Menu size={21} /></button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><Dialog.Content className="mobile-drawer"><div className="drawer-heading"><Dialog.Title>메뉴</Dialog.Title><Dialog.Close asChild><button className="icon-button" aria-label="메뉴 닫기"><X size={20} /></button></Dialog.Close></div><Dialog.Description className="sr-only">주요 메뉴와 과목별 강의·족보 탐색</Dialog.Description>
         <button type="button" className="drawer-search" onClick={() => { setMenuOpen(false); setSearchOpen(true); }}><Search size={18} />노트·족보 검색</button>
         {/* The main sections stay pinned above the long subject list, so they are reachable without scrolling. */}

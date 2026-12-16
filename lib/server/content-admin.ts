@@ -2,6 +2,7 @@ import "server-only";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import type { ContentKind } from "@/types/content";
+import { documentViewPath } from "@/lib/access-paths";
 import { CONTENT_TAG } from "./content-db";
 import { openPassword, sealPassword } from "./auth";
 
@@ -137,7 +138,7 @@ export type PasswordRow = {
 /** Every exam and every locked lecture with its password, for the admin list. Includes drafts. */
 export async function dbPasswordList() {
   const { data, error } = await client().from("documents")
-    .select("id, kind, grade_id, semester_id, subject_id, slug, title, sort, access_key, published")
+    .select("id, kind, grade_id, semester_id, subject_id, slug, title, sort, access_key, published, meta")
     .or("kind.eq.practice,access_key.not.is.null");
   if (error) throw new Error(`password list: ${error.message}`);
   const docs = (data ?? []).flatMap(doc => {
@@ -149,7 +150,7 @@ export async function dbPasswordList() {
   const rows: PasswordRow[] = docs.map(({ doc, kind, key }) => {
     const slug = [doc.grade_id, doc.semester_id, doc.subject_id, doc.slug];
     return {
-      kind, slug, path: `/${kind}/${slug.join("/")}`, title: doc.title, published: doc.published,
+      kind, slug, path: documentViewPath(kind, slug, (doc.meta as { section?: unknown } | null)?.section), title: doc.title, published: doc.published,
       mode: key === ownKey(kind, doc.id) ? "own" : key === "default" ? "default" : "shared",
       key, set: Boolean(keys.get(key)?.set), password: keys.get(key)?.password ?? null,
     };
@@ -238,7 +239,7 @@ export async function dbUpsertDocument(doc: NewDocument, { overwrite = false } =
   const body = await db.from("document_bodies").upsert({ document_id: data.id, body: doc.body });
   if (body.error) return { error: `본문을 저장하지 못했습니다: ${body.error.message}` };
   refreshContent();
-  return { path: `/${doc.kind}/${doc.gradeId}/${doc.semesterId}/${doc.subjectId}/${doc.slug}` };
+  return { path: documentViewPath(doc.kind, [doc.gradeId, doc.semesterId, doc.subjectId, doc.slug], doc.meta?.section) };
 }
 
 export async function dbDocumentExists(kind: ContentKind, gradeId: string, semesterId: string, subjectId: string, slug: string) {
