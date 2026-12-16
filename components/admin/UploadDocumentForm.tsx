@@ -9,7 +9,7 @@ import { documentOrderError, DocumentOrderField } from "./DocumentOrderField";
 import { examPasswordError, ExamPasswordField } from "./ExamPasswordField";
 import type { CreateTarget } from "./CreateDocumentDialog";
 
-const kindLabel = (kind: TemplateKind) => kind === "practice" ? "족보" : "강의 노트";
+const kindLabel = (kind: TemplateKind, problems = false) => kind === "practice" ? (problems ? "문제" : "족보") : "강의 노트";
 const frontmatterTitle = (text: string) => /^---\n[\s\S]*?^title:\s*["']?(.+?)["']?\s*$[\s\S]*?^---/m.exec(text)?.[1];
 const withoutFrontmatter = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n?/, "");
 
@@ -59,16 +59,16 @@ export function UploadDocumentForm({ kind, problems = false, target, onCreated }
     try {
       const response = await fetch("/api/admin/upload", { method: "POST", body: form });
       const result = await response.json().catch(() => ({})) as { error?: string; path?: string };
-      if (!response.ok || !result.path) { setError(result.error ?? `${kindLabel(kind)}를 만들지 못했습니다.`); return; }
+      if (!response.ok || !result.path) { setError(result.error ?? `${kindLabel(kind, problems)}를 만들지 못했습니다.`); return; }
       onCreated(result.path);
-    } catch { setError(`${kindLabel(kind)}를 만들지 못했습니다. 네트워크 연결을 확인해 주세요.`); }
+    } catch { setError(`${kindLabel(kind, problems)}를 만들지 못했습니다. 네트워크 연결을 확인해 주세요.`); }
     finally { setPending(false); }
   };
 
   return <form onSubmit={submit} className="create-document-form">
     <div className="admin-dialog-icon"><FileUp size={22} /></div>
-    <Dialog.Title>MD 파일로 새 {kindLabel(kind)}</Dialog.Title>
-    <Dialog.Description id="create-document-description"><strong>{target.subjectName}</strong>에 MD 파일과 그림으로 새 {kindLabel(kind)}를 만듭니다. 순서는 비워 두면 맨 뒤가 되고, 본문의 그림 경로는 올린 그림 주소로 바뀝니다.</Dialog.Description>
+    <Dialog.Title>MD 파일로 새 {kindLabel(kind, problems)}</Dialog.Title>
+    <Dialog.Description id="create-document-description"><strong>{target.subjectName}</strong>에 MD 파일과 그림으로 새 {kindLabel(kind, problems)}를 만듭니다. 순서는 비워 두면 맨 뒤가 되고, 본문의 그림 경로는 올린 그림 주소로 바뀝니다.</Dialog.Description>
 
     <label className="create-field-label" htmlFor={`${id}-md`}>MD 파일</label>
     <input id={`${id}-md`} type="file" accept=".md,.mdx,.markdown,text/markdown" onChange={event => void chooseMarkdown(event.target.files?.[0])} disabled={pending} required />
@@ -89,12 +89,12 @@ export function UploadDocumentForm({ kind, problems = false, target, onCreated }
 
     <DocumentOrderField value={order} onChange={next => { setOrder(next); setError(""); }} disabled={pending} />
 
-    {kind === "practice" && <ExamPasswordField value={password} onChange={next => { setPassword(next); setError(""); }} disabled={pending} />}
+    {kind === "practice" && <ExamPasswordField label={kindLabel(kind, problems)} value={password} onChange={next => { setPassword(next); setError(""); }} disabled={pending} />}
 
     {error && <p className="admin-error" role="alert">{error}</p>}
     <div className="admin-dialog-actions">
       <Dialog.Close asChild><button type="button" className="button">취소</button></Dialog.Close>
-      <button type="submit" className="button primary" disabled={pending || !markdown}>{pending ? "올리는 중…" : `${kindLabel(kind)} 만들기`}</button>
+      <button type="submit" className="button primary" disabled={pending || !markdown}>{pending ? "올리는 중…" : `${kindLabel(kind, problems)} 만들기`}</button>
     </div>
   </form>;
 }
