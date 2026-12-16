@@ -35,10 +35,8 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
   const choseTheme = useRef(false);
   const [theme, setTheme] = useState<PrintTheme>("light");
   const [mode, setMode] = useState<ExamPaperMode>("both");
-  const { available: adminAvailable, isAdmin, openAdmin } = useAdmin();
-  const [wantsClean, setWantsClean] = useState(false);
-  // Only a signed-in admin prints without the watermark; signing out brings it back.
-  const clean = wantsClean && isAdmin;
+  // Every PDF carries the watermark; only a signed-in admin prints without it.
+  const clean = useAdmin().isAdmin;
 
   useEffect(() => {
     if (!choseTheme.current && resolvedTheme) setTheme(resolvedTheme === "dark" ? "dark" : "light");
@@ -139,20 +137,6 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
         <option value="dark">다크 PDF</option>
       </select>
     </>}
-    {adminAvailable && <select
-      className="document-print-theme"
-      value={clean ? "off" : "on"}
-      onChange={event => {
-        const off = event.target.value === "off";
-        setWantsClean(off);
-        // Choosing it signed out asks for the admin password; the choice applies once the server accepts it.
-        if (off && !isAdmin) openAdmin();
-      }}
-      aria-label="PDF 워터마크 선택"
-    >
-      <option value="on">워터마크 있음</option>
-      <option value="off">워터마크 없음 (관리자)</option>
-    </select>}
     <button type="button" className="document-print-button" onClick={print} aria-label={kind === "practice" ? "족보를 시험지 양식 PDF로 저장" : "선택한 테마로 강의 노트를 PDF로 저장"}>
       <FileDown size={15} />
       PDF로 저장
