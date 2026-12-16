@@ -9,12 +9,13 @@ export async function POST(request: Request) {
   const form = await request.formData().catch(() => undefined);
   const password = String(form?.get("password") ?? "");
   const next = safePracticePath(String(form?.get("next") ?? ""));
-  const [, kind, ...slug] = next.split("/") as [string, "practice" | "lectures", ...string[]];
+  const [, section, ...slug] = next.split("/");
+  const kind = section === "lectures" ? "lectures" : "practice";
   const doc = await getDocument(kind, slug);
   if (!doc || (kind === "lectures" && !doc.locked)) return redirect(request, doc?.path ?? "/practice");
   const viewPath = kind === "lectures" ? lockedViewPath(doc.path) : doc.path;
   // A document whose password or AUTH_SECRET is missing stays locked; the unlock page explains that.
-  const lock = await documentLockFor(kind, slug);
+  const lock = await documentLockFor(kind, slug, viewPath);
   if (!lock.ok) return redirect(request, `/unlock?next=${encodeURIComponent(doc.path)}`);
 
   if (!password || !(await isPracticePassword(lock, password))) {

@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { accessKeyError } from "./access-keys";
 import { findCatalogPath, readCatalog, sortedGrades } from "./catalog";
 import type { ContentDocument } from "@/types/content";
+import { documentViewPath } from "./access-paths";
 
 const practiceRoot = path.resolve(process.cwd(), "content", "practice");
 
@@ -37,7 +38,7 @@ function readSubjectFiles(gradeId: string, semesterId: string, subjectId: string
       title: parsed.data.title.trim(), description: typeof parsed.data.description === "string" ? parsed.data.description : "",
       order, published: parsed.data.published,
       gradeId, gradeName: catalogPath.grade.name, semesterId, semesterName: catalogPath.semester.name, subjectId, subjectName: catalogPath.subject.name,
-      slug, path: `/practice/${slug.join("/")}`, kind: "practice" as const, content: parsed.content, format,
+      slug, path: documentViewPath("practice", slug, parsed.data.section), kind: "practice" as const, content: parsed.content, format,
     };
   });
 }

@@ -15,7 +15,7 @@ const withoutFrontmatter = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n
 
 // Creates a document from an .md file and the pictures it uses. The server stores the pictures,
 // rewrites the markdown's image paths to them, and gives the document the subject's next number.
-export function UploadDocumentForm({ kind, target, onCreated }: { kind: TemplateKind; target: CreateTarget; onCreated: (path: string) => void }) {
+export function UploadDocumentForm({ kind, problems = false, target, onCreated }: { kind: TemplateKind; problems?: boolean; target: CreateTarget; onCreated: (path: string) => void }) {
   const id = useId();
   const [markdown, setMarkdown] = useState<File>();
   const [text, setText] = useState("");
@@ -49,6 +49,7 @@ export function UploadDocumentForm({ kind, target, onCreated }: { kind: Template
     const form = new FormData();
     if (order) form.set("order", order);
     form.set("kind", kind);
+    if (problems) form.set("section", "problems");
     form.set("gradeId", target.gradeId); form.set("semesterId", target.semesterId); form.set("subjectId", target.subjectId);
     form.set("title", title.trim());
     form.set("markdown", markdown);

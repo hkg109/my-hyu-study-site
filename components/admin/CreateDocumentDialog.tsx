@@ -13,7 +13,7 @@ export interface CreateTarget { gradeId: string; semesterId: string; subjectId: 
 const kindLabel = (kind: TemplateKind) => kind === "practice" ? "족보" : "강의 노트";
 
 // Creates a new note from one of lib/note-templates.ts. On failure the title and choices stay as typed.
-export function CreateDocumentDialog({ kind, target, onClose, onCreated }: { kind: TemplateKind; target?: CreateTarget; onClose: () => void; onCreated: (path: string) => void }) {
+export function CreateDocumentDialog({ kind, problems = false, target, onClose, onCreated }: { kind: TemplateKind; problems?: boolean; target?: CreateTarget; onClose: () => void; onCreated: (path: string) => void }) {
   const [mode, setMode] = useState<"template" | "upload">("template");
   return <Dialog.Root open={Boolean(target)} onOpenChange={open => { if (!open) { onClose(); setMode("template"); } }}>
     <Dialog.Portal>
@@ -24,15 +24,15 @@ export function CreateDocumentDialog({ kind, target, onClose, onCreated }: { kin
           <button type="button" role="tab" aria-selected={mode === "upload"} className={mode === "upload" ? "active" : undefined} onClick={() => setMode("upload")}>MD 파일 올리기</button>
         </div>
         {target && (mode === "template"
-          ? <CreateDocumentForm key={`${kind}:${target.subjectId}`} kind={kind} target={target} onCreated={onCreated} />
-          : <UploadDocumentForm key={`upload:${kind}:${target.subjectId}`} kind={kind} target={target} onCreated={onCreated} />)}
+          ? <CreateDocumentForm key={`${kind}:${target.subjectId}`} kind={kind} problems={problems} target={target} onCreated={onCreated} />
+          : <UploadDocumentForm key={`upload:${kind}:${target.subjectId}`} kind={kind} problems={problems} target={target} onCreated={onCreated} />)}
         <Dialog.Close asChild><button className="icon-button admin-dialog-close" aria-label="새 문서 창 닫기"><X size={18} /></button></Dialog.Close>
       </Dialog.Content>
     </Dialog.Portal>
   </Dialog.Root>;
 }
 
-function CreateDocumentForm({ kind, target, onCreated }: { kind: TemplateKind; target: CreateTarget; onCreated: (path: string) => void }) {
+function CreateDocumentForm({ kind, problems, target, onCreated }: { kind: TemplateKind; problems: boolean; target: CreateTarget; onCreated: (path: string) => void }) {
   const id = useId();
   const templates = templatesFor(kind);
   const [title, setTitle] = useState("");
@@ -55,7 +55,7 @@ function CreateDocumentForm({ kind, target, onCreated }: { kind: TemplateKind; t
       const response = await fetch(kind === "practice" ? "/api/admin/practice" : "/api/admin/lectures", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gradeId: target.gradeId, semesterId: target.semesterId, subjectId: target.subjectId, title: title.trim(), templateId: template.id, ...(order && { order: Number(order) }), ...(kind === "practice" && { access: { mode: "default", ...(password && { password }) } }) }),
+        body: JSON.stringify({ gradeId: target.gradeId, semesterId: target.semesterId, subjectId: target.subjectId, title: title.trim(), templateId: template.id, ...(order && { order: Number(order) }), ...(kind === "practice" && { access: { mode: "default", ...(password && { password }) } }), ...(problems && { section: "problems" }) }),
       });
       const result = await response.json().catch(() => ({})) as { error?: string; path?: string };
       if (!response.ok || !result.path) { setError(result.error ?? `${kindLabel(kind)}를 만들지 못했습니다.`); return; }

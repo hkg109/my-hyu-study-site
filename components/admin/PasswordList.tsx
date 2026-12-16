@@ -54,7 +54,7 @@ export function PasswordList({ defaultPassword, rows }: { defaultPassword: Saved
     <div className="table-scroll"><table className="password-table">
       <thead><tr><th>종류</th><th>과목</th><th>제목</th><th>방식</th><th>비밀번호</th><th /></tr></thead>
       <tbody>{rows.map(row => <tr key={row.path}>
-        <td>{row.kind === "practice" ? "족보" : "강의"}</td>
+        <td>{row.kind === "lectures" ? "강의" : row.path.startsWith("/problems/") ? "문제" : "족보"}</td>
         <td>{row.subject}</td>
         <td><Link href={row.kind === "lectures" ? lockedViewPath(row.path) : row.path}>{row.title}</Link>{!row.published && <em> (비공개)</em>}</td>
         <td>{modeLabel(row)}</td>

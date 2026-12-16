@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import type { AcademicCatalog, ContentDocument, ContentKind, Difficulty } from "@/types/content";
+import { documentViewPath } from "@/lib/access-paths";
 
 // Reads lecture notes and exams from Supabase (CONTENT_SOURCE=db).
 // Uses the secret key on the server only: exam bodies are closed to every client role, and pages
@@ -48,7 +49,7 @@ export async function dbCatalog(): Promise<AcademicCatalog> {
   };
 }
 
-type Meta = { duration?: unknown; difficulty?: unknown; tags?: unknown; objectives?: unknown };
+type Meta = { duration?: unknown; difficulty?: unknown; tags?: unknown; objectives?: unknown; section?: unknown };
 const strings = (value: unknown) => Array.isArray(value) ? value.filter((x): x is string => typeof x === "string") : undefined;
 
 /** Published documents of one kind, without bodies, in catalog order (same order as the file reader). */
@@ -76,7 +77,7 @@ export async function dbDocuments(kind: ContentKind, catalog: AcademicCatalog): 
       // Only the fact that a lecture is locked leaves the server, never its key.
       ...(kind === "lectures" && row.access_key && { locked: true }),
       gradeId: row.grade_id, gradeName: at.names[0], semesterId: row.semester_id, semesterName: at.names[1], subjectId: row.subject_id, subjectName: at.names[2],
-      slug, path: `/${kind}/${slug.join("/")}`, kind, format: row.format === "mdx" ? "mdx" : "md",
+      slug, path: documentViewPath(kind, slug, meta.section), kind, format: row.format === "mdx" ? "mdx" : "md",
       rank: [...at.rank, row.sort],
     };
     return [document];

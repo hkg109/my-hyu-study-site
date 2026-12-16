@@ -2,7 +2,7 @@
 export const RECENT_KEY = "hyu-hjs-study-recent";
 export const RECENT_LIMIT = 8;
 
-const DOCUMENT_PATH = /^\/(?:lectures|practice)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){4}$/;
+const DOCUMENT_PATH = /^\/(?:lectures|practice|problems)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){4}$/;
 
 export function parseRecent(raw: string | null): string[] {
   if (!raw) return [];
