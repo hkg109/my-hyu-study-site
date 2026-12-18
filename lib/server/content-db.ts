@@ -20,8 +20,9 @@ function client() {
   if (!url || !key) throw new Error("CONTENT_SOURCE=db needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY.");
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
-    // Admin saves refresh at once via the tag; the 60s limit catches DB changes made outside the site, which a redeploy doesn't clear.
-    global: { fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60, tags: [CONTENT_TAG] } }) },
+    // Admin saves refresh at once via the tag. DB changes made outside the site show up within a day: a short
+    // limit re-rendered every visited page each minute and used up the Hobby plan's Active CPU.
+    global: { fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 86400, tags: [CONTENT_TAG] } }) },
   });
 }
 
