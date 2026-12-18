@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { practicePasswordEnvName } from "@/lib/access-keys";
 import { practiceAccessReference } from "@/lib/academic-practice";
-import { ADMIN_COOKIE_MAX_AGE, ADMIN_COOKIE_NAME, adminRequestError, adminToken, hasAdminSession, hasPracticeAccess, isPasswordMatch, lockedViewPath, openSecret, practiceCookieName, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, sealSecret, type AdminCredential, type PracticeCredential } from "@/lib/access";
+import { ADMIN_COOKIE_MAX_AGE, ADMIN_COOKIE_NAME, adminRequestError, adminToken, hasAdminSession, isPasswordMatch, lockedViewPath, openSecret, practiceToken, readAdminPassword, readAuthSecret, readPracticePassword, sealSecret, type AdminCredential, type PracticeCredential } from "@/lib/access";
 import type { ContentKind } from "@/types/content";
 import { contentFromDb } from "@/lib/content-source";
 
@@ -92,10 +92,6 @@ export async function isPracticePassword(lock: Extract<PracticeLock, { ok: true 
   return isPasswordMatch(input, lock.credential.password);
 }
 
-export async function hasPracticeCookie(credential: PracticeCredential) {
-  return hasPracticeAccess(credential, (await cookies()).get(practiceCookieName(credential.examPath))?.value);
-}
-
 export const practiceCookieValue = (credential: PracticeCredential) => practiceToken(credential);
 
 // ---------------------------------------------------------------------
@@ -132,8 +128,13 @@ export const adminCookieValue = (credential: AdminCredential) => adminToken(cred
 
 /** True for a signed-in admin (local dev server, or a deployment with admin mode configured). */
 export async function isAdminViewer() {
+  return isAdminCookie((await cookies()).get(ADMIN_COOKIE_NAME)?.value);
+}
+
+/** The same check for a cookie value the caller already has (the proxy reads it from the request). */
+export function isAdminCookie(value: string | undefined) {
   const credential = adminCredential();
-  return Boolean(credential && hasAdminSession(credential, (await cookies()).get(ADMIN_COOKIE_NAME)?.value));
+  return Boolean(credential && hasAdminSession(credential, value));
 }
 
 /** Checks for an admin API request; signedIn is passed for sign-in itself, which can't require a session yet. */
