@@ -79,18 +79,6 @@
       "order": 4,
       "semesters": [
         {
-          "id": "semester-mukhoay4",
-          "name": "성수중1-방준희",
-          "order": 1,
-          "subjects": [
-            {
-              "id": "subject-mukhs13h",
-              "name": "1-2 과학",
-              "order": 1
-            }
-          ]
-        },
-        {
           "id": "semester-mvqkxuc0",
           "name": "웹개발",
           "order": 2,
