@@ -23,7 +23,7 @@ export function AcademicCurriculum({ catalog, lectures, showDescriptions = true,
       {semesters.map(({ semester, subjects }) => <div className="semester-section" key={semester.id}>
         <div className="semester-heading"><h3>{semester.name}</h3><span className="meta">{subjects.length}개 과목</span></div>
         {subjects.map(({ subject, items }) => <section className="subject-section" key={subject.id} id={`${grade.id}-${semester.id}-${subject.id}`}>
-          <div className="section-heading"><h2><Link prefetch={false} href={`${subjectPath(grade.id, semester.id, subject.id)}${anchor}`} className="subject-heading-link">{subject.name}<ArrowRight size={15} aria-hidden="true" /></Link></h2><span className="meta">{items.length}개의 {itemLabel}</span></div>
+          <div className="section-heading"><h2><Link prefetch={false} href={`${subjectPath(grade.id, semester.id, subject.id)}${anchor}`} className="subject-heading-link">{subject.name}<ArrowRight aria-hidden="true" /></Link></h2><span className="meta">{items.length}개의 {itemLabel}</span></div>
           <div className="card-grid">{items.map(lecture => <LectureCard key={lecture.path} lecture={lecture} showDescription={showDescriptions} />)}</div>
         </section>)}
       </div>)}

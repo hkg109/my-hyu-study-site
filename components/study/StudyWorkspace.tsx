@@ -1,12 +1,24 @@
 "use client";
 
 import { Bookmark, BookOpenText, Highlighter, MessageSquareText, Trash2, X } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFeedback } from "@/components/ui/Feedback";
+import { Field } from "@/components/ui/Field";
+import { RollingNumber } from "@/components/ui/RollingNumber";
+import { useDragDismiss } from "@/components/ui/useDragDismiss";
+import { useFlip } from "@/components/ui/useFlip";
+import { fadeOut, scrollBehavior } from "@/lib/motion";
 import { gradeShortAnswer, type ShortAnswerKey } from "@/lib/short-answer";
 import { listStudyRecords, removeStudyRecord, saveStudyRecord, type QuizResult, type StudyColor, type StudyRecord } from "@/lib/study-store";
 
 type SelectionInfo = { blockId: string; text: string; startOffset: number; endOffset: number; x: number; y: number };
 const colors: StudyColor[] = ["yellow", "blue", "red", "green", "purple"];
+const colorNames: Record<StudyColor, string> = { yellow: "노란", blue: "파란", red: "빨간", green: "초록", purple: "보라" };
+const anchorOf = (blockId: string) => { const id = CSS.escape(blockId); return `[data-block-id="${id}"], [data-quiz-id="${id}"], [data-card-id="${id}"]`; };
+
+const recordLabel = (record: StudyRecord) => record.type === "highlight" ? `${colorNames[record.color ?? "yellow"]} 형광펜` : record.type === "memo" ? "메모" : record.type === "bookmark" ? "북마크"
+  : `${record.type === "flashcard" ? "카드" : "문제"} ${record.quizResult === "correct" ? "맞음" : record.quizResult === "unsure" ? "헷갈림" : "틀림"}`;
 
 function quizElements(root: HTMLElement, quizId: string) {
   const escaped = CSS.escape(quizId);
@@ -119,8 +131,16 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
   const [selection, setSelection] = useState<SelectionInfo>();
   const [memoSelection, setMemoSelection] = useState<SelectionInfo>();
   const [memoText, setMemoText] = useState("");
+  const [memoError, setMemoError] = useState("");
+  const [memoOpen, setMemoOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [activeBlockId, setActiveBlockId] = useState("");
+  const { toast } = useFeedback();
+  const listRef = useRef<HTMLDivElement>(null);
+  const jumpTo = useRef<StudyRecord>(undefined);
+  const lastRemoved = useRef<StudyRecord>(undefined);
+  const panelDrag = useDragDismiss("right", () => setPanelOpen(false));
+  useFlip(listRef);
 
   const reload = useCallback(async () => setRecords(await listStudyRecords(documentPath)), [documentPath]);
   useEffect(() => {
@@ -138,7 +158,7 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     if (document.getElementById(id)) return;
     const style = document.createElement("style");
     style.id = id;
-    style.textContent = "::highlight(hjs-yellow){background:#fde04799}::highlight(hjs-blue){background:#60a5fa70}::highlight(hjs-red){background:#f8717170}::highlight(hjs-green){background:#4ade8070}::highlight(hjs-purple){background:#c084fc70}";
+    style.textContent = "::highlight(hjs-yellow){background:#efdc8c99}::highlight(hjs-blue){background:#a3bfe099}::highlight(hjs-red){background:#e3a39d99}::highlight(hjs-green){background:#a5cfae99}::highlight(hjs-purple){background:#cbb5e299}";
     document.head.appendChild(style);
   }, []);
 
@@ -193,7 +213,7 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
 
   useEffect(() => {
     const blockId = new URLSearchParams(window.location.search).get("studyBlock");
-    if (blockId) setTimeout(() => rootRef.current?.querySelector(`[data-block-id="${CSS.escape(blockId)}"], [data-quiz-id="${CSS.escape(blockId)}"], [data-card-id="${CSS.escape(blockId)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    if (blockId) setTimeout(() => rootRef.current?.querySelector(anchorOf(blockId))?.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 120);
   }, []);
 
   const captureSelection = () => {
@@ -211,55 +231,60 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     setActiveBlockId(block.dataset.blockId!);
   };
 
+  // The page changes first and the browser database follows; a failed save puts the old records back.
+  const save = async (record: StudyRecord) => {
+    // Same order as the database, so the list doesn't shuffle when it reloads.
+    setRecords(current => [...current.filter(item => item.id !== record.id), record].sort((a, b) => a.id < b.id ? -1 : 1));
+    try { await saveStudyRecord(record); await reload(); return true; }
+    catch { setRecords(records); toast({ message: "학습 기록을 저장하지 못했습니다.", tone: "error" }); return false; }
+  };
+  const saveNew = async (record: Omit<StudyRecord, "id" | "documentPath" | "createdAt" | "updatedAt">) => {
+    const now = new Date().toISOString();
+    return save({ ...record, id: crypto.randomUUID(), documentPath, createdAt: now, updatedAt: now });
+  };
+
   const addHighlight = async (color: StudyColor) => {
     if (!selection?.text) return;
-    const now = new Date().toISOString();
-    await saveStudyRecord({ id: crypto.randomUUID(), documentPath, blockId: selection.blockId, type: "highlight", selectedText: selection.text, startOffset: selection.startOffset, endOffset: selection.endOffset, color, createdAt: now, updatedAt: now });
-    window.getSelection()?.removeAllRanges(); setSelection(undefined); await reload(); setPanelOpen(true);
+    window.getSelection()?.removeAllRanges(); setSelection(undefined);
+    await saveNew({ blockId: selection.blockId, type: "highlight", selectedText: selection.text, startOffset: selection.startOffset, endOffset: selection.endOffset, color });
   };
 
   const openMemoDialog = () => {
     if (!selection?.text) return;
     setMemoSelection(selection);
-    setMemoText("");
+    setMemoText(""); setMemoError(""); setMemoOpen(true);
     setSelection(undefined);
     window.getSelection()?.removeAllRanges();
   };
 
-  const closeMemoDialog = () => { setMemoSelection(undefined); setMemoText(""); };
-
   const saveMemo = async () => {
     const memo = memoText.trim();
-    if (!memoSelection || !memo) return;
-    const now = new Date().toISOString();
-    await saveStudyRecord({ id: crypto.randomUUID(), documentPath, blockId: memoSelection.blockId, type: "memo", selectedText: memoSelection.text, startOffset: memoSelection.startOffset, endOffset: memoSelection.endOffset, memo, createdAt: now, updatedAt: now });
-    closeMemoDialog();
-    await reload();
-    setPanelOpen(true);
+    if (!memo) { setMemoError("메모 내용을 입력해 주세요."); return; }
+    if (!memoSelection) return;
+    setMemoOpen(false);
+    if (await saveNew({ blockId: memoSelection.blockId, type: "memo", selectedText: memoSelection.text, startOffset: memoSelection.startOffset, endOffset: memoSelection.endOffset, memo })) toast({ message: "메모를 저장했습니다.", action: { label: "기록 보기", run: () => setPanelOpen(true) } });
+    else setMemoOpen(true);
   };
 
   const addBookmark = async () => {
-    if (!activeBlockId || records.some(record => record.type === "bookmark" && record.blockId === activeBlockId)) return;
+    if (!activeBlockId) return;
+    if (records.some(record => record.type === "bookmark" && record.blockId === activeBlockId)) { toast({ message: "이미 북마크한 문단입니다." }); return; }
     const block = rootRef.current?.querySelector(`[data-block-id="${CSS.escape(activeBlockId)}"]`);
-    const now = new Date().toISOString();
-    await saveStudyRecord({ id: crypto.randomUUID(), documentPath, blockId: activeBlockId, type: "bookmark", selectedText: block?.textContent?.trim().slice(0, 120), createdAt: now, updatedAt: now });
-    await reload(); setPanelOpen(true);
+    if (await saveNew({ blockId: activeBlockId, type: "bookmark", selectedText: block?.textContent?.trim().slice(0, 120) })) toast({ message: "문단을 북마크했습니다.", action: { label: "기록 보기", run: () => setPanelOpen(true) } });
   };
 
   const setQuizResult = async (quizId: string, result: QuizResult, quizChoice?: string) => {
     const id = `quiz:${documentPath}:${quizId}`;
     const previous = records.find(record => record.id === id);
     const now = new Date().toISOString();
-    await saveStudyRecord({ id, documentPath, blockId: quizId, type: "quiz", quizResult: result, ...(quizChoice || previous?.quizChoice ? { quizChoice: quizChoice ?? previous?.quizChoice } : {}), createdAt: previous?.createdAt ?? now, updatedAt: now });
-    await reload();
+    await save({ id, documentPath, blockId: quizId, type: "quiz", quizResult: result, ...(quizChoice || previous?.quizChoice ? { quizChoice: quizChoice ?? previous?.quizChoice } : {}), createdAt: previous?.createdAt ?? now, updatedAt: now });
   };
 
   const setCardResult = async (cardId: string, result: QuizResult) => {
     const id = `flashcard:${documentPath}:${cardId}`;
     const previous = records.find(record => record.id === id);
     const now = new Date().toISOString();
-    await saveStudyRecord({ id, documentPath, blockId: cardId, type: "flashcard", quizResult: result, createdAt: previous?.createdAt ?? now, updatedAt: now });
-    await reload();
+    await save({ id, documentPath, blockId: cardId, type: "flashcard", quizResult: result, createdAt: previous?.createdAt ?? now, updatedAt: now });
   };
 
   const handleClick = (event: React.MouseEvent) => {
@@ -307,23 +332,70 @@ export function StudyWorkspace({ documentPath, children }: { documentPath: strin
     if (empty) empty.focus(); else elements?.confirm?.click();
   };
 
-  const remove = async (id: string) => { await removeStudyRecord(id); await reload(); };
-  const jump = (record: StudyRecord) => rootRef.current?.querySelector(`[data-block-id="${CSS.escape(record.blockId)}"], [data-quiz-id="${CSS.escape(record.blockId)}"], [data-card-id="${CSS.escape(record.blockId)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  const remove = async (record: StudyRecord) => {
+    await fadeOut(listRef.current?.querySelector(`[data-flip="${CSS.escape(record.id)}"]`));
+    setRecords(current => current.filter(item => item.id !== record.id));
+    const changed = () => { if (record.type === "bookmark") window.dispatchEvent(new Event("hjs-bookmark-change")); };
+    try { await removeStudyRecord(record.id); }
+    catch { setRecords(records); toast({ message: "학습 기록을 삭제하지 못했습니다.", tone: "error" }); return; }
+    changed();
+    lastRemoved.current = record;
+    toast({ message: `${recordLabel(record)} 기록을 삭제했습니다.`, action: { label: "되돌리기", run: () => undoRemove(record) } });
+  };
+  // Records are listed by id, so an undone one lands back where it was.
+  const undoRemove = (record: StudyRecord) => {
+    lastRemoved.current = undefined;
+    void save(record).then(() => { if (record.type === "bookmark") window.dispatchEvent(new Event("hjs-bookmark-change")); });
+  };
+  // Scrolls once the panel has closed and released the page.
+  const jump = (event: Event) => {
+    const record = jumpTo.current;
+    jumpTo.current = undefined;
+    if (!record) return;
+    event.preventDefault();
+    setTimeout(() => rootRef.current?.querySelector(anchorOf(record.blockId))?.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 0);
+  };
 
-  return <div ref={rootRef} className="study-workspace" onMouseUp={captureSelection} onTouchEnd={() => setTimeout(captureSelection, 0)} onClick={handleClick} onInput={handleInput} onKeyDown={handleKeyDown}>
-    <div data-study-content>{children}</div>
-    <div className="study-floating-actions"><button type="button" onClick={() => setPanelOpen(true)}><BookOpenText size={16} />학습 도구{records.length > 0 && <span>{records.length}</span>}</button><button type="button" disabled={!activeBlockId} onClick={addBookmark} title="마지막으로 선택한 문단 북마크"><Bookmark size={16} />북마크</button></div>
-    {selection && <div className="selection-toolbar" style={{ left: selection.x, top: selection.y }} role="toolbar" aria-label="선택 영역 학습 도구">{colors.map(color => <button key={color} className={`selection-color ${color}`} aria-label={`${color} 형광펜`} onClick={() => void addHighlight(color)} />)}<button aria-label="메모 추가" onClick={openMemoDialog}><MessageSquareText size={15} /></button><button aria-label="선택 메뉴 닫기" onClick={() => setSelection(undefined)}><X size={15} /></button></div>}
-    {memoSelection && <><button type="button" className="memo-dialog-overlay" onClick={closeMemoDialog} aria-label="메모 작성 취소" /><section className="memo-dialog" role="dialog" aria-modal="true" aria-labelledby="memo-dialog-title" aria-describedby="memo-dialog-description" onKeyDown={event => { if (event.key === "Escape") closeMemoDialog(); if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void saveMemo(); } }}>
-      <header><div className="memo-dialog-icon"><MessageSquareText size={18} /></div><div><h2 id="memo-dialog-title">메모 남기기</h2></div><button type="button" onClick={closeMemoDialog} aria-label="메모 작성 창 닫기"><X size={18} /></button></header>
-      <p id="memo-dialog-description">선택한 문장에 생각, 질문 또는 암기할 내용을 기록하세요.</p>
-      <blockquote>{memoSelection.text}</blockquote>
-      <label htmlFor="study-memo">메모 내용</label>
-      <textarea id="study-memo" autoFocus maxLength={500} value={memoText} onChange={event => setMemoText(event.target.value)} placeholder="예: 시험 전에 상태 변화 방향을 다시 확인하기" />
-      <div className="memo-dialog-footer"><span>{memoText.length} / 500 · Ctrl(⌘) + Enter로 저장</span><div><button type="button" className="memo-cancel" onClick={closeMemoDialog}>취소</button><button type="button" className="memo-save" disabled={!memoText.trim()} onClick={() => void saveMemo()}>메모 저장</button></div></div>
-    </section></>}
-    <aside className={`study-panel${panelOpen ? " open" : ""}`} aria-hidden={!panelOpen}><header><div><strong>학습 도구</strong><span>이 브라우저에 자동 저장됩니다.</span></div><button onClick={() => setPanelOpen(false)} aria-label="학습 패널 닫기"><X size={18} /></button></header><div className="study-panel-content">
-      {records.length === 0 ? <p className="study-empty"><Highlighter size={20} />문장을 드래그해 형광펜이나 메모를 남기고, 문단을 선택해 북마크하세요.</p> : records.map(record => <article key={record.id} className={`study-record ${record.type}`}><button className="study-record-main" onClick={() => jump(record)}><span>{record.type === "highlight" ? `${record.color} 형광펜` : record.type === "memo" ? "메모" : record.type === "bookmark" ? "북마크" : `${record.type === "flashcard" ? "카드" : "문제"}: ${record.quizResult === "correct" ? "맞음" : record.quizResult === "unsure" ? "헷갈림" : "틀림"}`}</span>{record.selectedText && <q>{record.selectedText}</q>}{record.memo && <p>{record.memo}</p>}</button><button className="study-record-delete" onClick={() => void remove(record.id)} aria-label="학습 기록 삭제"><Trash2 size={14} /></button></article>)}
-    </div></aside><button className={`study-panel-overlay${panelOpen ? " open" : ""}`} onClick={() => setPanelOpen(false)} aria-label="학습 패널 닫기" />
-  </div>;
+  return <>
+    <div ref={rootRef} className="study-workspace" onMouseUp={captureSelection} onTouchEnd={() => setTimeout(captureSelection, 0)} onClick={handleClick} onInput={handleInput} onKeyDown={handleKeyDown}>
+      <div data-study-content>{children}</div>
+    </div>
+    <div className="study-floating-actions">
+      <button type="button" className="icon-button" disabled={!activeBlockId} onClick={() => void addBookmark()} aria-label="마지막으로 누른 문단 북마크" data-tooltip="마지막으로 누른 문단 북마크"><Bookmark /></button>
+      <button type="button" className="expand-button" aria-label={`학습 도구, 기록 ${records.length}개`} onClick={() => setPanelOpen(true)}><BookOpenText /><span>학습 도구</span>{records.length > 0 && <b><RollingNumber value={records.length} /></b>}</button>
+    </div>
+    {selection && <div className="selection-toolbar" style={{ "--x": `${selection.x}px`, "--y": `${selection.y}px` } as React.CSSProperties} role="toolbar" aria-label="선택 영역 학습 도구">
+      <div>{colors.map(color => <button type="button" key={color} className={`selection-color ${color}`} aria-label={`${colorNames[color]} 형광펜`} data-tooltip={`${colorNames[color]} 형광펜`} onClick={() => void addHighlight(color)} />)}</div>
+      <div><button type="button" aria-label="메모 추가" data-tooltip="메모 추가" onClick={openMemoDialog}><MessageSquareText /></button><button type="button" aria-label="선택 메뉴 닫기" data-tooltip="닫기" onClick={() => setSelection(undefined)}><X /></button></div>
+    </div>}
+
+    <Dialog.Root open={memoOpen} onOpenChange={setMemoOpen}><Dialog.Portal>
+      <Dialog.Overlay className="dialog-overlay" />
+      <Dialog.Content className="admin-dialog memo-dialog" onKeyDown={event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void saveMemo(); } }}>
+        <Dialog.Title>메모 남기기</Dialog.Title>
+        <Dialog.Description>선택한 문장에 생각, 질문 또는 암기할 내용을 기록하세요.</Dialog.Description>
+        <blockquote>{memoSelection?.text}</blockquote>
+        <form className="form" noValidate onSubmit={event => { event.preventDefault(); void saveMemo(); }}>
+          <Field label="메모 내용" error={memoError} help={`${memoText.length} / 500자 · Ctrl(⌘) + Enter로도 저장합니다.`}>{control => <textarea {...control} autoFocus maxLength={500} value={memoText} onChange={event => { setMemoText(event.target.value); setMemoError(""); }} placeholder="예: 시험 전에 상태 변화 방향을 다시 확인하기" />}</Field>
+          <button type="submit" className="button primary">메모 저장</button>
+        </form>
+        <Dialog.Close asChild><button type="button" className="icon-button admin-dialog-close" aria-label="메모 작성 창 닫기" data-tooltip="닫기"><X /></button></Dialog.Close>
+      </Dialog.Content>
+    </Dialog.Portal></Dialog.Root>
+
+    <Dialog.Root open={panelOpen} onOpenChange={setPanelOpen}><Dialog.Portal>
+      <Dialog.Overlay className="dialog-overlay" />
+      <Dialog.Content className="study-panel" onCloseAutoFocus={jump}
+        onInteractOutside={event => { if ((event.target as Element).closest(".toasts")) event.preventDefault(); }}
+        onKeyDown={event => { if (event.key === "z" && (event.ctrlKey || event.metaKey) && lastRemoved.current) { event.preventDefault(); undoRemove(lastRemoved.current); } }}>
+        <header {...panelDrag}><div><Dialog.Title>학습 도구</Dialog.Title><Dialog.Description>이 브라우저에 자동 저장됩니다. 지운 기록은 Ctrl(⌘) + Z로 되돌립니다.</Dialog.Description></div><Dialog.Close asChild><button type="button" className="icon-button" aria-label="학습 패널 닫기" data-tooltip="닫기"><X /></button></Dialog.Close></header>
+        <div className="study-panel-content" ref={listRef}>
+          {records.length === 0 ? <p className="study-empty"><Highlighter />문장을 드래그해 형광펜이나 메모를 남기고, 문단을 선택해 북마크하세요.</p> : records.map(record => <article key={record.id} data-flip={record.id} className={`study-record ${record.type}`}>
+            <button type="button" className="study-record-main" onClick={() => { jumpTo.current = record; setPanelOpen(false); }}><span>{recordLabel(record)}</span>{record.selectedText && <q>{record.selectedText}</q>}{record.memo && <p>{record.memo}</p>}</button>
+            <button type="button" className="icon-button study-record-delete" onClick={() => void remove(record)} aria-label={`${recordLabel(record)} 기록 삭제`} data-tooltip="기록 삭제"><Trash2 /></button>
+          </article>)}
+        </div>
+      </Dialog.Content>
+    </Dialog.Portal></Dialog.Root>
+  </>;
 }

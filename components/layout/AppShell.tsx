@@ -3,6 +3,7 @@
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
+import { PageTransition } from "./PageTransition";
 
 const SIDEBAR_KEY = "hyu-hjs-sidebar-collapsed";
 const WIDTH_KEY = "hyu-hjs-sidebar-width";
@@ -62,13 +63,13 @@ export function AppShell({ sidebar, children }: { sidebar: React.ReactNode; chil
   return <div ref={shell} className={`app-shell${collapsed ? " sidebar-collapsed" : ""}${dragWidth !== undefined ? " sidebar-resizing" : ""}${isAdmin ? " admin-shell" : ""}`} style={custom ? { gridTemplateColumns: `${width}px minmax(0,1fr)`, "--sidebar-width": `${width}px` } as React.CSSProperties : undefined}>
     <aside ref={aside} className="desktop-sidebar">{sidebar}</aside>
     {/* The rail spans the page height so the sticky button stays below the header while scrolling. */}
-    <div className="sidebar-toggle-rail" style={custom ? { left: width - 30 } : undefined}>
-      <button type="button" className="sidebar-toggle" onClick={toggle} aria-label={collapsed ? "왼쪽 학습 메뉴 펼치기" : "왼쪽 학습 메뉴 접기"} aria-expanded={!collapsed}>
-        {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+    <div className="sidebar-toggle-rail" style={custom ? { left: width - 48 } : undefined}>
+      <button type="button" className="sidebar-toggle" onClick={toggle} aria-label={collapsed ? "왼쪽 학습 메뉴 펼치기" : "왼쪽 학습 메뉴 접기"} aria-expanded={!collapsed} data-tooltip={collapsed ? "메뉴 펼치기" : "메뉴 접기"}>
+        {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
       </button>
       {!collapsed && <div className="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="학습 메뉴 너비 조절 (더블클릭하면 원래대로)" aria-valuemin={MIN_WIDTH} aria-valuemax={MAX_WIDTH} aria-valuenow={width || undefined} tabIndex={0}
         onPointerDown={startDrag} onPointerMove={drag} onPointerUp={endDrag} onPointerCancel={endDrag} onKeyDown={nudge} onDoubleClick={() => save(WIDTH_KEY, undefined)} />}
     </div>
-    <main id="main-content" tabIndex={-1}>{children}</main>
+    <main id="main-content" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
   </div>;
 }

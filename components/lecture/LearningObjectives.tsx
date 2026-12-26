@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { RollingNumber } from "@/components/ui/RollingNumber";
 
 export function LearningObjectives({ objectives, documentPath }: { objectives?: string[]; documentPath: string }) {
   const [checked, setChecked] = useState<string[]>([]);
@@ -19,5 +20,5 @@ export function LearningObjectives({ objectives, documentPath }: { objectives?: 
     setChecked(next);
     try { localStorage.setItem(`hjs-objectives:${documentPath}`, JSON.stringify(next)); } catch { /* The current page keeps the selection when storage is unavailable. */ }
   };
-  return <section className="objectives" aria-label="학습 목표"><h2>이번 강의에서 배울 것 <span>{objectives.filter(objective => checked.includes(objective)).length} / {objectives.length}</span></h2><ul>{objectives.map(objective => <li key={objective}><label><input type="checkbox" checked={checked.includes(objective)} onChange={() => toggle(objective)} />{objective}</label></li>)}</ul></section>;
+  return <section className="objectives" aria-label="학습 목표"><h2>이번 강의에서 배울 것 <span><RollingNumber value={objectives.filter(objective => checked.includes(objective)).length} /> / {objectives.length}</span></h2><ul>{objectives.map(objective => <li key={objective}><label><input type="checkbox" checked={checked.includes(objective)} onChange={() => toggle(objective)} />{objective}</label></li>)}</ul></section>;
 }

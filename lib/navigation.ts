@@ -11,3 +11,15 @@ export const PRIMARY_NAV: PrimaryNavItem[] = [
 
 export const isNavActive = (pathname: string, item: PrimaryNavItem) =>
   item.matches.some(prefix => pathname === prefix || pathname.startsWith(`${prefix}/`));
+
+const sectionIndex = (section: string) => PRIMARY_NAV.findIndex(item => item.matches.includes(`/${section === "locked" ? "lectures" : section}`));
+
+/** Which way a page change goes: into a page, to the next document or to a menu further right is "forward"; the opposite is "back". */
+export function navDirection(from: string, to: string): "forward" | "back" {
+  const parts = (path: string) => path.split("/").filter(Boolean);
+  // The unlock page stands in front of a document, so it counts as deep as one.
+  const depth = (path: string) => path === "/unlock" ? 5 : parts(path).length;
+  if (depth(from) !== depth(to)) return depth(to) > depth(from) ? "forward" : "back";
+  const sections = sectionIndex(parts(to)[0] ?? "") - sectionIndex(parts(from)[0] ?? "");
+  return (sections || to.localeCompare(from, undefined, { numeric: true })) >= 0 ? "forward" : "back";
+}

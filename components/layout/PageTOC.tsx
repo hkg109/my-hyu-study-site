@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Heading } from "@/types/content";
+import { ArrowUp } from "lucide-react";
+import { RollingNumber } from "@/components/ui/RollingNumber";
+import { TabUnderline } from "@/components/ui/TabUnderline";
 import { outlineHeadings, useActiveHeading, useDocumentHeadings } from "./useDocumentHeadings";
 
 export function PageTOC({ headings, documentPath, format = "mdx" }: { headings: Heading[]; documentPath?: string; format?: "md" | "mdx" }) {
@@ -47,5 +50,5 @@ export function PageTOC({ headings, documentPath, format = "mdx" }: { headings: 
     if (top < container.scrollTop + 42) container.scrollTo({ top: Math.max(0, top - 42) });
     else if (bottom > container.scrollTop + container.clientHeight - 24) container.scrollTo({ top: bottom - container.clientHeight + 24 });
   }, [active]);
-  return <aside ref={tocRef} className="page-toc"><div className="toc-heading"><strong>이 페이지</strong><span>{readPercent}% 읽음</span></div><div className="toc-tabs" role="tablist" aria-label="목차 보기"><button role="tab" aria-selected={tab === "sections"} onClick={() => setTab("sections")}>섹션</button><button role="tab" aria-selected={tab === "questions"} onClick={() => setTab("questions")}>문제 {questions.length}</button></div><nav aria-label="이 페이지의 목차">{visibleHeadings.map(heading => <a key={heading.id} href={`#${heading.id}`} data-heading-id={heading.id} className={`${heading.level >= 3 ? "nested" : ""} level-${heading.level} ${heading.id === active ? "active" : ""}`} aria-current={heading.id === active ? "location" : undefined}>{heading.text}</a>)}{visibleHeadings.length === 0 && <p className="toc-empty">이 문서에는 문제 제목이 없습니다.</p>}</nav><div className="toc-bottom"><a href="#document-start">↑ 맨 위로</a></div></aside>;
+  return <aside ref={tocRef} className="page-toc"><div className="toc-heading"><strong>이 페이지</strong><span><RollingNumber value={readPercent} />% 읽음</span></div><div className="toc-tabs" role="tablist" aria-label="목차 보기"><button role="tab" aria-selected={tab === "sections"} onClick={() => setTab("sections")}>섹션</button><button role="tab" aria-selected={tab === "questions"} onClick={() => setTab("questions")}>문제 {questions.length}</button><TabUnderline active={`${tab}${questions.length}`} /></div><nav aria-label="이 페이지의 목차">{visibleHeadings.map(heading => <a key={heading.id} href={`#${heading.id}`} data-heading-id={heading.id} className={`${heading.level >= 3 ? "nested" : ""} level-${heading.level} ${heading.id === active ? "active" : ""}`} aria-current={heading.id === active ? "location" : undefined}>{heading.text}</a>)}{visibleHeadings.length === 0 && <p className="toc-empty">이 문서에는 문제 제목이 없습니다.</p>}</nav><div className="toc-bottom"><a href="#document-start"><ArrowUp />맨 위로</a></div></aside>;
 }
