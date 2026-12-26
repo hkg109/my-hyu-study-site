@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { SubjectSummary } from "@/lib/subjects";
+import { RollingNumber } from "@/components/ui/RollingNumber";
 import { useProgress } from "./ProgressProvider";
 
 /** Subjects grouped by grade and semester, each with its own completion bar. */
@@ -20,14 +22,14 @@ export function SubjectGrid({ subjects }: { subjects: SubjectSummary[] }) {
     <div className="subject-grid">{group.subjects.map(subject => {
       const total = subject.lectures.length;
       const done = subject.lectures.filter(lecture => progress[lecture.slug.join("/")]).length;
-      return <Link prefetch={false} href={total ? subject.path : `${subject.path}#practice`} key={subject.path} className="subject-card">
-        <span className="subject-card-top"><span>{[total && `강의 ${total}`, subject.exams.length && `족보 ${subject.exams.length}`].filter(Boolean).join(" · ")}</span><ArrowUpRight size={17} aria-hidden="true" /></span>
+      return <ViewTransition name={`subject:${subject.path}`} share="morph" default="none" key={subject.path}><Link prefetch={false} href={total ? subject.path : `${subject.path}#practice`} data-cursor="과목 열기" className="subject-card">
+        <span className="subject-card-top"><span>{[total && `강의 ${total}`, subject.exams.length && `족보 ${subject.exams.length}`].filter(Boolean).join(" · ")}</span><ArrowUpRight aria-hidden="true" /></span>
         <strong>{subject.subjectName}</strong>
         {total > 0 ? <span className="subject-card-progress">
           <span className="progress-track" role="progressbar" aria-label={`${subject.subjectName} 진행률`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><span style={{ width: `${done / total * 100}%` }} /></span>
-          <span className="meta">{ready ? done === total ? "모두 완료" : `${done} / ${total} 완료` : " "}</span>
+          <span className="meta">{ready ? done === total ? "모두 완료" : <><RollingNumber value={done} /> / {total} 완료</> : " "}</span>
         </span> : <span className="subject-card-progress"><span className="meta">족보만 있는 과목</span></span>}
-      </Link>;
+      </Link></ViewTransition>;
     })}</div>
   </section>)}</div>;
 }

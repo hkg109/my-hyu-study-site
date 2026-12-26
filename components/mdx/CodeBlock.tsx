@@ -19,5 +19,5 @@ export function CodeBlock({ children, ...props }: ComponentPropsWithoutRef<"pre"
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setStatus("idle"), 2200);
   }
-  return <div className="code-block"><button onClick={copy} className="copy-button" aria-label="코드 복사">{status === "copied" ? <Check size={13} /> : <Copy size={13} />}{status === "copied" ? "복사 완료" : "Copy"}</button><pre {...props}>{children}</pre><span className="sr-only" role="status">{status === "copied" ? "코드가 복사되었습니다." : ""}</span>{status === "failed" && <div className="code-feedback" role="status">복사할 수 없습니다. 코드를 선택해 직접 복사해 주세요.</div>}</div>;
+  return <div className="code-block"><button onClick={copy} className="copy-button" aria-label="코드 복사">{status === "copied" ? <Check /> : <Copy />}{status === "copied" ? "복사 완료" : "복사"}</button><pre {...props}>{children}</pre><span className="sr-only" role="status">{status === "copied" ? "코드가 복사되었습니다." : ""}</span>{status === "failed" && <div className="code-feedback" role="status">복사할 수 없습니다. 코드를 선택해 직접 복사해 주세요.</div>}</div>;
 }

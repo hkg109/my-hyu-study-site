@@ -3,6 +3,8 @@
 import { FileDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Field } from "@/components/ui/Field";
+import { Popover } from "@/components/ui/Popover";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { buildExamPaper, subjectTitle, type ExamPaperMode } from "@/lib/exam-paper";
 import { printSerif } from "@/lib/print-font";
@@ -113,33 +115,16 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
       .then(() => requestAnimationFrame(() => requestAnimationFrame(() => window.print())));
   };
 
-  return <div className="document-print-controls">
-    {kind === "practice" ? <>
-      <label className="sr-only" htmlFor="practice-print-mode">PDF에 넣을 내용</label>
-      <select id="practice-print-mode" className="document-print-theme" value={mode} onChange={event => setMode(event.target.value as ExamPaperMode)} aria-label="시험지 PDF에 넣을 내용 선택">
-        <option value="both">시험지+정답·해설</option>
-        <option value="questions">시험지만</option>
-        <option value="answers">정답·해설만</option>
-      </select>
-    </> : <>
-      <label className="sr-only" htmlFor={`${kind}-print-theme`}>PDF 테마</label>
-      <select
-        id={`${kind}-print-theme`}
-        className="document-print-theme"
-        value={theme}
-        onChange={event => {
-          choseTheme.current = true;
-          setTheme(event.target.value as PrintTheme);
-        }}
-        aria-label="PDF 테마 선택"
-      >
-        <option value="light">기본 PDF</option>
-        <option value="dark">다크 PDF</option>
-      </select>
-    </>}
-    <button type="button" className="document-print-button" onClick={print} aria-label={kind === "practice" ? "족보를 시험지 양식 PDF로 저장" : "선택한 테마로 강의 노트를 PDF로 저장"}>
-      <FileDown size={15} />
-      PDF로 저장
-    </button>
-  </div>;
+  // The option sits above the one button that uses it, in a popover, so the reading page keeps a single control.
+  return <div className="document-print-controls"><Popover trigger={<><FileDown />PDF</>} triggerClassName="button" className="form">
+    {kind === "practice" ? <Field label="PDF에 넣을 내용">{control => <select {...control} value={mode} onChange={event => setMode(event.target.value as ExamPaperMode)}>
+      <option value="both">시험지+정답·해설</option>
+      <option value="questions">시험지만</option>
+      <option value="answers">정답·해설만</option>
+    </select>}</Field> : <Field label="PDF 테마">{control => <select {...control} value={theme} onChange={event => { choseTheme.current = true; setTheme(event.target.value as PrintTheme); }}>
+      <option value="light">기본 PDF</option>
+      <option value="dark">다크 PDF</option>
+    </select>}</Field>}
+    <button type="button" className="document-print-button" onClick={print}>PDF로 저장</button>
+  </Popover></div>;
 }

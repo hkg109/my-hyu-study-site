@@ -5,6 +5,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 import "./redesign.css";
+import "./ui.css";
 import "./exam-paper.css";
 import { Providers } from "@/components/layout/Providers";
 import { printSerif } from "@/lib/print-font";

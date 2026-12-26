@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/content";
 import { contentFromDb } from "@/lib/content-source";
@@ -22,7 +23,7 @@ export default async function PasswordsPage() {
     .map(row => ({ ...row, subject: place(row.slug)?.label ?? "분류 없음", rank: place(row.slug)?.rank ?? Infinity }))
     .sort((a, b) => a.rank - b.rank || a.kind.localeCompare(b.kind) || a.path.localeCompare(b.path, undefined, { numeric: true }));
   return <div className="index-page password-list-page">
-    <nav className="breadcrumb" aria-label="현재 위치"><Link href="/">홈</Link><span>/</span><span>관리자</span></nav>
+    <nav className="breadcrumb" aria-label="현재 위치"><Link href="/">홈</Link><ChevronRight /><span>관리자</span></nav>
     <h1>비밀번호 목록</h1>
     <p className="access-help">족보와 잠긴 강의의 비밀번호입니다. 관리자에게만 보입니다. 강의는 강의 화면의 ‘비밀번호’에서 잠글 수 있습니다.</p>
     <PasswordList defaultPassword={defaultPassword} rows={list} />
