@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { SubjectSummary } from "@/lib/subjects";
 import { RollingNumber } from "@/components/ui/RollingNumber";
+import { isProblemsPath } from "@/lib/access-paths";
 import { useProgress } from "./ProgressProvider";
 
 /** Subjects grouped by grade and semester, each with its own completion bar. */
@@ -22,8 +23,10 @@ export function SubjectGrid({ subjects }: { subjects: SubjectSummary[] }) {
     <div className="subject-grid">{group.subjects.map(subject => {
       const total = subject.lectures.length;
       const done = subject.lectures.filter(lecture => progress[lecture.slug.join("/")]).length;
+      const problems = subject.exams.filter(exam => isProblemsPath(exam.path)).length;
+      const exams = subject.exams.length - problems;
       return <ViewTransition name={`subject:${subject.path}`} share="morph" default="none" key={subject.path}><Link prefetch={false} href={total ? subject.path : `${subject.path}#practice`} data-cursor="과목 열기" className="subject-card">
-        <span className="subject-card-top"><span>{[total && `강의 ${total}`, subject.exams.length && `족보 ${subject.exams.length}`].filter(Boolean).join(" · ")}</span><ArrowUpRight aria-hidden="true" /></span>
+        <span className="subject-card-top"><span>{[total && `강의 ${total}`, exams > 0 && `족보 ${exams}`, problems > 0 && `문제 ${problems}`].filter(Boolean).join(" · ")}</span><ArrowUpRight aria-hidden="true" /></span>
         <strong>{subject.subjectName}</strong>
         {total > 0 ? <span className="subject-card-progress">
           <span className="progress-track" role="progressbar" aria-label={`${subject.subjectName} 진행률`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><span style={{ width: `${done / total * 100}%` }} /></span>

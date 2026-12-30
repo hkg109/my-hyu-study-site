@@ -11,7 +11,7 @@ import { useFeedback } from "@/components/ui/Feedback";
 import { Popover } from "@/components/ui/Popover";
 import { forgetNoteDraft, NOTE_TITLE_EVENT, saveNoteTitle } from "@/lib/note-draft";
 import { CreateDocumentDialog, type CreateTarget } from "@/components/admin/CreateDocumentDialog";
-import { subjectPath } from "@/lib/subjects";
+import { SUBJECT_PARAM, subjectPath } from "@/lib/subjects";
 import { isProblemsPath } from "@/lib/access-paths";
 
 type Level = "grade" | "semester" | "subject";
@@ -159,7 +159,7 @@ export function Sidebar({ lectures, exams, catalog, onNavigate }: { lectures: Na
           const onSubjectHome = pathname === subjectHome;
           return <details open={onSubjectHome || subjectDocuments.some(document => document.path === pathname)} className="catalog-subject" key={subject.id}><summary>
             {/* The name opens the subject page; the rest of the row folds the list. */}
-            <Link prefetch={false} href={practiceMode ? `${subjectHome}#${problemsMode ? "problems" : "practice"}` : subjectHome} onClick={onNavigate} className={`catalog-subject-link${onSubjectHome ? " active" : ""}`} aria-current={onSubjectHome ? "page" : undefined}>{subject.name}</Link>
+            <Link prefetch={false} href={practiceMode ? `${examHome}?${SUBJECT_PARAM}=${grade.id}/${semester.id}/${subject.id}` : subjectHome} onClick={onNavigate} className={`catalog-subject-link${onSubjectHome ? " active" : ""}`} aria-current={onSubjectHome ? "page" : undefined}>{subject.name}</Link>
             <span className="catalog-actions">{categoryMenu("subject", subject.name, { gradeId: grade.id, semesterId: semester.id, subjectId: subject.id })}<ChevronDown /></span></summary>
             <div>{subjectDocuments.map(document => <div className="side-document-row" key={document.path}><Link prefetch={false} href={document.path} onClick={onNavigate} className={`side-link ${pathname === document.path ? "active" : ""}`} aria-current={pathname === document.path ? "page" : undefined}><span className="side-order">{String(document.order).padStart(2, "0")}</span><span>{editedTitles[document.path] ?? document.title}</span>{!practiceMode && progress[document.slug.join("/")] && <Check aria-label="학습 완료" className="trailing" />}</Link>{isAdmin && <Popover trigger={<MoreHorizontal />} label={`${editedTitles[document.path] ?? document.title} 메뉴`} triggerClassName="icon-button" className="menu" closeOnClick>
               <button type="button" disabled={pending} onClick={() => void renameDocument(document)}><Pencil />이름 바꾸기</button>
