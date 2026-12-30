@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import type { SubjectSummary } from "@/lib/subjects";
 import { ExamCard } from "./ExamCard";
 import { LectureCard } from "./LectureCard";
+import { SubjectPdfButton } from "./SubjectPdfButton";
 import { SubjectProgress } from "./SubjectLectures";
 import { isProblemsPath } from "@/lib/access-paths";
 
@@ -22,7 +23,7 @@ export function SubjectPage({ subject }: { subject: SubjectSummary }) {
     </header></ViewTransition>
 
     {lectures.length > 0 && <section className="subject-block" id="lectures" aria-labelledby="subject-lectures-heading">
-      <div className="subject-block-heading"><h2 id="subject-lectures-heading">강의 노트</h2><span className="meta">{lectures.length}개</span></div>
+      <div className="subject-block-heading"><h2 id="subject-lectures-heading">강의 노트</h2><span className="meta">{lectures.length}개</span><SubjectPdfButton subjectName={subject.subjectName} lectures={lectures} /></div>
       <div className="card-grid">{lectures.map(lecture => <LectureCard key={lecture.path} lecture={lecture} />)}</div>
     </section>}
 

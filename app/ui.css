@@ -551,3 +551,25 @@
 @media print {
   .popover, .toasts, .tooltip, .cursor-label, .study-floating-actions, .selection-toolbar, .study-panel, .tab-underline { display: none !important; }
 }
+
+/* Subject bundle: SubjectPdfButton builds these pages at the end of <body> and prints only them. */
+.subject-print { display: none; }
+@media screen {
+  .subject-block-heading .document-print-controls { width: auto; margin-left: auto; }
+  .subject-pdf-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .subject-pdf-form legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+  .subject-pdf-form fieldset label { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 0; line-height: 1.4; cursor: pointer; }
+  .subject-pdf-form fieldset input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--foreground); }
+  .subject-pdf-form fieldset svg { flex: none; width: 14px; height: 14px; margin-left: auto; color: var(--muted); }
+  .subject-pdf-all { border-bottom: 1px solid var(--border); font-weight: 600; }
+  .subject-pdf-list { max-height: 28vh; overflow-y: auto; }
+}
+@media print {
+  html.printing-subject body > :not(.subject-print) { display: none !important; }
+  html.printing-subject .subject-print { display: block; }
+  .subject-print-toc h1 { margin: 0 0 8mm; padding-bottom: 6mm; border-bottom: .6mm solid var(--foreground); font-size: 24pt; font-weight: 800; letter-spacing: -.045em; }
+  .subject-print-toc ol { margin: 0; padding: 0; list-style: none; }
+  .subject-print-toc li { border-bottom: .25mm solid var(--border); break-inside: avoid; }
+  .subject-print-toc a { display: flex; gap: 5mm; padding: 2.6mm 0; color: var(--foreground); font-size: 11pt; text-decoration: none; }
+  .subject-print-toc i { flex: none; width: 8mm; color: var(--muted); font: 500 9pt/1.9 "JetBrains Mono", monospace; }
+}

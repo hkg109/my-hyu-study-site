@@ -7,7 +7,8 @@ import { Field } from "@/components/ui/Field";
 import { Popover } from "@/components/ui/Popover";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { buildExamPaper, subjectTitle, type ExamPaperMode } from "@/lib/exam-paper";
-import { printSerif } from "@/lib/print-font";
+import { pageFooters } from "@/lib/print-document";
+import { loadPrintFonts } from "@/lib/print-font";
 
 type PrintTheme = "light" | "dark";
 const RUNNING_HEADER_ID = "print-running-header";
@@ -67,16 +68,7 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
     } else {
       // Exams have no theme picker, so one without numbered questions still prints light.
       root.classList.add("printing-document", `print-theme-${kind === "practice" ? "light" : theme}`);
-      // Book-style footers: page number and edge tab on the outer side of each page.
-      const label = JSON.stringify(kind === "practice" ? "문제 풀이" : "강의 정리");
-      // Page margins stay white even in the dark PDF, so the footer is always black on white.
-      const text = (value: string) => JSON.stringify(value.replace(/[\\"]/g, ""));
-      const left = text(`   ${[subjectName, title].filter(Boolean).join("  |  ")}`);
-      const right = text(`${title}  |  HJS STUDY   `);
-      const footer = `color:#111; font:700 8pt "Pretendard",sans-serif; padding:0 4mm;`;
-      const tab = `content:${label}; height:7mm; margin:auto 0 9mm; background:#111; color:#fff; font:600 7.5pt "Pretendard",sans-serif; text-align:center; vertical-align:middle;`;
-      header.textContent = `@page study-document:left { @bottom-left { content:counter(page, decimal-leading-zero) ${left}; ${footer} } @bottom-left-corner { ${tab} border-radius:0 1.5mm 1.5mm 0; } }
-@page study-document:right { @bottom-right { content:${right} counter(page, decimal-leading-zero); ${footer} } @bottom-right-corner { ${tab} border-radius:1.5mm 0 0 1.5mm; } }`;
+      header.textContent = pageFooters("study-document", kind === "practice" ? "문제 풀이" : "강의 정리", title, subjectName);
     }
     if (clean) {
       root.classList.add(NO_WATERMARK_CLASS);
@@ -109,10 +101,7 @@ export function PrintLectureButton({ title, kind = "lecture", subjectName, perio
 
   const print = () => {
     preparePrint();
-    // Wait for the serif body font so the first PDF doesn't fall back to a system font.
-    const family = printSerif.style.fontFamily.split(",")[0];
-    Promise.all([document.fonts.load(`400 10pt ${family}`, "가A"), document.fonts.load(`700 10pt ${family}`, "가A")]).catch(() => undefined)
-      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => window.print())));
+    loadPrintFonts().then(() => requestAnimationFrame(() => requestAnimationFrame(() => window.print())));
   };
 
   // The option sits above the one button that uses it, in a popover, so the reading page keeps a single control.
