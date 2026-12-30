@@ -144,15 +144,6 @@
   .practice-subject > header > div { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .practice-subject header span, .practice-subject header small, .practice-subject header a { font-size: 12px; color: var(--muted); }
   .practice-subject h2 { font-size: 19px; }
-  .practice-table-head, .practice-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 125px 64px 72px 24px; align-items: center; gap: 16px; }
-  .practice-table-head { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
-  .practice-row { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-  .practice-row:hover { background: var(--surface); }
-  .practice-number { font: 12px "JetBrains Mono", monospace; }
-  .practice-row-title strong { color: var(--foreground); font-size: 15px; font-weight: 650; }
-  .practice-row-title p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 0; }
-  .practice-type { width: fit-content; border: 1px solid var(--border-strong); padding: 0 8px; border-radius: 8px; font-size: 11px; white-space: nowrap; }
-  .practice-row-count, .practice-row-time { font-variant-numeric: tabular-nums; }
   .unlock-page { display: block; max-width: 960px; padding-top: 24px; }
   .unlock-page > .breadcrumb { margin-bottom: 24px; }
   .unlock-card { width: 100%; max-width: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--card); text-align: left; box-shadow: none; overflow: hidden; }
@@ -258,7 +249,6 @@
   .search-trigger { width: 34px; padding: 0; background: transparent; justify-content: center; border: 0; }
   .practice-library-tools { flex-direction: column; align-items: stretch; }
   .practice-search { width: 100%; }
-  .practice-table-head, .practice-row { grid-template-columns: 36px minmax(0, 1fr) 100px 42px 52px 18px; gap: 8px; }
   .unlock-preview, .unlock-form-pane { padding: 24px; }
   .editor-toolbar { flex-wrap: wrap; gap: 8px; }
 }
@@ -330,16 +320,6 @@
   .practice-subject header div > span { flex-basis: 100%; font-size: 11px; }
   .practice-subject h2 { font-size: 17px; }
   .practice-subject header > a { font-size: 11px; flex-shrink: 0; align-self: flex-end; }
-  .practice-table-head { display: none; }
-  .practice-row { grid-template-columns: 26px minmax(0, 1fr) 20px; gap: 8px 8px; padding: 16px 0; }
-  .practice-row-title { grid-column: 2; }
-  .practice-row-title strong { font-size: 14px; }
-  .practice-row-title p { font-size: 11px; }
-  .practice-row-lock { grid-column: 3; grid-row: 1; }
-  .practice-row-count { grid-column: 2; grid-row: 2; font-size: 11px; }
-  .practice-row-count::after { content: "문항"; }
-  .practice-row-time { display: none; }
-  .practice-type { grid-column: 2; grid-row: 2; justify-self: end; font-size: 10px; }
   .unlock-page { padding-top: 24px; }
   .unlock-card { display: block; }
   .unlock-preview { border-right: 0; border-bottom: 1px solid var(--border); padding: 24px; }

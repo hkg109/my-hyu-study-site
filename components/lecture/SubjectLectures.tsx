@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ViewTransition } from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { LectureMeta } from "@/types/content";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { RollingNumber } from "@/components/ui/RollingNumber";
@@ -25,16 +24,4 @@ export function SubjectProgress({ lectures }: { lectures: LectureMeta[] }) {
       <ArrowRight />
     </Link></Magnetic>
   </div>;
-}
-
-export function SubjectLectureList({ lectures }: { lectures: LectureMeta[] }) {
-  const { progress } = useProgress();
-  return <ol className="subject-list">{lectures.map(lecture => {
-    const done = progress[key(lecture)];
-    return <li key={lecture.path}><ViewTransition name={`doc:${lecture.path}`} share="morph" default="none"><Link prefetch={false} href={lecture.path} data-cursor={done ? "다시 보기" : "강의 열기"} className={`subject-row${done ? " done" : ""}`}>
-      <span className="subject-row-order">{String(lecture.order).padStart(2, "0")}</span>
-      <span className="subject-row-body"><strong>{lecture.title}</strong>{lecture.description && <span>{lecture.description}</span>}</span>
-      <span className="subject-row-status">{done ? <><Check />완료</> : <ArrowUpRight aria-hidden="true" />}</span>
-    </Link></ViewTransition></li>;
-  })}</ol>;
 }

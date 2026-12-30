@@ -15,6 +15,9 @@ export interface SubjectSummary {
 
 export const subjectPath = (gradeId: string, semesterId: string, subjectId: string) => `/lectures/${gradeId}/${semesterId}/${subjectId}`;
 
+/** /practice and /problems open one subject with this query: ?subject=grade/semester/subject. */
+export const SUBJECT_PARAM = "subject";
+
 const sameSubject = (document: LectureMeta, gradeId: string, semesterId: string, subjectId: string) =>
   document.gradeId === gradeId && document.semesterId === semesterId && document.subjectId === subjectId;
 
