@@ -228,7 +228,7 @@
   .sidebar-content details[open]::details-content { block-size: auto; }
 
   .index-page, .unlock-page, .review-page { width: auto; max-width: 1120px; margin: 0; padding: 24px 24px 0; }
-  .document-grid { grid-template-columns: minmax(0, 720px) 216px; justify-content: start; max-width: none; margin: 0; padding: 24px 24px 0; gap: 24px; }
+  .document-grid { grid-template-columns: minmax(0, 720px); justify-content: center; max-width: none; margin: 0; padding: 24px 24px 0; gap: 24px; }
   .document-main { margin: 0; }
   .page-title { padding: 0 0 24px; }
   .page-title h1, .practice-library-header h1, .review-header h1 { margin: 0 0 8px; font-size: 36px; font-weight: 680; }
@@ -429,6 +429,14 @@
   .editor-input-pane textarea:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
   .editor-pane-label { height: 40px; }
   .editor-status { font-size: 12px; }
+}
+
+/* Lecture in the middle, section list at the right edge. The list stops above the floating study buttons. */
+@media screen and (min-width: 1280px) {
+  .document-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(216px, 1fr); }
+  .document-main { grid-column: 2; }
+  .page-toc { grid-column: 3; justify-self: end; width: 216px; max-height: calc(100dvh - var(--sticky-top) - 120px); }
+  .note-editor-open .document-main { grid-column: 1; }
 }
 
 /* ---------- Narrow screens ---------- */
