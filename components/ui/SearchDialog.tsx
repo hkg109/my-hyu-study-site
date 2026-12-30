@@ -56,7 +56,7 @@ export function SearchDialog({ open, setOpen }: { open: boolean; setOpen: (open:
     };
   }, []);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setOpen(!open); } };
+    const onKey = (event: KeyboardEvent) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setOpen(!open); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, setOpen]);
