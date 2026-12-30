@@ -56,7 +56,7 @@
   <text class="sub" x="479" y="796" text-anchor="middle">네트워킹·통신</text>
   <text class="vendor" x="479" y="821" text-anchor="middle">Microsoft Windows Server</text>
   <text class="vendor" x="479" y="839" text-anchor="middle">Linux · Cisco</text>
-  <text class="vendor" x="479" y="857" text-anchor="middle">AT&T · Verizon</text>
+  <text class="vendor" x="479" y="857" text-anchor="middle">AT&amp;T · Verizon</text>
   <circle class="deep" cx="277" cy="621" r="108"/>
   <text class="small" x="277" y="555" text-anchor="middle">07</text>
   <text class="name" x="277" y="575" text-anchor="middle">Consultants and</text>

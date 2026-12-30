@@ -1,4 +1,4 @@
-import type { ContentDocument, LectureMeta } from "@/types/content";
+import type { LectureMeta } from "@/types/content";
 
 // The first page of a lecture PDF. Hidden on screen; globals.css prints it full-bleed on its own page.
 
@@ -18,7 +18,8 @@ function bitRows(rows: number, length: number) {
   return Array.from({ length: rows }, () => Array.from({ length }, () => (next() > 0.5 ? "1" : "0")).join(" "));
 }
 
-export function PrintCover({ document, lectures }: { document: ContentDocument; lectures: LectureMeta[] }) {
+/** With `bundle`, the cover of a whole subject: `lectures` are the ones in the PDF and none is marked as current. */
+export function PrintCover({ document, lectures, bundle = false }: { document: LectureMeta; lectures: LectureMeta[]; bundle?: boolean }) {
   const index = Math.max(0, lectures.findIndex(item => item.path === document.path));
   // Up to 9 rows of the subject's lecture list, kept around this lecture.
   const start = Math.max(0, Math.min(index - 4, lectures.length - 9));
@@ -41,14 +42,14 @@ export function PrintCover({ document, lectures }: { document: ContentDocument; 
     </div>
     <div className="print-cover-series">LECTURE NOTE SERIES</div>
     <p className="print-cover-title" style={{ fontSize: `${coverTitleSize(subject).toFixed(1)}mm` }}>{subject}</p>
-    <p className="print-cover-subtitle">{two(document.order)} · {document.title}</p>
-    <div className="print-cover-chips"><span className="fill">강의 노트</span>{document.tags?.filter(tag => tag !== subject).slice(0, 2).map(tag => <span key={tag}>#{tag}</span>)}</div>
+    <p className="print-cover-subtitle">{bundle ? "강의 노트 합본" : `${two(document.order)} · ${document.title}`}</p>
+    <div className="print-cover-chips"><span className="fill">강의 노트</span>{!bundle && document.tags?.filter(tag => tag !== subject).slice(0, 2).map(tag => <span key={tag}>#{tag}</span>)}</div>
     <ol className="print-cover-toc">
-      {shown.map(item => <li key={item.path} className={item.path === document.path ? "current" : undefined}><i>{two(item.order)}</i>{item.title}</li>)}
+      {shown.map(item => <li key={item.path} className={!bundle && item.path === document.path ? "current" : undefined}><i>{two(item.order)}</i>{item.title}</li>)}
     </ol>
     <div className="print-cover-foot">
-      <div><strong>강의 {two(document.order)} / {two(lectures.length)}</strong><span className="print-cover-credit">26학번 한지석</span></div>
-      <div className="print-cover-vol">{two(document.order)}<small>VOL.</small></div>
+      <div><strong>{bundle ? `강의 ${lectures.length}개` : `강의 ${two(document.order)} / ${two(lectures.length)}`}</strong><span className="print-cover-credit">26학번 한지석</span></div>
+      <div className="print-cover-vol">{two(bundle ? lectures.length : document.order)}<small>{bundle ? "LECTURES" : "VOL."}</small></div>
     </div>
   </section>;
 }
