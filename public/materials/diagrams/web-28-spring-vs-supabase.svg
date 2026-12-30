@@ -14,7 +14,7 @@
   <line class="flow" x1="442" y1="150" x2="478" y2="150"/><line class="flow" x1="442" y1="190" x2="478" y2="190"/>
   <rect class="node" x="480" y="124" width="120" height="40" rx="8"/><text class="label" x="496" y="150">MySQL</text>
   <rect class="node" x="480" y="174" width="120" height="40" rx="8"/><text class="label" x="496" y="200">Redis</text>
-  <rect class="wrap" x="240" y="114" width="374" height="112" rx="12"/><text class="small" x="250" y="246">EC2 서버에 Docker로 직접 올림</text>
+  <rect class="wrap" x="240" y="114" width="374" height="112" rx="12"/><text class="small" x="250" y="246">리눅스 서버에 Docker로 직접 올림</text>
 
   <text class="sec" x="680" y="104">B · 빌려 쓰기 (이 학습 사이트)</text>
   <rect class="node" x="680" y="124" width="160" height="90" rx="10"/><text class="label" x="700" y="158">Next.js 화면</text><text class="small" x="700" y="184">서버 코드 조금</text>

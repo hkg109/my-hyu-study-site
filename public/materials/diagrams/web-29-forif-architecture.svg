@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 660" role="img" aria-labelledby="web-29-title web-29-desc">
   <title id="web-29-title">FORIF 전체 구조도</title>
-  <desc id="web-29-desc">부원과 운영진의 브라우저가 Vercel에 배포된 web과 admin 화면에 접속하고, 두 화면은 공통 패키지 core와 ui를 함께 쓰며, HTTPS로 EC2의 Docker 컨테이너 안 Spring API 서버를 부른다. API 서버는 MySQL, Redis, 파일 저장소를 쓰고, 바깥으로 Google 로그인과 알림톡 발송 회사를 부른다.</desc>
+  <desc id="web-29-desc">부원과 운영진의 브라우저가 Vercel에 배포된 web과 admin 화면에 접속하고, 두 화면은 공통 패키지 core와 ui를 함께 쓰며, HTTPS로 리눅스 서버의 Docker 컨테이너 안 Spring API 서버를 부른다. API 서버는 MySQL, Redis, 파일 저장소를 쓰고, 바깥으로 Google 로그인과 알림톡 발송 회사를 부른다.</desc>
   <defs><marker id="web-29-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1d1d1a"/></marker></defs>
   <style>.bg{fill:#f7f6f2}.node{fill:#fffefb;stroke:#b9b6ac;stroke-width:1.5}.zone{fill:none;stroke:#929087;stroke-width:1.5;stroke-dasharray:6 5}.core{fill:#1d1d1a}.store{fill:#e4e1d8;stroke:#b9b6ac;stroke-width:1.5}.ext{fill:#fffefb;stroke:#1d1d1a;stroke-width:2;stroke-dasharray:6 4}.flow{stroke:#1d1d1a;stroke-width:2;fill:none;marker-end:url(#web-29-arrow)}.thin{stroke:#929087;stroke-width:1.5;fill:none;stroke-dasharray:4 4}.title{font:700 26px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.zl{font:700 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.label{font:700 17px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}.inv{font:700 18px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#f7f6f2}.invsub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#d8d5cc}.sub{font:500 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#65645e}.mono{font:500 13px 'JetBrains Mono',monospace;fill:#65645e}.step{font:600 14px 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;fill:#1d1d1a}</style>
   <rect class="bg" width="1280" height="660"/>
@@ -22,7 +22,7 @@
   <line class="flow" x1="582" y1="341" x2="678" y2="276"/>
   <text class="step" x="598" y="246">HTTPS</text><text class="mono" x="598" y="266">/api/v1</text>
 
-  <rect class="zone" x="660" y="96" width="300" height="380" rx="14"/><text class="zl" x="676" y="124">AWS EC2 · Docker 컨테이너</text>
+  <rect class="zone" x="660" y="96" width="590" height="380" rx="14"/><text class="zl" x="676" y="124">리눅스 서버 · Docker 컨테이너</text>
   <rect class="core" x="680" y="200" width="260" height="110" rx="12"/><text class="inv" x="700" y="238">Spring API 서버</text><text class="invsub" x="700" y="266">web·application·domain·infra</text><text class="invsub" x="700" y="290">JWT · 권한 · Flyway</text>
 
   <line class="flow" x1="942" y1="220" x2="1018" y2="150"/>
