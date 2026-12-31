@@ -1,0 +1,65 @@
+/* The editor's own colours come from the site's theme. Loaded only on the writing page. */
+.post-editor { width: min(808px, 100%); margin: 0 auto; padding: 0 24px 160px; }
+.post-editor-bar { position: sticky; z-index: 20; top: var(--sticky-top, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 0; background: var(--background); }
+.post-editor-bar > div { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.post-editor-status { color: var(--muted); font-size: 13px; }
+.post-editor-status.error { color: var(--red, #dc2626); }
+.post-editor textarea.post-title-input, .post-editor input.post-tags-input { display: block; width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); resize: none; }
+.post-editor textarea.post-title-input { margin: 32px 0 8px; field-sizing: content; font-size: 34px; font-weight: 750; line-height: 1.3; letter-spacing: -.03em; }
+.post-editor input.post-tags-input { margin-bottom: 24px; color: var(--muted); font-size: 14px; }
+.post-body-editor .milkdown {
+  --crepe-color-background: var(--background); --crepe-color-on-background: var(--foreground); --crepe-color-surface: var(--card, var(--background)); --crepe-color-surface-low: var(--surface);
+  --crepe-color-on-surface: var(--foreground); --crepe-color-on-surface-variant: var(--muted); --crepe-color-outline: var(--muted); --crepe-color-primary: var(--foreground); --crepe-color-secondary: var(--surface-active);
+  --crepe-color-on-secondary: var(--foreground); --crepe-color-inverse: var(--foreground); --crepe-color-on-inverse: var(--background); --crepe-color-inline-code: var(--foreground); --crepe-color-error: #dc2626;
+  --crepe-color-hover: var(--surface); --crepe-color-selected: var(--surface-active); --crepe-color-inline-area: var(--surface-active);
+  --crepe-font-title: inherit; --crepe-font-default: inherit; --crepe-font-code: "JetBrains Mono", monospace;
+  --crepe-shadow-1: 0 1px 3px rgb(0 0 0 / .16); --crepe-shadow-2: 0 8px 28px rgb(0 0 0 / .18);
+  background: transparent;
+}
+.post-body-editor .milkdown { position: relative; }
+.post-body-editor .milkdown :is(button, input) { border: 0; background: none; }
+.post-body-editor .milkdown .milkdown-icon { display: inline-flex; align-items: center; justify-content: center; }
+.post-body-editor .milkdown .ProseMirror { min-height: 50vh; outline: 0; }
+.post-body-editor .ProseMirror ::selection { background: color-mix(in srgb, var(--foreground) 24%, transparent); color: var(--foreground); }
+.post-body-editor .milkdown-toolbar { z-index: 30; }
+.post-body-editor .ProseMirror > :first-child { margin-top: 0; }
+/* The page shows "제목 1" as h2 and moves the headings after it one level down (remarkDocumentHeadings). Look the same here. */
+.post-body-editor .ProseMirror :is(h1, h2, h3) { padding: 0; border: 0; }
+.post-body-editor .ProseMirror h1 { margin: 46px 0 20px; font-size: 26px; font-weight: 700; letter-spacing: -.035em; }
+.post-body-editor .ProseMirror h1 ~ h2 { margin: 28px 0 15px; font-size: 20px; letter-spacing: -.02em; }
+.post-body-editor .ProseMirror h1 ~ h3 { margin: 24px 0 12px; font-size: 17px; }
+.post-body-editor .photo-line { line-height: 0; }
+.post-body-editor .photo-row { display: flex; gap: 8px; align-items: flex-start; }
+.post-body-editor .photo-row > .photo { flex: 1 1 0; width: auto; }
+.post-body-editor .ProseMirror .photo-line > :is(br, .ProseMirror-separator) { display: none !important; }
+.photo { display: block; width: var(--photo-width, 100%); min-width: 0; margin: 0 auto; line-height: 1.6; }
+.photo[data-align="left"] { margin-left: 0; }
+.photo[data-align="right"] { margin-right: 0; }
+.photo-frame { position: relative; display: block; }
+.photo-frame > img { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; }
+.photo.uploading img { opacity: .5; }
+.photo.uploading .photo-frame::after { content: "올리는 중…"; position: absolute; top: 8px; left: 8px; padding: 4px 8px; border-radius: 8px; background: var(--foreground); color: var(--background); font-size: 12px; }
+.photo.selected img { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.photo-tools { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; display: none; width: max-content; max-width: min(92vw, 560px); flex-wrap: wrap; gap: 2px; padding: 4px; translate: -50%; border: 1px solid var(--border); border-radius: 10px; background: var(--card, var(--background)); box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
+.photo.selected .photo-tools { display: flex; }
+.photo-tools button { min-height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--foreground); font-size: 13px; cursor: pointer; }
+.photo-tools button[hidden] { display: none; }
+.photo-tools button:hover, .photo-tools button[aria-pressed="true"] { background: var(--surface-active); }
+.photo-resize { position: absolute; right: -6px; bottom: -6px; display: none; width: 18px; height: 18px; border: 2px solid var(--background); border-radius: 50%; background: var(--foreground); cursor: nwse-resize; touch-action: none; }
+.photo.selected .photo-resize { display: block; }
+.photo-row .photo-resize { display: none !important; }
+.photo > input.photo-caption { display: none; width: 100%; margin-top: 8px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--muted); font-size: 14px; text-align: center; }
+.photo:is(.selected, .captioned, :focus-within) > input.photo-caption { display: block; }
+.post-body-editor .study-callout::before { content: none; }
+.post-body-editor .ProseMirror .study-callout { margin: 24px 0; padding: 16px; border: 0; color: inherit; }
+.post-body-editor .callout-marker { margin: 0 0 8px !important; font-size: 0; line-height: 1; }
+.post-body-editor .callout-marker::before { content: attr(data-label); color: var(--callout-color, var(--muted)); font-size: 13px; font-weight: 700; }
+/* A selected photo gets an outline, not the text-selection tint. */
+.photo { user-select: none; }
+.photo > input.photo-caption { user-select: text; }
+.post-body-editor .ProseMirror .photo::selection, .post-body-editor .ProseMirror .photo :not(input)::selection { background: transparent; color: var(--foreground); }
+.post-body-editor .ProseMirror-hideselection .photo-caption::selection { background: transparent; color: var(--foreground); }
+/* The menus sit inside .prose, whose list and heading spacing is meant for the text. */
+.post-body-editor .milkdown-slash-menu :is(ul, li, h6) { margin: 0; }
+.post-body-editor .milkdown-slash-menu ul { padding-left: 0; list-style: none; }
+.post-body-editor .milkdown-slash-menu li { min-height: 0; padding: 8px 10px; }

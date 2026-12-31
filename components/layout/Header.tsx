@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, BookOpen, FileArchive, KeyRound, LogOut, Menu, NotebookPen, Moon, Plus, RotateCcw, Sun, X, Search, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, FileArchive, KeyRound, LogOut, Menu, NotebookPen, Moon, PenLine, Plus, RotateCcw, Sun, X, Search, ShieldCheck } from "lucide-react";
 import type { AcademicCatalog, NavDocument } from "@/types/content";
 import { Sidebar } from "./Sidebar";
 import { SearchDialog } from "@/components/ui/SearchDialog";
@@ -15,7 +15,7 @@ import { BookmarkButton } from "@/components/lecture/BookmarkButton";
 import { TabUnderline } from "@/components/ui/TabUnderline";
 import { useDragDismiss } from "@/components/ui/useDragDismiss";
 
-const NAV_ICONS: Record<PrimaryNavItem["icon"], typeof BookOpen> = { lectures: BookOpen, practice: FileArchive, problems: NotebookPen, review: RotateCcw };
+const NAV_ICONS: Record<PrimaryNavItem["icon"], typeof BookOpen> = { lectures: BookOpen, practice: FileArchive, problems: NotebookPen, review: RotateCcw, blog: PenLine };
 
 export function Header({ lectures, exams, catalog }: { lectures: NavDocument[]; exams: NavDocument[]; catalog: AcademicCatalog }) {
   const path = usePathname();
@@ -46,7 +46,7 @@ export function Header({ lectures, exams, catalog }: { lectures: NavDocument[]; 
       <nav className="header-nav" aria-label="주 메뉴">{PRIMARY_NAV.map(item => <Link prefetch={false} href={item.href} key={item.href} className={isNavActive(path, item) ? "selected" : ""} aria-current={isNavActive(path, item) ? "page" : undefined}>{item.label}</Link>)}<TabUnderline active={section} /></nav>
       <div className="header-actions"><button className="search-trigger" onClick={() => setSearchOpen(true)} aria-label="검색 열기" data-tooltip="노트 검색"><Search /><span>노트 검색</span><kbd>⌘ K</kbd></button><button className="icon-button theme-toggle" aria-label="라이트·다크 테마 전환" data-tooltip="테마 전환" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}><Moon className="moon-icon" /><Sun className="sun-icon" /></button>{adminAvailable && <button className={`admin-trigger${isAdmin ? " active" : ""}`} onClick={openAdmin} aria-label="관리자 모드 열기" data-tooltip="관리자 모드" aria-pressed={isAdmin}><ShieldCheck /><span>관리자</span></button>}</div>
     </div></header>
-    {isAdmin && <div className="admin-mode-bar"><div><ShieldCheck /><strong>관리자 모드</strong><span>변경은 바로 저장됩니다</span></div><div>{current && <button type="button" className="expand-button" aria-label="새 노트 추가" onClick={() => window.dispatchEvent(new Event("hjs-create-document"))}><Plus /><span>새 노트 추가</span></button>}<Link href="/admin/passwords" className="admin-bar-link" aria-label="비밀번호 목록" data-tooltip="비밀번호 목록"><KeyRound /><span>비밀번호 목록</span></Link><button type="button" className="admin-exit-button" aria-label="관리자 모드 끄기" onClick={() => void exitAdmin()}><LogOut /><span>관리자 모드 끄기</span></button></div></div>}
+    {isAdmin && <div className="admin-mode-bar"><div><ShieldCheck /><strong>관리자 모드</strong><span>변경은 바로 저장됩니다</span></div><div>{current && <button type="button" className="expand-button" aria-label="새 노트 추가" onClick={() => window.dispatchEvent(new Event("hjs-create-document"))}><Plus /><span>새 노트 추가</span></button>}<Link href="/admin/passwords" className="admin-bar-link" aria-label="비밀번호 목록" data-tooltip="비밀번호 목록"><KeyRound /><span>비밀번호 목록</span></Link><Link href="/admin/blog" className="admin-bar-link" aria-label="블로그 글 관리" data-tooltip="블로그 글 관리"><PenLine /><span>블로그 글</span></Link><button type="button" className="admin-exit-button" aria-label="관리자 모드 끄기" onClick={() => void exitAdmin()}><LogOut /><span>관리자 모드 끄기</span></button></div></div>}
     <SearchDialog open={searchOpen} setOpen={setSearchOpen} />
   </>;
 }

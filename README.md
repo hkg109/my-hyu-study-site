@@ -41,6 +41,12 @@ npm start
 - 파일 → DB 옮기기: `node scripts/import-content.mjs --dry-run`으로 개수를 본 뒤 `node scripts/import-content.mjs --materials`. 여러 번 돌려도 같은 문서를 덮어쓸 뿐이고, 환경변수가 없으면 이미 저장된 족보 비밀번호는 건드리지 않습니다.
 - 원격 DB에 구조 적용: `npx supabase link --project-ref <ref>` → `npx supabase db push --dry-run --linked` → `npx supabase db push --linked`. DB가 하나뿐이니 반드시 로컬에서 `db reset --local`과 `test db`를 먼저 통과시킵니다.
 
+## 블로그
+
+관리자 모드의 "블로그 글"(`/admin/blog`)에서 쓰고, 발행한 글만 `/blog`에 보입니다. 글은 DB의 `posts` 표에(쓰는 중인 내용과 공개된 내용을 따로), 사진은 `materials` 버킷의 `blog/`에 저장합니다. 파일 모드에서는 빈 목록만 나옵니다.
+
+- 사진 크기와 위치는 마크다운 주소 뒤 `#w=60&align=left`에 저장합니다. 한 문단에 사진이 여러 장이면 나란히 놓입니다.
+
 ## 비밀번호 설정
 
 비밀번호는 저장소에 두지 않고 서버 환경변수로 관리합니다. 변수 목록과 설명은 [.env.example](.env.example)에 있습니다.

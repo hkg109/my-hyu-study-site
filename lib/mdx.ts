@@ -4,6 +4,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import { visit } from "unist-util-visit";
 import type { Element, ElementContent, Root } from "hast";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { remarkPhotos } from "./blog";
 import { getHeadings, remarkDocumentHeadings, remarkStudySyntax } from "./markdown";
 
 function rehypeRawCode() {
@@ -54,7 +55,7 @@ function rehypeTableLabels() {
   };
 }
 
-export async function renderMDX(source: string, format: "md" | "mdx" = "mdx") {
+export async function renderMDX(source: string, format: "md" | "mdx" = "mdx", { photos = false } = {}) {
   const { content } = await compileMDX({
     source,
     components: mdxComponents,
@@ -63,7 +64,7 @@ export async function renderMDX(source: string, format: "md" | "mdx" = "mdx") {
       blockJS: true,
       mdxOptions: {
         format,
-        remarkPlugins: [remarkGfm, remarkStudySyntax, remarkDocumentHeadings],
+        remarkPlugins: [remarkGfm, remarkStudySyntax, remarkDocumentHeadings, ...(photos ? [remarkPhotos] : [])],
         rehypePlugins: [rehypeRawCode, rehypeTableLabels, [rehypePrettyCode, { theme: { light: "light-plus", dark: "dark-plus" }, keepBackground: false }], rehypeDefaultLightCodeColors],
       },
     },
